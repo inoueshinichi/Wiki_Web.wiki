@@ -234,3 +234,6 @@ ajax.onreadystatechange = function() {
 | 404 | ファイルが見つからなかった |
 | 500 | サーバー内部エラー |
 
+
+## Promiseと`async/await`,`then/catch`による非同期通信の同期化
+
