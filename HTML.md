@@ -139,6 +139,9 @@
 + value属性で初期値を設定する
 + `<input type="text" name="sample" value="初期値">`
 
+#### フォームのバリデーション
++ pattern属性でデータ形式を検証する
++ `pattern="^([a-zA-Z0-9]{0,})$"`
 
 ### ボタン `<button`>
 + 書式`<button type="ボタンタイプ">ラベル</button>`
