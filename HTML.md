@@ -372,17 +372,18 @@ https://search.yahoo.co.jp/search?p=html&search.x=1&fr=top_ga1_sa&tid=top_ga1_sa
   <meta name="viewport" content="width=device-width initial-scale=1">
 
   <!-- Webページの説明 -->
+  <title>タイトル</title>
   <meta name="description" content="Webページの説明">
-  <meta name="keywords" content="会員,登録">
+  <meta name="keywords" content="キーワード">
 
   <!-- OGP設定 -->
   <meta property="og:local" content="ja_JP" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="H20 space - HTML初心者の勉強ページ" />
+  <meta property="og:type" content="ウェブサイト名" />
+  <meta property="og:title" content="HTML初心者の勉強ページ" />
   <meta property="og:description" content="技術者がWeb技術であるHTMLを学んでいます." />
-  <meta property="og:url" content="http://localhost:80/index" />
-  <meta property="og:site_name" content="H20 space" />
-  <meta property="og:image" content="http:/localhost:80/image/test_ogp.png" />
+  <meta property="og:url" content="http://localhost:80/index.html" />
+  <meta property="og:site_name" content="コンテンツ名" />
+  <meta property="og:image" content="http:/localhost:80/static/images/ogp/ogp_img.png" />
 
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
@@ -396,12 +397,21 @@ https://search.yahoo.co.jp/search?p=html&search.x=1&fr=top_ga1_sa&tid=top_ga1_sa
 
   <!-- React.js CDN -->
   
+  <!-- PC Icon -->
+  <link rel="icon" type="image/png" href="/kissa/static/images/icon/favicon-16x16.png" sizes="16x16" />
+  <link rel="icon" type="image/png" href="/kissa/static/images/icon/favicon-32x32.png" sizes="32x32" />
+  <link rel="icon" type="image/png" href="/kissa/static/images/icon/favicon-96x96.png" sizes="96x96" />
 
-  <!-- Title -->
-  <title>タイトル</title>
-
-  <!-- Icon -->
-  <link href="your/path/to/icon.png" rel="icon" type="image/png">
+  <!-- Android & iPhone Icon -->
+  <link rel="apple-touch-icon" sizes="57x57" href="/kissa/static/images/icon/apple-touch-icon-57x57.png" />
+  <link rel="apple-touch-icon" sizes="60x60" href="/kissa/static/images/icon/apple-touch-icon-60x60.png" />
+  <link rel="apple-touch-icon" sizes="72x72" href="/kissa/static/images/icon/apple-touch-icon-72x72.png" />
+  <link rel="apple-touch-icon" sizes="76x76" href="/kissa/static/images/icon/apple-touch-icon-76x76.png" />
+  <link rel="apple-touch-icon" sizes="114x114" href="/kissa/static/images/icon/apple-touch-icon-114x114.png" />
+  <link rel="apple-touch-icon" sizes="120x120" href="/kissa/static/images/icon/apple-touch-icon-120x120.png" />
+  <link rel="apple-touch-icon" sizes="144x144" href="/kissa/static/images/icon/apple-touch-icon-144x144.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="/kissa/static/images/icon/apple-touch-icon-152x152.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/kissa/static/images/icon/apple-touch-icon-180x180.png" />
 
 </head>
   <body>
