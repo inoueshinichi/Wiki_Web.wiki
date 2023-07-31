@@ -416,13 +416,17 @@ https://search.yahoo.co.jp/search?p=html&search.x=1&fr=top_ga1_sa&tid=top_ga1_sa
 </head>
   <body>
 
-    ....
+    <!-- Header -->
+    <header></header>
+
+    <!-- Main -->
+    <main></main>
 
     <!-- Footer -->
     <footer>
         <p>&copy; shinichi inoue</p>
     </footer>
-
+    
     <!-- local JS -->
     <script src="your/path/to/**.js"></script>
   </body>
