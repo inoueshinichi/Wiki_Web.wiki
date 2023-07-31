@@ -417,14 +417,44 @@ https://search.yahoo.co.jp/search?p=html&search.x=1&fr=top_ga1_sa&tid=top_ga1_sa
   <body>
 
     <!-- Header -->
-    <header class="header"></header>
+    <header class="header">
+        <div class="header-inner">
+            <a href="./index.html">
+                <img src="your/path/to/site_logo.png" alt="LOGO">
+            </a>
+            <button class="toggle-menu-button"></button>
+            <div class="header-site-menu">
+                <nav class="site-menu">
+                    <ul>
+                        <li><a href="./concept.html">CONCEPT</a></li>
+                        <li><a href="./menu.html">MENU</a></li>
+                        <li><a href="./shop.html">SHOP</a></li>
+                        <li><a href="./access.html">ACCESS</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
 
     <!-- Main -->
     <main class="main"></main>
 
     <!-- Footer -->
     <footer class="footer">
-        <p>&copy; shinichi inoue</p>
+        <nav class="site-menu">
+            <ul>
+                <li><a href="./concept.html">CONCEPT</a></li>
+                <li><a href="./menu.html">MENU</a></li>
+                <li><a href="./shop.html">SHOP</a></li>
+                <li><a href="./access.html">ACCESS</a></li>
+            </ul>
+        </nav>
+        <a href="./index.html" class="footer-logo">
+            <img src="./static/images/common/logo-footer.png" alt="">
+        </a>
+        <p class="footer-tel">TEL ***-****-****</p>
+        <p class="footer-time">OPEN ***-*** **:**-**:**</p>
+        <p class="copyright"><small>&copy;Shinichi Inoue</small></p>
     </footer>
     
     <!-- local JS -->
