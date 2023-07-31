@@ -417,13 +417,13 @@ https://search.yahoo.co.jp/search?p=html&search.x=1&fr=top_ga1_sa&tid=top_ga1_sa
   <body>
 
     <!-- Header -->
-    <header></header>
+    <header class="header"></header>
 
     <!-- Main -->
-    <main></main>
+    <main class="main"></main>
 
     <!-- Footer -->
-    <footer>
+    <footer class="footer">
         <p>&copy; shinichi inoue</p>
     </footer>
     
