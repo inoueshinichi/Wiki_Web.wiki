@@ -369,7 +369,7 @@ https://search.yahoo.co.jp/search?p=html&search.x=1&fr=top_ga1_sa&tid=top_ga1_sa
   <meta charset="UTF-8">
 
   <!-- レイアウト -->
-  <meta name="viewport" content="width=device-width initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
   <!-- Webページの説明 -->
   <title>タイトル</title>
