@@ -51,6 +51,11 @@
 | elem.textContent | プレーンな文字列として要素を扱う |
 | elem.innerHTML | href属性などを装飾して要素を扱う |
 
+### style属性の操作
+| メンバー | 説明 |
+| :-- | :-- |
+| elem.style.prop [= value] | ハイフン記法ではなく、キャメル記法で取得する. </br>background-color -> backgroundColor </br>border-top-style -> borderTopStyle |
+
 ### 属性値の操作
 | メンバー | 説明 |
 | :-- | :-- |
