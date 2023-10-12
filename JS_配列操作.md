@@ -82,14 +82,15 @@ const list8 = Array.from(list7);
 | 配列内の要素を順に処理して1つにまとめる(左から) | `array.reduce(callback(result, value, index, array) { statements...; return ret; }, initial)` |
 | 配列内の要素を順に処理して1つにまとめる(右から) | `array.reduceRight(callback(result, value, index, array) { statements...; return ret; }, initial)` |
 | 配列を複製して指定した要素を変更して返す | `array.with(index, element)` |
+| 末尾インデックス対応(末尾：-1)で要素を参照 | `array.at(index)` |
 
 
 ### クラスメソッド一覧
 | 操作 | コマンド |
 | :-- | :-- |
-| 末尾インデックス対応(末尾：-1) | `Array.prototype.at(index)` |
-| 配列判定 | `Array.isArray(array)` |
 | 配列ライクなオブジェクトを配列化する(配列コピーに使える. ただし浅いコピー) | `Array.from(obj [, mapFn [, thisArg]])` |
+| 配列判定 | `Array.isArray(array)` |
+
 
 
 ## メソッドの利用例
