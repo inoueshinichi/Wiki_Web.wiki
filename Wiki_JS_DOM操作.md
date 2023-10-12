@@ -4,6 +4,16 @@
 + DOM (Document Object Model)は, ブラウザがHTMLを解析した結果作成されるタグのノードツリー.
 + HTML要素をプログラムの対象(オブジェクト)として扱うためのAPI.
 
+## DOM関連のJSオブジェクト
+| 型 | 説明 |
+| :-- | :-- |
+| Element | タグ要素 |
+| HTMLCollection | タグ要素の配列ライクオブジェクト |
+| NodeList | タグ要素、属性、テキストなどすべてを含めたNodeの配列ライクオブジェクト |
+| Attr | 属性値のオブジェクト |
+| NamedNodeMap | Attrオブジェクトの配列ライクオブジェクト |
+| DOMTokenList | class属性`class=`cls1 cls2 ... clsN`の配列ライクオブジェクト |
+
 ## HTMLタグ要素オブジェクトの取得方法
 | メソッド | 説明 | 型 |
 | :-- | :-- | :-- |
@@ -13,6 +23,27 @@
 | getElementsByTagName | タグ名を使って取得する | HTMLCollection |
 | querySelector | セレクターを使って取得する | Element |
 | querySelectorAll | セレクターを使って取得する(複数) | NodeList |
+
+#### 属性値の操作
+| メンバー | 説明 |
+| :-- | :-- |
+| elem.getAttribute(name) -> Attr | タグ要素の属性値を取得 |
+| elem.hasAttribute(name) -> Bool | タグ要素に属性値が存在するかチェック |
+| elem.attributes -> NamedNodeMap | タグ要素が持つすべての属性値をNamedNodeMapオブジェクトとして取得する(配列ライク) |
+| Attr.name | 属性の名前を取得 |
+| Attr.value | 属性の値を取得 |
+
+##### NamedNodeMapオブジェクト(Attrを要素とした配列ライクオブジェクト)
+| メンバー | 説明 |
+| :-- | :-- |
+| nnm.getNamedItem(name) | - |
+| nnm.setNamedItem(attr) | - |
+| nnm.removeNamedItem(name) | - |
+| nnm.item(index) | - |
+| nnm.getnamedItemNS(namespace, local) | - |
+| nnm.setNamedItemNS(attr) | - |
+| nnm.removeNamedItemNS(namespace, local) | - |
++ NodeList/HTMLCollectionと異なり配下ノードを操作できる.
 
 
 ### e.g. 要素のclass属性を変更する
