@@ -55,6 +55,7 @@
 | メンバー | 説明 |
 | :-- | :-- |
 | elem.style.prop [= value] | ハイフン記法ではなく、キャメル記法で取得する.   background-color -> backgroundColor   border-top-style -> borderTopStyle |
+* floatプロパティのみstyleFloatになる.
 
 ### 属性値の操作
 | メンバー | 説明 |
