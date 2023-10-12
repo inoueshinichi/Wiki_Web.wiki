@@ -15,7 +15,7 @@
 | DOMTokenList | class属性 `class="cls1 cls2 ... clsN"` や rel属性 `rel="rel1 rel2 ... relN"` を示す配列ライクオブジェクト |
 
 ## HTMLタグ要素オブジェクトの取得方法
-| メソッド | 説明 | 型 |
+| メソッド | 説明 | 戻り値型 |
 | :-- | :-- | :-- |
 | getElementById | id属性を使ってオブジェクトを取得する(idは一意) 主要 | Element |
 | getElementsByClassName | class属性を使ってオブジェクトを取得する. class属性は複数あるので, オブジェクトのリストを取得する | HTMLCollection |
@@ -24,7 +24,34 @@
 | querySelector | セレクターを使って取得する | Element |
 | querySelectorAll | セレクターを使って取得する(複数) | NodeList |
 
-#### 属性値の操作
+### NodeListオブジェクト
+| メンバー | 説明 |
+| :-- | :-- |
+| node.length | 長さ |
+| node.item(index) | 要素 |
+| node.entries() | (key,value)形式の反復イテレータを返す |
+| node.forEach(callback(value, index, nodeList) { statements...; return ret; }, thisArg) | それぞれの要素に処理 |
+| node.keys() | keyのリストを返す |
+| node.values() | valueのリストを返す |
+
+#### ノードの種類
+| 番号 | 種類 |
+| :-- | :-- |
+| 1 | タグ要素ノード |
+| 2 | 属性ノード |
+| 3 | テキストノード |
+| 8 | コメントノード `<!-- comment -->` |
+| 9 | 文書ノード |
+| 10 | 文書型宣言ノード `<DOCHTML ~>` |
+| 11 | 文書の断片(フラグメント) |
+
+### 子タグ要素の操作
+| メンバー | 説明 |
+| :-- | :-- |
+| elem.textContent | プレーンな文字列として要素を扱う |
+| elem.innerHTML | href属性などを装飾して要素を扱う |
+
+### 属性値の操作
 | メンバー | 説明 |
 | :-- | :-- |
 | elem.getAttribute(name) -> Attr | タグ要素の属性値を取得 |
@@ -33,7 +60,7 @@
 | Attr.name | 属性の名前を取得 |
 | Attr.value | 属性の値を取得 |
 
-##### NamedNodeMapオブジェクト(Attrを要素とした配列ライクオブジェクト)
+#### NamedNodeMapオブジェクト(Attrを要素とした配列ライクオブジェクト)
 | メンバー | 説明 |
 | :-- | :-- |
 | nnm.getNamedItem(name) | - |
@@ -45,7 +72,7 @@
 | nnm.removeNamedItemNS(namespace, local) | - |
 + NodeList/HTMLCollectionと異なり配下ノードを操作できる.
 
-##### DOMTokenListオブジェクト(配列ライクオブジェクト)
+#### DOMTokenListオブジェクト(配列ライクオブジェクト)
 | メンバー | 説明 |
 | :-- | :-- |
 | dtl.length | 長さ |
