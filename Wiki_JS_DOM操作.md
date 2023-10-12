@@ -12,7 +12,7 @@
 | NodeList | タグ要素、属性、テキストなどすべてを含めたNodeの配列ライクオブジェクト |
 | Attr | 属性値のオブジェクト |
 | NamedNodeMap | Attrオブジェクトの配列ライクオブジェクト |
-| DOMTokenList | class属性`class=`cls1 cls2 ... clsN`の配列ライクオブジェクト |
+| DOMTokenList | class属性 `class="cls1 cls2 ... clsN"` や rel属性 `rel="rel1 rel2 ... relN"` を示す配列ライクオブジェクト |
 
 ## HTMLタグ要素オブジェクトの取得方法
 | メソッド | 説明 | 型 |
@@ -44,6 +44,16 @@
 | nnm.setNamedItemNS(attr) | - |
 | nnm.removeNamedItemNS(namespace, local) | - |
 + NodeList/HTMLCollectionと異なり配下ノードを操作できる.
+
+##### DOMTokenListオブジェクト(配列ライクオブジェクト)
+| メンバー | 説明 |
+| :-- | :-- |
+| dtl.length | 長さ |
+| dtl.item(index) | 要素 |
+| dtl.contains(v) | 要素の存在 |
+| dtl.add(v) | 追加 |
+| dtl.remove(v) | 削除 |
+| dtl.toggle(v) | 反転 |
 
 
 ### e.g. 要素のclass属性を変更する
@@ -80,6 +90,7 @@ document.getElementById('start_stop').addEventListener('click', function() {
 </script>
 ``` 
 + document.write()以外を使用する場合, `<head></head>`内部,`<body></body>`の最後,または`<script></script>`に記述する
+
 
 #### Array.prototype.forEach.callでループを回す
 + HTMLCollectionとNodeListは`forEach`を持っていないので, 下記でループを回す
