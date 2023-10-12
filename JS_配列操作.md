@@ -26,14 +26,17 @@ console.log(matrix[0][0]); // 'a'
 ## 配列操作一覧
 | 操作 | コマンド |
 | :-- | :-- |
-| 先頭に挿入 | `array.unshift(要素)` |
+| 先頭に挿入 | `array.unshift(element)` |
 | 先頭から抽出 | `array.shift()` |
-| 末尾に挿入 | `array.push(要素)` |
+| 末尾に挿入 | `array.push(element)` |
 | 末尾から抽出 | `array.pop()` |
 | 複数要素を追加/置換/削除 | `array.splice(start [, count [, items]])` |
 | 特定の範囲の要素を取得(コピー) | `array.slice([start [, end]])` |
 | 要素を先頭から検索 | `array.indexOf(searchElement [, fromIndex])` |
 | 要素を末尾から検索 | `array.lastIndexOf(searchElement [, fromIndex])` |
+| 要素の存在チェック | `array.includes(searchElement [, fromIndex])` |
+| 要素を連結して文字列化(デフォルトカンマ`,`) | `array.join([separator])` |
+| 入れ子配列をフラット化 | 
 
 ## 追加・削除
 + push, pop, shift, unshift, splice, length, slice
