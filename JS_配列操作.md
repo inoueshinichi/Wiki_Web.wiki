@@ -27,6 +27,7 @@ console.log(matrix[0][0]); // 'a'
 ```
 let list = ['い','の','う','え'];
 list.length = 0; // 要素全削除になる. list = []
+```
 
 ## 配列のコピー
 ```
