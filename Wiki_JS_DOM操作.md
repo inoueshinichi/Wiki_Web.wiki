@@ -54,7 +54,7 @@
 ### style属性の操作
 | メンバー | 説明 |
 | :-- | :-- |
-| elem.style.prop [= value] | ハイフン記法ではなく、キャメル記法で取得する. </br>background-color -> backgroundColor </br>border-top-style -> borderTopStyle |
+| elem.style.prop [= value] | ハイフン記法ではなく、キャメル記法で取得する.   background-color -> backgroundColor   border-top-style -> borderTopStyle |
 
 ### 属性値の操作
 | メンバー | 説明 |
