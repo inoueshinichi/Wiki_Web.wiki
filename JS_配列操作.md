@@ -74,8 +74,8 @@ const list8 = Array.from(list7);
 | 条件式に合致する要素が存在するか判定(any) | `array.some(callback(value, index, array) { statements...; return bool; }, thisArg)` |
 | 条件式に合致する要素が存在するか判定(all) | `array.every(callback(value, index, array) { statements...; return bool; }, thisArg)` |
 | 配列から条件に合致した要素だけを取得する | `array.filter(callback(value, index, array) { statements...; return bool; }, thisArg)` |
-| 配列内の要素を順に処理して1つにまとめる | `array.reduce(callback(result, value, index, array) { statements...; return ret; }, initial)` |
-
+| 配列内の要素を順に処理して1つにまとめる(左から) | `array.reduce(callback(result, value, index, array) { statements...; return ret; }, initial)` |
+| 配列内の要素を順に処理して1つにまとめる(右から) | `array.reduceRight(callback(result, value, index, array) { statements...; return ret; }, initial)` |
 
 
 ### クラスメソッド一覧
