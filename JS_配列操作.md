@@ -67,7 +67,10 @@ const list8 = Array.from(list7);
 | 配列を結合する | `array.concat(array)` |
 | 配列の並びを逆にする | `array.reverse()` |
 | 配列を辞書順に並べる | `array.sort()` |
-| 配列を数値順に並べる(降順ソート: 戻り値が負数のとき交換, 昇順ソート: 戻り値が正数のとき交換) | `array.sort(callback(m,n) { ... return ret; }` |
+| 配列を数値順に並べる(降順ソート: 戻り値が負数のとき交換, 昇順ソート: 戻り値が正数のとき交換) | `array.sort(callback(m,n) { statements...; return ret; })` |
+| 配列の内容を順に処理する | `array.forEach(callback(value, index, array) { statements...; return ret; }, thisArg)` |
+| 配列を指定したルールで加工する | `array.map(callback(value, index, array) { statements...; return ret; }, thisArg)` |
+| 配列をMap+Flatで出力する | `array.flatMap(callback(value, index, array) { statements...; return ret; }, depth, thisArg)` |
 
 
 ### クラスメソッド一覧
@@ -223,4 +226,13 @@ list.sort((m, n) => {
   return n - m;
 }); // [25,10,5]
 ```
+
+### flatMapメソッド
+```
+let list = [1,2,3,4,5];
+list.flatMap(function(value) {
+  return [value*2, value**2];
+}); // [2,1,4,4,6,9,8,16,10,25]
+```
+
 
