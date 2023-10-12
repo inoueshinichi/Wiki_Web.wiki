@@ -61,7 +61,7 @@ const list8 = Array.from(list7);
 | 要素を末尾から検索(オブジェクトを取得) | `array.findLast(callback)` |
 | 要素の存在チェック | `array.includes(searchElement [, fromIndex])` |
 | 要素を連結して文字列化(デフォルトはカンマ`,`) | `array.join([separator])` |
-| 入れ子配列をフラット化(デフォルトはdepth=1) | `array.flat([depth])` |
+| 入れ子配列をフラット化(デフォルトはdepth=1, 全展開はdepth=Infinity) | `array.flat([depth])` |
 | 配列内の要素を移動 | `array.copyWithin(target [, start [, end]])` |
 | 配列内を同一値で満たす | `array.fill(element,start [, end])` |
 | 配列を結合する | `array.concat(array)` |
