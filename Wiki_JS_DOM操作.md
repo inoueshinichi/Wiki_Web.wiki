@@ -165,6 +165,20 @@ document.getElementById('img_unit').appendChild(img); // 子要素として追�
 
 ## イベントを定義する
 + 要素.addEventListener(イベントの種類, 処理);
+```
+elem.addEventListener(type, listener [, opt]);
+opt: capture, once, passive, falseで標準操作.
+```
+
+### コード全体をDOMContentLoadedイベントリスナーで括ることでHTMLの先頭に`<script>`タグを配置できる
+```
+document.addEventListener('DOMContentLoaded', () => {
+  // イベントリスナー1
+
+  // イベントリスナー2
+
+}, false);
+```
 
 ### イベントトリガーの種類
 
