@@ -80,8 +80,6 @@ const list8 = Array.from(list7);
 
 ## メソッドの利用例
 
-
-
 ### \[ES2022\] Array.prototype.at
 + Pythonのインデクシングと同じことができる
 ```
@@ -208,9 +206,21 @@ console.log(lastRecord); // { date: "2020/12/4", count: 12 }
 ```
 
 
+### sortによる数値順で並べる
++ `戻り値 < 0`のとき、要素が交換となる.
++ 降順ソート： `return m - n;`と指定する。
++ 昇順ソート： `return n - m;`と指定する。
+```
+let list = [5,25,10];
 
+// 降順ソート
+list.sort((m, n) => {
+  return m - n;
+}); // [5,10,25]
 
-
-
-
+// 昇順ソート
+list.sort((m, n) => {
+  return n - m;
+}); // [25,10,5]
+```
 
