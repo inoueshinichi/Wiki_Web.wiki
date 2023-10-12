@@ -73,6 +73,9 @@ const list8 = Array.from(list7);
 | 配列をMap+Flatで出力する | `array.flatMap(callback(value, index, array) { statements...; return ret; }, thisArg)` |
 | 条件式に合致する要素が存在するか判定(any) | `array.some(callback(value, index, array) { statements...; return bool; }, thisArg)` |
 | 条件式に合致する要素が存在するか判定(all) | `array.every(callback(value, index, array) { statements...; return bool; }, thisArg)` |
+| 配列から条件に合致した要素だけを取得する | `array.filter(callback(value, index, array) { statements...; return bool; }, thisArg)` |
+| 配列内の要素を順に処理して1つにまとめる | `array.reduce(callback(result, value, index, array) { statements...; return ret; }, initial)` |
+
 
 
 ### クラスメソッド一覧
@@ -237,4 +240,10 @@ list.flatMap(function(value) {
 }); // [2,1,4,4,6,9,8,16,10,25]
 ```
 
-
+### reduceメソッド
+```
+let list = [4,2,8,3];
+list.reduce(function(result, value) {
+  return result * value;
+}); // 4*2=8, 8*8=64, 64*3=192
+```
