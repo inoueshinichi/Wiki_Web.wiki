@@ -1,0 +1,692 @@
+# 非同期処理の基礎
+
+## 参考
+
++ JavaScript 非同期処理 https://jsprimer.net/basic/async/
++ JavaScript Promise https://azu.github.io/promises-book/
+
+## Javascriptの非同期処理の実現方法
++ JavaScriptはシングルスレッドのイベントループが基盤
++ JavaScriptでワーカースレッドを使用する場合は, 別途, `Web Worker`APIを使用する. こちらは, 並列処理になる.
++ UI処理はメインスレッドで行われる
++ 非同期処理もメインスレッドで行われる(Delayによる遅延実行). つまり, 並行処理.
++ 同期処理と非同期処理はメインスレッド上での並行処理(コンテキストスイッチ)によって実現される.
++ 非同期処理実行直後に,重い同期処理を行うとその分非同期処理も遅延する.
+
+## JavaScriptの非同期処理関連のサポート
++ Promiseビルドインオブジェクト
++ Async Function構文
+
+### setTimeout関数のコールバックによる非同期処理
+```
+function taskA() {
+  console.log("タスクA実行 at " + Date.now());
+}
+
+function taskB() {
+  console.log("タスクB実行 at " + Date.now());
+}
+
+function taskAsync() {
+  console.log("非同期タスク実行 at " + Date.now());
+}
+
+taskA();
+setTimeout(() => {
+  taskAsync();
+}, 1000); // 1秒後に実行
+taskB();
+```
++ タスクフロー
+```
+メインスレッドでの非同期処理の流れ
+--------------------------------------------------------->
+[タスクA] [非同期タスクを登録] [タスクB] [非同期タスク]
+```
+
+### 重い同期処理が非同期処理の実行を遅延させる
+```
+function taskA() {
+  console.log("タスクA実行 at " + Date.now());
+}
+
+function taskB() {
+  console.log("タスクB実行 at " + Date.now());
+}
+
+function taskAsync() {
+  console.log("非同期タスク実行 at " + Date.now());
+}
+
+// 指定した`timeout`ミリ秒経過するまで同期的にブロックする関数
+function blockTime(timeout) {
+  const startTime = Date.now();
+  while (true) {
+    const diffTime = Date.now() - startTime;
+    if (diffTime >= timeout) {
+      return;
+    }
+}
+
+
+const startTime = Date.now();
+taskA();
+
+// 10ミリ秒後にコールバック関数を呼び出すようにタイマーに登録
+setTimeout(() => {
+  const endTime = Date.now();
+  taskAsync();
+  console.log('非同期処理のコールバックがよばれました');
+}, 10); // 10ms
+
+blockTime(1000); // 1秒ブロック
+taskB();
+```
++ タスクフロー
+```
+メインスレッドでの非同期処理の流れ
+------------------------------------------------------------------------------>
+[タスクA] [非同期タスクを登録] [同期的にブロックする処理(1sec)] [タスクB] [非同期タスク(遅延)]
+```
+
+### 非同期処理と例外処理
+
++ 非同期処理では`try...catch`構文が使えない
+```
+try {
+    setTimeout(() => {
+        throw new Error("非同期なエラー");
+    }, 10); // 10ms後に実行
+} catch (error) {
+    // 非同期エラーはキャッチできないため, この行はスキップされる.
+}
+console.log("この行は実行される");
+```
+
+
++ 非同期エラーはコールバック関数内でキャッチしなければならない.
++ 非同期処理の外からは非同期処理の中で例外が発生したかわからない.
++ 非同期処理の外から非同期処理の中の例外の発生を知るためには, 非同期処理の外へ伝える方法が必要.
++ 非同期な関数はPromiseという非同期処理の状態をラップしたオブジェクトを返し, その結果が決まったら登録しておいたコールバック関数へ結果を返す仕組み.
+```
+// 非同期処理の外
+setTimeout(() => {
+    // 非同期処理の中
+    try {
+        throw new Error("エラー");
+    } catch (error) {
+        console.log("非同期エラーをキャッチできる");
+    }
+}, 10); // 10ms後に事項
+console.log("この行は実行される");
+```
+
+## Promise \[ES2015\]
++ 非同期処理の状態や結果を表現するビルドインオブジェクト.
++ 非同期処理は, Promiseインスタンスを返して, そのPromiseインスタンスには状態変化が発生した際に呼び出されるコールバック関数を登録できる.
+
+### Promiseの基本
+```
+// asyncPromiseTask関数は, Promiseインスタンスを返す
+function asyncPromiseTask() {
+    // ここまでは同期的に処理される
+    return new Promise((resolve, reject) => {
+        // 様々な非同期処理を行う
+        // 非同期処理に成功した場合 -> resolveコールバック関数を呼ぶ
+        // 非同期処理に失敗した場合 -> rejectコールバック関数を呼ぶ
+    });
+}
+
+// asyncPromiseTask関数の非同期処理が成功したとき
+asyncPromiseTask().then(() => {
+  // 成功時の処理
+}).catch(() => {
+  // 失敗時の処理
+});
+```
+
+### Promiseインスタンスの作成
++ 必ずnew演算子でPromiseインスタンスを生成する
++ executor関数`(resolve,reject) => {}`の中で非同期処理を行う.
+```
+const executor = (resolve, reject) => {
+    // 非同期処理
+    // 成功 -> resolveを呼ぶ
+    // 失敗 -> rejectを呼ぶ
+};
+
+const promise = new Promise(executor);
+
+// 成功時のコールバック関数
+const onFulfilled = () => {
+    console.log("resolveされたときに呼ばれる");
+};
+
+// 失敗時のコールバック関数
+const onRejected = () => {
+    console.log("rejectされたときに呼ばれる");
+};
+
+// thenメソッドでコールバックを設定
+promise.then(onFulfilled, onRejected);
+```
+
+具体例<br>
+```
+// 1000ミリ秒未満のランダムなタイミングでレスポンスを擬似的にデータ取得する関数
+// 指定した`path`にデータがある場合, 成功として**Resolve**状態のPromiseインスタンスを返す.
+// 指定した`path`にデータがない場合, 失敗として**Reject**状態のPromiseインスタンスを返す.
+function dummyFetch(path) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            if (path.startsWith("/success")) {
+                resolve({ body: `Response body of ${path}` })
+            } else {
+                reject(new Error("Not found"));
+            }
+        }, 1000 * Math.random());
+    });
+}
+
+// success/data リソースが存在するので, onFulFilledコールバック関数を実行する
+// /success/data のリソースが存在するので成功してonFulFilledが呼ばれる.
+dummyFetch("/success/data").then(function onFulFilled(response) {
+    console.log(response);
+}, function onRejected(error) {
+    // この行は実行されない
+});
+
+// failure/data リソースは存在しないので, onRejectedコールバック関数を実行する
+dummyFetch("failure/data").then(function onFulFilled(response) {
+  // この行は実行されない
+}, function onRejected(error) {
+    console.error(error); // Error: "Not found"
+});
+```
+
+### PromiseとsetTimeoutによる非同期な遅延実行
++ delay関数は, resolveコールバック関数を遅延実行する.
++ 成功時のresolveコールバック関数のみを登録するパターン.
+```
+function delay(timeoutMs) {
+    // ここまでは, 同期処理
+    // 失敗時のrejectコールバックは登録しない.
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve();
+        }, timeoutMs);
+    });
+}
+
+// thenメソッドで指定したコールバック関数を遅延実行できる
+delay(10/*ms*/).then(() => {
+    console.log("10ミリ秒後に呼ばれる");
+});
+```
+
+### 失敗時のコールバック関数のみを登録する方法
++ 実用性はない
++ then(undefined, onRejected)でプロミスにコールバック関数を登録する
++ then(undefined, onRejected)は理解しずらいので, catch(onRejected)を使用すべし.(推奨)
+```
+function errorPromise(message) {
+    return new Promise((resolve, reject) => {
+        reject(new Error(message));
+    });
+}
+
+// 非推奨
+errorPromise("thenでエラーハンドリング").then(undefined, (error) => {
+    console.log(error.message); // thenでエラーハンドリング
+});
+
+// 推奨
+errorPromise("catchでエラーハンドリング").catch(error => {
+    console.log(error.message); // catchでエラーハンドリング
+});
+```
+
+### Promiseと例外
++ Promiseコンストラクタ内部で例外が発生した場合, 自動的に例外がキャッチされる
++ コンストラクタ内部で発生した例外は, reject状態と見なされるので, 失敗時のエラーハンドリング(catch)で処理できる
+```
+// 故意にPromiseコンストラクタ内部で例外を発生させる関数
+function throwPromise() {
+    return new Promise((resolve, reject) => {
+        // 故意に例外をスロー
+        throw new Error("Promiseコンストラクタ内部の故意な例外");
+    });
+}
+
+// catchで故意な例外をキャッチ
+throwPromise().catch(error => {
+    console.log(error.message); // Promiseコンストラクタ内部の故意な例外
+}
+```
+
+### Promiseの状態
++ 3つの内部状態 Fulfilled状態, Rejected状態, Pending状態 を持つ
++ 外部から内部状態にアクセスする方法はない
++ Promiseを利用する上で内部状態に精通していることは重要.
++ 一度でもFulfilled状態またはRejected状態になるとそれ以降状態変化は起きない(Settled状態)
+```
+// 非同期関数用Promise
+const promise = new Promise((resolve, reject) => {
+    // 非同期でresolveする
+    setTimeout(() => {
+        resolve(); // Fulfilled状態となる.
+        resolve(); // Settled状態のため, 2度目のresolveはスキップされる.
+        reject(new Error("エラー")); // Settled状態のため, 失敗のrejectの実行はスキップされる.
+    }, 16/*ms*/);
+});
+
+promise.then(() => {
+    console.log("Fulfilled状態となった");
+}, (error) => {
+    // この行は実行されない
+});
+```
+
+#### Fulfilled状態となっているPromiseインスタンスの作成
++ `Promise.resolve()`でインスタンス化可能
++ `Promise.resolve()`はシンタックスシュガー. 下記と同じ
+```
+const fulfilledPromise = new Promise((resolve, reject) => {
+    resolve();
+});
+```
++ resolveに実引数を渡すことが可能
+```
+const fulfilledPromise = Promise.resolve(33);
+fulfilledPromise.then(value => console.log(value); // 33 });
+```
+
+#### Rejected状態となっているPromiseインスタンスの作成
++ `Promise.reject()`でインスタンス化可能
++ `Promise.reject()`はシンタックスシュガー. 下記と同じ
+```
+const rejectedPromise = new Promise((resolve, reject) => {
+    reject(new Error("エラー"));
+});
+
+rejectedPromise.catch(() => {
+    console.log("Invoke callback func");
+});
+```
++ 実引数を渡すことが可能
+```
+Promise.reject(new Error("エラー")).catch(() => {
+    console.log("2. コールバック関数が実行されました.");
+});
+console.log("1. 同期的な処理が実行されました.");
+```
+
+### Promiseチェーン
++ 非同期処理が終わったら次の(複数の)非同期処理を順番に呼びたいシーンで使用する.
++ 実現方法は, `then`や`catch`が新たなPromiseインスタンスを生成して関数の戻り値として返すことで可能.
++ C++の`std::ostream& operator<<(std::ostream& os, type value)`と同じ考え方.
+
+#### Promiseチェーンの基本
+```
+// Promiseインスタンスでチェーン
+Promise.resolve()
+    // thenメソッドは新しいPromiseインスタンスを生成
+    .then(() => {
+        console.log(1);
+    })
+    .then(() => {
+        console.log(2);
+    });
+```
++ Promiseチェーンは下記と同じ結果になる
+```
+// Promiseチェーンを変数に入れた場合
+const firstPromise = Promise.resolve();
+const secondPromise = firstPromise.then(() => {
+    console.log(1);
+});
+const thirdPromise = secondPromise.then(() => {
+    console.log(2);
+});
+
+// それぞれ新しいPromiseインスタンスが生成される
+console.log(firstPromise === secondPromise); // false
+console.log(secondPromise === thirdPromise); // false
+```
+
+具体例<br>
+```
+// asyncTask関数はPromiseインスタンスを返す
+function asyncTask() {
+    return Math.random() > 0.5 
+        ? Promise.resolve("成功")
+        : Promise.reject(new Error("失敗"));
+}
+
+asyncTask()
+    // thenメソッドは新しいPromiseインスタンスを返す
+    .then(function onFilfulled(value) {
+        console.log(value); // 成功
+    }
+    // catchメソッドは新しいPromiseインスタンスを返す
+    .catch(function onRejected(error) {
+        console.log(error.message); // 失敗
+    });
+```
++ PromiseがRejected状態となった場合, 最も近いcatchメソッドが呼ばれる.
++ 上記の場合, thenメソッドは呼ばれない.
+
+具体例<br>
++ Rejected状態のPromiseインスタンスに対して, then -> then -> catch でPromiseチェーンを実行する
++ 2つのthenメソッドはスキップされる
+```
+// Rejected状態のPromiseは, 次の失敗時の処理までスキップする
+const relectedPromise = Promise.reject(new Error("失敗"));
+rejectedPromise.then(() => {
+    // このthenコールバック関数はスキップ
+}). then(() => {
+    // このthenコールバック関数はスキップ
+}).catch(error => {
+    console.log(error.message); // 失敗
+});
+```
+
+#### then/catchコールバック関数内部での例外発生とPromiseチェーン
++ thenやcatchメソッド内部でも例外が発生する.
++ 発生した例外はRejected状態なPromiseインスタンスでラッピングされて外に出力される.
++ Promiseチェーンを採用していた場合, 例外発生時に次に呼ばれるコールバックメソッド(then/catch)は, 最も近い失敗時の処理が呼び出される.
+```
+Promise.resolve.then(() => {
+    // 故意に例外を発生させる -> thenメソッドはRejected状態のPromiseインスタンスを返す.
+    throw new Error("例外");
+}).then(() => {
+    // このthenのコールバック関数は呼び出さない.(スキップされｒ)
+}).catch(error => {
+    console.log(error.message); // 例外
+}); 
+```
+
+#### Promiseチェーンでcatchメソッドが返すPromiseインスタンスの状態はFulfilled状態なので注意
++ catchメソッド後のチェーンメソッドはthenメソッドが呼ばれる.
+```
+Promise.reject(new Error("エラー")).catch(error => {
+    console.error(error); // Error: エラー
+}).then(() => {
+    console.log("thenのコールバック関数が呼ばれる");
+});
+```
+
+#### Promiseチェーンで値を返す
++ コールバック関数の戻り値を次のコールバック関数の実引数として渡すことができる.
+```
+Promise.resolve(1).then(value => {
+    console.log(value); // 1
+    return value * 2;
+}).then((value) => {
+    console.log(value); // 2
+    return value * 2;
+}).then(function (value) {
+    console.log(value); // 4
+    return value * 2;
+}).then(function onFulfilled(value) {
+    console.log(value); // 8
+    return value * 2;
+}).then(value => {
+    console.log(value); // 16
+    // 値を返さない場合は, undefinedを返す.
+}).then(value => {
+    console.log(value); // undefined
+});
+```
+
+#### コールバック関数でPromiseインスタンスを返す
++ Promiseチェーンでthen/catchが一度キャッチすると, Fulfilled状態なPromiseインスタンスで戻り値をラップして返すので, 次に呼ばれるチェーンメソッドは成功時(then)であった.
++ then/catchコールバックがPromiseインスタンスを戻り値にする場合, Promiseインスタンスの状態はFulfilled状態とは限らない. プログラマー側で状態を選択できる.
+
+具体例1<br>
+```
+Promise.resolve().then(function onFulfilledA() {
+    return Promise.reject(new Error("失敗"));
+}).then(function onFulfilledB() { // return Rejected-Promise Instance
+    // onFulfilledBは, 呼ばれない
+}).catch(function onRejected(error) {
+    console.log(error.message); // 失敗
+}).then(function onFulfilledC() { // return Fulfilled-Promise Instance
+    console.log("onFulfilledCは呼び出される");
+});
+```
+
+具体例2<br>
+```
+function main() {
+    return Promise.reject(new Error("エラー"));
+}
+
+// mainはRejectedなPromiseを返す
+main().catch(error => {
+    console.error(error); // Error: エラー
+    // Promiseチェーンはそのまま, エラーを継続させる
+    return Promise.reject(error);
+}).then(() => {
+    // 前のcatchでRejectedなPromiseが返されたため, スキップされる
+}).catch(error => {
+    console.log("メイン処理が失敗した");
+});
+```
+
+#### finally Promiseチェーンの最後に必ず処理を実行する \[ES2018\]
++ `try...catch...finally`構文と同じ
++ 非同期にリソース(ファイルディスクリプタ)などの取得に便利. 
++ `try { open(); ... read(); ... write(); ... close(); } catch (error) { ... }`
+```
+const promise = Math.random() < 0.5 ? Promise.resolve() : Promise.reject();
+promise.then(() => {
+    console.log("Promiseのthenメソッド");
+}).catch((error) => {
+    console.log("Promiseのcatchメソッド");
+}).finally(() => {
+    // 成功, 失敗のどちらの場合でも呼び出される
+    console.log("Promise finally done");
+});
+```
+
+具体例<br>
+```
+function dummyFetch(path) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            if (path.startsWith("/resource")) {
+                resolve({ body: `Response body of ${path}` });
+            } else {
+                reject(new Error("Not found"));
+            }
+        }, 1000 * Math.random()); // [0, 1]s
+    });
+}
+
+// リソースを取得中かどうかのフラグ
+let isLoading = true;
+dummyFetch("resource/A").then(response => {
+    console.log(response);
+}).catch(error => {
+    console.error(error);
+}).finally(() => {
+    isLoading = false;
+    console.log("Promiseのfinallyメソッド");
+});
+```
+
+#### Promiseチェーンで逐次処理
++ Promiseチェーンで非同期処理の流れを書く最大のメリットは, 非同期処理の様々なパターンに対応できること.
++ 典型的な例として, 複数の非同期処理を順番に処理していく逐次処理の例を示す.
++ 単純にthenメソッドで繋いでいくだけ.
+```
+// 非同期関数
+function dummyFetch(path) {
+    return new Promise((resolve, reject) => {
+         setTimeout(() => {
+             if (path.startsWith("/resource")) {
+                 resolve({ body: `Response body of ${path}`);
+             } else {
+                 reject(new Error("Not found"));
+             }
+         }, 1000 * Math.random());
+});
+
+// 同期処理
+const results = [];
+
+// Resource Aを取得する
+dummyFetch("/resource/A").then(response => {
+    results.push(response.body);
+    // Resource Bを取得する
+    return dummyFetch("/resource/B");
+}).then(response => {
+    result.push(response.body);
+}).then(() => {
+    console.log(results); // ["Response body of /resource/A", "Response body of /resource/B"]
+});
+```
+
+#### Promise.all()で複数のPromiseをまとめる
++ 複数のPromiseを使った非同期処理を一つのPromiseとして扱うことができる.
++ Promise.all()は, Promiseインスタンスの配列を受け取り, 新しいPromiseインスタンスを返す.
++ すべてのPromiseインスタンスがFulfilled状態となった場合, 返り値のPromiseインスタンスもFulfilled状態となる.
++ ひとつでもRejected状態となった場合, その時点で 返り値のPromiseインスタンスもRejected状態となる.
++ thenメソッドで登録したコールバック関数の実引数には, Promiseインスタンスの配列が入る. Promiseインスタンスの順序は, 定義時と同じ.
+```
+function delay(timeoutMs) {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve(timeoutMs);
+        }, timeoutMs);
+    });
+}
+
+const promise1 = delay(1);
+const promise2 = delay(2);
+const promise3 = delay(3);
+
+Promise.all([promise1, promise2, promise3]).then(function (values) {
+    console.log(values); // [1,2,3]
+    // 1は1ms後
+    // 2は2ms後
+    // 3は3ms後
+    // Promise.all().then(callback)は, 少なくとも3ms後に非同期実行される.
+});
+```
+
+##### 複数リソースをPromise.all()でまとめて取得する方法は, 逐次処理より拘束にアクセスできる
+```
+// 非同期関数
+function dummyFetch(path) {
+    return new Promise((resolve, reject) => {
+         setTimeout(() => {
+             if (path.startsWith("/resource")) {
+                 resolve({ body: `Response body of ${path}`);
+             } else {
+                 reject(new Error("Not found"));
+             }
+         }, 1000 * Math.random());
+});
+
+const fetchedPromise = Promise.all([
+    dummyFetch("/resource/A"),
+    dummyFetch("/resource/B")
+]);
+
+fetchPromise.then(([response1, responseB]) => {
+    console.log(responseA.body); // Response body of /resource/A
+    console.log(responseB.body); // Response body of /resource/B
+});
+```
+
++ 一つでもPromiseが失敗するとPromise.all()はRejected状態になるので, thenメソッドは実行されない.
+```
+// 非同期関数
+function dummyFetch(path) {
+    return new Promise((resolve, reject) => {
+         setTimeout(() => {
+             if (path.startsWith("/resource")) {
+                 resolve({ body: `Response body of ${path}`);
+             } else {
+                 reject(new Error("Not found"));
+             }
+         }, 1000 * Math.random());
+    });
+}
+
+const fetchedPromise = Promise.all([
+    dummyFetch("/resource/A"),
+    dummyFetch("/not_found/B")
+]);
+
+fetchPromise.then(([response1, responseB]) => {
+    console.log(responseA.body); // Response body of /resource/A
+    console.log(responseB.body); // Response body of /resource/B
+}).catch(error => {
+    console.error(error); // Error: Not found
+});
+```
+
+#### Promise.rase
++ Promise.all()は, 複数のPromiseが完了するまで待機する処理.
++ Promise.rase()は, 一つでもPromiseが完了した場合, 処理を実行する.
++ Promiseインスタンスの配列を受け取り, 新しいPromiseインスタンスを返す.
++ 配列の中で一番最初にSettled状態になったPromiseと同じ状態となる.
+```
+function delay(timeoutMs) {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve(timeoutMs);
+        }, timeoutMs);
+    });
+}
+
+const promise1 = delay(1);
+const promise2 = delay(2);
+const promise3 = delay(3);
+
+Promise.rase([promise1, promise2, promise3]).then(function (value) {
+    // 最も早く終了するPromiseはdelay(1) 1ms後のもの
+    console.log(values); // 1
+});
+```
+
+##### Promise.rase()で, 非同期処理のタイムアウトを実装できる
++ 基本的考え方 : timeout()関数のPromiseとタイムアウト対象のPromiseをraseで競わせる.
+```
+// `timeMs`ミリ秒後にrejectする非同期処理関数
+function timeout(timeoutMs) {
+    return new Promise((resolve, reject) => {
+        setTimeout(() => {
+            reject(new Error(`Timeout: ${timeoutMs}ミリ秒経過`));
+        }, timeoutMs);
+    });
+}
+
+// タイムアウト対象の非同期処理(Promiseインスタンス)
+function dummyFetch(path) {
+    return new Promise((resolve, reject) => {
+         setTimeout(() => {
+             if (path.startsWith("/resource")) {
+                 resolve({ body: `Response body of ${path}`);
+             } else {
+                 reject(new Error("Not found"));
+             }
+         }, 1000 * Math.random());
+    });
+}
+
+// 500ミリ秒以内にリソースを取得できなければ, 失敗(Rejected状態)時の処理が呼ばれる.
+Promise.rase([
+    dummyFetch("/resource/data"),
+    timeout(500),
+]).then(response => {
+    console.log(response.body); // Response body of /resource/data
+}).catch(error => {
+    console.log(error.message); // Timeout: 500ミリ秒経過
+});
+```
+
+## Async/Await Function \[ES2017\]
