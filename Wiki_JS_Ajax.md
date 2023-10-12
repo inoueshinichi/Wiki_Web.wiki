@@ -4,9 +4,8 @@
 + https://qiita.com/hisamura333/items/e3ea6ae549eb09b7efb9
 
 ## 概要
-+ 非同期通信
++ 非同期通信 (旧: XMLHttpRequest, 新: fetch API)
 + XMLHttpRequestオブジェクトで通信できる(パラメータにより同期通信も可能)
-+ 現在は非同期通信が当たり前.
 + ファイルデータのデファクトスタンダードは, XMLからJSONに変わった.
 
 ## XMLHttpRequest
@@ -38,7 +37,7 @@ ajax.send(null);
 | document | Document |
 | json | JSON |
 
-### データを受信する `onreadystatechange`イベント
+#### データを受信する `onreadystatechange`イベント
 + 非同期通信なので受信時用のハンドラを設定する
 + XMLHttpRequestオブジェクトが通信している間に, 状況が変化したときに何度も呼び出されるイベント
 + readyStateプロパティから状況を確認する
@@ -80,11 +79,4 @@ ajax.onreadystatechange = function() {
 #### 受信内容を示す`response`プロパティ
 + 受信した内容は, XMLHttpRequestオブジェクトの`response`プロパティで参照できる
 
-##### HTTPステータス(簡易)
-| HTTPステータス | 意味 |
-| :-- | :-- |
-| 200 | 正常終了 |
-| 301 | Webページが移動した(リダイレクト) |
-| 401 | 認証が必要(クライアント側) |
-| 404 | ファイルが見つからなかった |
-| 500 | サーバー内部エラー |
+### fetch API
