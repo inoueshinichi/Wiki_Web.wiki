@@ -15,5 +15,8 @@
 
 ## Scriptに直接埋め込む方式
 
+## Node.js+Babeによるビルド方式
 
-## create-react-appによるビルド方式
+
+## create-react-appパッケージ環境による方式
+
