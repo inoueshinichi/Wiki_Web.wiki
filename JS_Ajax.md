@@ -1,4 +1,4 @@
-# Ajaxの基本
+# Ajax(Asyncronous JavaScript And XML)の基本
 
 ## URL
 + https://qiita.com/hisamura333/items/e3ea6ae549eb09b7efb9
