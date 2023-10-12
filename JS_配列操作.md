@@ -56,8 +56,8 @@ const list8 = Array.from(list7);
 | 特定の範囲の要素を取得(コピー) | `array.slice([start [, end]])` |
 | 要素を先頭から検索 | `array.indexOf(searchElement [, fromIndex])` |
 | 要素を末尾から検索 | `array.lastIndexOf(searchElement [, fromIndex])` |
-| 要素を先頭から検索(Indexを取得) | `array.findIndex(callback)` |
-| 要素を先頭から検索(オブジェクトを取得) | `array.find(callback)` |
+| 任意の条件式によって配列を検索する(Indexを取得) | `array.findIndex(callback(value, index, array) { statements...; return bool; }, thisArg)` |
+| 任意の条件式によって配列を検索する(オブジェクトを取得) | `array.find(callback(value, index, array) { statements...; return bool; }, thisArg)` |
 | 要素を末尾から検索(オブジェクトを取得) | `array.findLast(callback)` |
 | 要素の存在チェック | `array.includes(searchElement [, fromIndex])` |
 | 要素を連結して文字列化(デフォルトはカンマ`,`) | `array.join([separator])` |
@@ -70,7 +70,9 @@ const list8 = Array.from(list7);
 | 配列を数値順に並べる(降順ソート: 戻り値が負数のとき交換, 昇順ソート: 戻り値が正数のとき交換) | `array.sort(callback(m,n) { statements...; return ret; })` |
 | 配列の内容を順に処理する | `array.forEach(callback(value, index, array) { statements...; return ret; }, thisArg)` |
 | 配列を指定したルールで加工する | `array.map(callback(value, index, array) { statements...; return ret; }, thisArg)` |
-| 配列をMap+Flatで出力する | `array.flatMap(callback(value, index, array) { statements...; return ret; }, depth, thisArg)` |
+| 配列をMap+Flatで出力する | `array.flatMap(callback(value, index, array) { statements...; return ret; }, thisArg)` |
+| 条件式に合致する要素が存在するか判定(any) | `array.some(callback(value, index, array) { statements...; return bool; }, thisArg)` |
+| 条件式に合致する要素が存在するか判定(all) | `array.every(callback(value, index, array) { statements...; return bool; }, thisArg)` |
 
 
 ### クラスメソッド一覧
