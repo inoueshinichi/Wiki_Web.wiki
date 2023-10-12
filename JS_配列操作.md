@@ -1,6 +1,41 @@
 # JS 配列操作の基本
 
-## 配列操作(簡易)
+## 配列の生成
+```
+// 配列リテラル
+let list1 = ['あ','い','う'];
+// new演算子
+let list2 = new Array('あ','い','う');
+
+// 長さ10の空の配列を生成
+let list3 = new Array(10);
+
+// 密配列と疎配列
+const sparseArray = [1, , 3];
+console.log(sparseArray.length); // 3
+console.log(sparseArray[1]); // undefined
+
+// 2次元配列
+const matrix = [
+  [ 'a', 'b' ],
+  [ 'c', 'd' ]
+];
+console.log(matrix[0][0]); // 'a'
+```
+
+## 配列操作一覧
+| 操作 | コマンド |
+| :-- | :-- |
+| 先頭に挿入 | `array.unshift(要素)` |
+| 先頭から抽出 | `array.shift()` |
+| 末尾に挿入 | `array.push(要素)` |
+| 末尾から抽出 | `array.pop()` |
+| 複数要素を追加/置換/削除 | `array.splice(start [, count [, items]])` |
+| 特定の範囲の要素を取得(コピー) | `array.slice([start [, end]])` |
+| 要素を先頭から検索 | `array.indexOf(searchElement [, fromIndex])` |
+| 要素を末尾から検索 | `array.lastIndexOf(searchElement [, fromIndex])` |
+
+## 追加・削除
 + push, pop, shift, unshift, splice, length, slice
 + `var 配列名 = [値1, 値2, 値3, 値4];`
 
@@ -14,30 +49,6 @@ pref.splice(1,2); // インデックス1から2個を削除 ('青森','岩手')
 var len = pref.length(); 
 var index = pref.indexOf('北海道');
 var prefCopy = pref.slice(); // 配列のコピー
-```
-
-### 配列の作成
-```
-const emptyArray = []
-const numbers = [1,2,3]
-
-// 2d matrix
-const matrix = [
-  [ 'a', 'b' ],
-  [ 'c', 'd' ]
-];
-
-console.log(numbers[0]); // 1
-console.log(matrix[0][0]); // 'a'
-console.log(numbers.length); // 3
-console.log(numbers[3]); // undefined
-```
-
-### 密配列と疎配列
-```
-const sparseArray = [1, , 3];
-console.log(sparseArray.length); // 3
-console.log(sparseArray[1]); // undefined
 ```
 
 ### \[ES2022\] Array.prototype.at
