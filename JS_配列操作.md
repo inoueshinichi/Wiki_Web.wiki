@@ -1,0 +1,177 @@
+# JS 配列操作の基本
+
+## 配列操作(簡易)
++ push, pop, shift, unshift, splice, length, slice
++ `var 配列名 = [値1, 値2, 値3, 値4];`
+
+```
+var pref = ['北海道', '青森', '岩手'];
+pref.push('宮城'); // 末尾に追加
+pref.pop(); // 末尾から取り出して削除
+pref.shift(); // 先頭を削除
+pref.unshift('北海道'); // 先頭に追加
+pref.splice(1,2); // インデックス1から2個を削除 ('青森','岩手')
+var len = pref.length(); 
+var index = pref.indexOf('北海道');
+var prefCopy = pref.slice(); // 配列のコピー
+```
+
+### 配列の作成
+```
+const emptyArray = []
+const numbers = [1,2,3]
+
+// 2d matrix
+const matrix = [
+  [ 'a', 'b' ],
+  [ 'c', 'd' ]
+];
+
+console.log(numbers[0]); // 1
+console.log(matrix[0][0]); // 'a'
+console.log(numbers.length); // 3
+console.log(numbers[3]); // undefined
+```
+
+### 密配列と疎配列
+```
+const sparseArray = [1, , 3];
+console.log(sparseArray.length); // 3
+console.log(sparseArray[1]); // undefined
+```
+
+### \[ES2022\] Array.prototype.at
++ Pythonのインデクシングと同じことができる
+```
+const array = ['a', 'b', 'c'];
+
+console.log(array.at(0)); // 'a'
+console.log(array.at(1)); // 'b'
+console.log(array.at(-1)); // 'c'
+console.log(array[array.length - 1]); // 'c'
+console.log(array[-1]); // undefined
+```
+
+### 配列オブジェクトの判定
++ `Array.isArray()`メソッドを使う
+```
+const obj = {};
+const array = [];
+
+console.log(Array.isArray(obj)); // false
+console.log(Array.isArray(array)); // true
+
+// typeof演算子では, 配列はオブジェクトと判定されるため, 使えない.
+console.log(typeof array); // "object"
+```
+
+### \[ES2015\] TypedArray
++ 固定長
++ 型付き
++ 用途は, バイナリデータのバッファ
+```
+const typedArray = new Int8Array(8);
+console.log(Array.isArray(typedArray)); // false
+```
+
+### undefinedの要素と未定義の要素の違い
++ 疎配列で, 該当するインデックスがない場合, undefinedを返す
++ 一方で, 密配列でundefinedを値とする配列はundefinedを返す
++ 疎配列と密配列のundefined値を判別することができない.
++ `Object.hasOwn()`静的メソッドで解決できる.
+```
+const denseArray = [1, undefined, 3];
+const sparseArray = [1, , 3];
+console.log(denseArray[1]); // undefined
+console.log(sparseArray[1]); // undefined
+
+// Object.hasOwn()メソッド
+console.log(Object.hasOwn(denseArray, 1)); // true
+console.log(Object.hasOwn(sparseArray, 1)); // false
+// true/falseを制御して処理する
+```
+
+
+### 配列から要素を検索
++ indexOf()
++ lastIndexOf()
++ indexOf()/lastIndexOf()メソッドは, プロパティ値が同じでも異なるインスタンスであれば, 異なるものと判別される.
++ findIndex()
++ lastIndexOf() `[ES2023]`
++ find() `[ES2015]`
++ findLast() `[ES2023]`
+```
+const obj = { key: "value" };
+const array = ["A", "B", obj];
+console.log(array.indexOf({key: "value"}); // arrayの`obj`と引数の`obj`は異なるインスタンス  => -1
+
+console.log(obj === { key: 'value' }); // false
+
+// 同じインスタンス`obj`で検索すれば問題ない
+console.log(array.indexOf(obj)); // 2
+```
++ 異なるインスタンスでプロパティ値が同一のものを検索するにはfindIndex()メソッドを使用する
+```
+const colors = [
+  {"color": "red"},
+  {"color": "green"},
+  {"color": "blue"}
+];
+
+const indexOfBlue = colors.findIndex((obj) => {
+  return obj.color === "blue";
+});
+
+console.log(indexOfBlue); // 2
+console.log(colors[indexOfBlue]); // {"color": "blue"}
+
+const blueColor = colors.find((obj) => {
+  return obj.color === "blue";
+});
+
+console.log(blueColor); // {"color": "blue"}
+
+const whiteColor = colors.find((obj) => {
+  return obj.color === "white";
+});
+
+console.log(whiteColor); // undefined
+```
++ findLastIndex(), findLast()の利用
+```
+const records = {
+  { date: "2020/12/1", count: 5 },
+  { date: "2020/12/2", count: 11 },
+  { date: "2020/12/3", count: 9 },
+  { date: "2020/12/4", count: 12 },
+  { date: "2020/12/5", count: 3 }
+];
+
+const lastRecordIndex = records.findLastIndex((record) => {
+  return record.count > 10;
+});
+
+const firstRecordIndex = records.findIndex((record) => {
+  return record.count > 10;
+});
+
+console.log(firstRecordIndex); // 1
+console.log(records[firstRecordIndex]); //  { date: "2020/12/2", count: 11 }
+console.log(lastRecordIndex); // 3
+console.log(records[lastRecordIndex:); // { date: "2020/12/4", count: 12 }
+
+const lastRecord = records.findLast((record) => {
+  return record.count > 10;
+});
+
+console.log(lastRecord); // { date: "2020/12/4", count: 12 }
+```
+
+### 指定範囲の要素を取得
+
+
+
+
+
+
+
