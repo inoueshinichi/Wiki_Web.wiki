@@ -23,6 +23,26 @@ const matrix = [
 console.log(matrix[0][0]); // 'a'
 ```
 
+## 配列のコピー
+```
+// スプレッド構文
+const list1 = ['a','b','c'];
+const list2 = [...list1];
+
+// sliceメソッド
+const list3 = ['d','e','f'];
+const list4 = list3.slice();
+
+// concatメソッド
+const list5 = ['g','h','i'];
+const list6 = list5.concat();
+
+// Array.fromメソッド
+const list7 = ['j','k','l'];
+const list8 = Array.from(list7);
+
+```
+
 ## 配列操作一覧
 
 ### インスタンスメソッド一覧
@@ -42,8 +62,17 @@ console.log(matrix[0][0]); // 'a'
 | 要素の存在チェック | `array.includes(searchElement [, fromIndex])` |
 | 要素を連結して文字列化(デフォルトはカンマ`,`) | `array.join([separator])` |
 | 入れ子配列をフラット化(デフォルトはdepth=1) | `array.flat([depth])` |
+| 配列内の要素を移動 | `array.copyWithin(target [, start [, end]])` |
+| 配列内を同一値で満たす | `array.fill(element,start [, end])` |
+| 配列を結合する | `array.concat(array)` |
+
 
 ### クラスメソッド一覧
+| 操作 | コマンド |
+| :-- | :-- |
+| 末尾インデックス対応(末尾：-1) | `Array.prototype.at(index)` |
+| 配列判定 | `Array.isArray(array)` |
+| 配列ライクなオブジェクトを配列化する(配列コピーに使える. ただし浅いコピー) | `Array.from(obj [, mapFn [, thisArg]])` |
 
 
 ## メソッドの利用例
