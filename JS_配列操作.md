@@ -23,6 +23,11 @@ const matrix = [
 console.log(matrix[0][0]); // 'a'
 ```
 
+## 配列の削除
+```
+let list = ['い','の','う','え'];
+list.length = 0; // 要素全削除になる. list = []
+
 ## 配列のコピー
 ```
 // スプレッド構文
@@ -76,6 +81,7 @@ const list8 = Array.from(list7);
 | 配列から条件に合致した要素だけを取得する | `array.filter(callback(value, index, array) { statements...; return bool; }, thisArg)` |
 | 配列内の要素を順に処理して1つにまとめる(左から) | `array.reduce(callback(result, value, index, array) { statements...; return ret; }, initial)` |
 | 配列内の要素を順に処理して1つにまとめる(右から) | `array.reduceRight(callback(result, value, index, array) { statements...; return ret; }, initial)` |
+| 配列を複製して指定した要素を変更して返す | `array.with(index, element)` |
 
 
 ### クラスメソッド一覧
