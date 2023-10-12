@@ -24,6 +24,8 @@ console.log(matrix[0][0]); // 'a'
 ```
 
 ## 配列操作一覧
+
+### インスタンスメソッド一覧
 | 操作 | コマンド |
 | :-- | :-- |
 | 先頭に挿入 | `array.unshift(element)` |
@@ -34,11 +36,19 @@ console.log(matrix[0][0]); // 'a'
 | 特定の範囲の要素を取得(コピー) | `array.slice([start [, end]])` |
 | 要素を先頭から検索 | `array.indexOf(searchElement [, fromIndex])` |
 | 要素を末尾から検索 | `array.lastIndexOf(searchElement [, fromIndex])` |
+| 要素を先頭から検索(Indexを取得) | `array.findIndex(callback)` |
+| 要素を先頭から検索(オブジェクトを取得) | `array.find(callback)` |
+| 要素を末尾から検索(オブジェクトを取得) | `array.findLast(callback)` |
 | 要素の存在チェック | `array.includes(searchElement [, fromIndex])` |
-| 要素を連結して文字列化(デフォルトカンマ`,`) | `array.join([separator])` |
-| 入れ子配列をフラット化 | 
+| 要素を連結して文字列化(デフォルトはカンマ`,`) | `array.join([separator])` |
+| 入れ子配列をフラット化(デフォルトはdepth=1) | `array.flat([depth])` |
 
-## 追加・削除
+### クラスメソッド一覧
+
+
+## メソッドの利用例
+
+### 追加・削除
 + push, pop, shift, unshift, splice, length, slice
 + `var 配列名 = [値1, 値2, 値3, 値4];`
 
@@ -105,13 +115,11 @@ console.log(Object.hasOwn(sparseArray, 1)); // false
 // true/falseを制御して処理する
 ```
 
-
 ### 配列から要素を検索
 + indexOf()
-+ lastIndexOf()
++ lastIndexOf()`[ES2023]`
 + indexOf()/lastIndexOf()メソッドは, プロパティ値が同じでも異なるインスタンスであれば, 異なるものと判別される.
 + findIndex()
-+ lastIndexOf() `[ES2023]`
 + find() `[ES2015]`
 + findLast() `[ES2023]`
 ```
