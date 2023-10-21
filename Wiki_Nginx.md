@@ -8,6 +8,7 @@
 
 ### nginx.conf テンプレート
 + /etc/nginx/nginx.conf
++ CertbotによるLet's Encript(CA)のSSL証明書付き設定
 ```
 user nginx;
 worker_processes auto;
