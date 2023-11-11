@@ -3,9 +3,9 @@
 
 | タイプ | 略式 | 名称 | 日本語 | アドレスとポートの関係 |
 | :-- | :-- | :-- | :-- | :-- |
-| A | EIM | Endpoint Independent Mapping | エンドポイント非依存マッピング | X1':x1'=X2':x2' |
-| B | ADM | Address Dependent Mapping | アドレス依存マッピング | x1'=x2', X1'!=X2' |
-| C | APDM | Address and Port Dependent Mapping | アドレス&ポート依存マッピング | X1':x1'!=X2':x2' | 
+| A | EIM | Endpoint Independent Mapping | エンドポイント非依存マッピング | X1':x1'=X2':x2' アドレスもポートも同じ窓口に向かう. |
+| B | ADM | Address Dependent Mapping | アドレス依存マッピング | x1'=x2', X1'!=X2' {Y1}も{Y2}も同じPortに向かう.アドレスは異なる. |
+| C | APDM | Address and Port Dependent Mapping | アドレス&ポート依存マッピング | X1':x1'!=X2':x2' {Y1},{Y2}ごとにNATが異なる(アドレス,ポート)の組を設定する | 
 
 ```
   
