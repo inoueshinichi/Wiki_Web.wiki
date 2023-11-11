@@ -18,3 +18,18 @@
         X1:x1 | | X2:x2
            {X1} {X2}
 ```
+
+## NATタイプの診断アルゴリズム
++ 一般的にUDPはタイプAである場合が多い.
+1. WAN_HostBでサーバーを起動する.
+2. LAN_HostAからWAN_HostBに対してUDP送信を行う.
+3. WAN_HostBは, NATから受信した(IPアドレス,Port番号)を保存する.
+4. WAN_HostCでサーバーを起動する.
+5. WAN_HostBからWAN_HostCへ(IPアドレス,Port番号)を送信する.
+6. WAN_HostCからLAN_HostAへ(IPアドレス,Port番号)を用いて送信する.
+7. LAN_HostAでWAN_HostCからのデータを受信に成功 -> タイプA(EIM)
+8. WAN_Host2からLAN_Aへデータをう送信.その際, 下記２つを試す.
+8-1. LAN_HostAがWAN_HostBに送信した際にWAN_HostB側で受信したPort番号
+8-2. 上記と異なるPort番号
+9-1. LAN_HostA側で(8-1)のパターンで受信できた場合 -> タイプC(APDM)の可能性.
+9-2. (8-2)のパターンで受信できた場合, タイプB(ADM)の可能性
