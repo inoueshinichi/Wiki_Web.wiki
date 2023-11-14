@@ -172,14 +172,14 @@ dev {
 2. 枠線の種類 `border-style: ◯;` 
 3. 枠線の色 `border-color: ◯;` 
 
-#### 上下左右の属性  
-+ border-top 上部の枠線
-+ border-right 右側の枠線
-+ border-bottom 下部の枠線
-+ border-left 左側の枠線
-+ `border-[DIRECTION]-width` 枠線の幅
-+ `border-[DIRECTION]-style` 枠線の種類
-+ `border-[DIRECTION]-color` 枠線の色
+#### border属性の詳細設定
++ `border-top: ◯;`
++ `border-right: ◯;`
++ `border-bottom: ◯;`
++ `border-left: ◯;`
++ 枠線の幅 `border-[top|left|right|bottom]-width: ◯;` 
++ 枠線の種類 `border-[top|left|right|bottom]-style: ◯;` 
++ 枠線の色 `border-[top|left|right|bottom]-color: ◯;` 
 
 #### padding属性
 + 要素内側の余白を決める. (外側はmargin)  
