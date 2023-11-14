@@ -327,6 +327,7 @@ https://search.yahoo.co.jp/search?p=html&search.x=1&fr=top_ga1_sa&tid=top_ga1_sa
 
 
 ## URL先動画の埋め込み `<iframe>`
++ https://github.com/inoueshinichi/Wiki_Web/wiki/Wiki_iframe
 + ブラウザ内にクロスオリジンのコンテンツウィンドウを表示できる.
 + 通常, ブラウザはAPI経由のクロスオリジンアクセスを禁止しているが, `<iframe>`を用いるとバックドアとして利用できる.
 + セキュリティの観点から機能が禁止されていることもありえる.
