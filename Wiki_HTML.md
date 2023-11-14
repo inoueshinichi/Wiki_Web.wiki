@@ -198,7 +198,18 @@
 #### reversed
 + 逆順に設定する
 
-
+### 記述リスト
++ dl : Description List
++ dt : Description Title
++ dd : Description display
+```
+<dl>
+  <dt>タイトル1</dt>
+  <dd>記述1</dd>
+  <dt>タイトル2</dt>
+  <dd>記述2</dd>
+</dt>
+```
 
 ### チェックボックス
 + `<input type="checkbox" name="パーツ名" value="送信する値">`
