@@ -326,6 +326,22 @@ https://search.yahoo.co.jp/search?p=html&search.x=1&fr=top_ga1_sa&tid=top_ga1_sa
 + 個人情報やパスワード, 大量のメッセージを送信する場合に使用する.
 
 
+## URL先動画の埋め込み `<iframe>`
++ ブラウザ内にクロスオリジンのコンテンツウィンドウを表示できる.
++ 通常, ブラウザはAPI経由のクロスオリジンアクセスを禁止しているが, `<iframe>`を用いるとバックドアとして利用できる.
++ セキュリティの観点から機能が禁止されていることもありえる.
++ ブラウザ位のAPI経由(REST API)とはことなる通信プロトコル.
++ `<iframe>`による埋込みウィンドウへのJSスクリプトによるアクセスは, クロスオリジンだと禁止されている(Read Only).
+
+### Youtube動画の埋め込み例
+```
+<iframe width="{width}" height="{height}" src="{Host}" title="{title}"
+ frameborder="0" allow="accelemeter; autoplay; clipboard-write; encrypted-media; 
+ gyroscope; picture-in-picture" allowfullscreen>
+</iframe>
+```
+
+
 ## 埋め込みJavaScript
 + `<script type="スクリプトのタイプ" language="スクリプト名"></script>`
 + typeとlanguageは省略可能
