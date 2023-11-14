@@ -181,9 +181,22 @@ dev {
 + 枠線の種類 `border-[top|left|right|bottom]-style: ◯;` 
 + 枠線の色 `border-[top|left|right|bottom]-color: ◯;` 
 
-#### padding属性
-+ 要素内側の余白を決める. (外側はmargin)  
-+ `style="padding: 20px;"`
+### padding属性
++ 要素内側の余白を決める.
++ ショートバンドプロパティ `padding: 20px;`
++ `padding-top: ◯;`
++ `padding-bottom: ◯;`
++ `padding-left: ◯;`
++ `padding-right: ◯;`
+
+### margin属性
++ 要素外側の余白を決める.
++ ショートバンドプロパティ `margin: 20px;`
++ `margin-top: ◯;`
++ `margin-left: ◯;`
++ `margin-right: ◯;`
++ `margin-bottom: ◯;`
+
 ```
  -----------------------------
  |           ↕ margin        |
@@ -202,6 +215,28 @@ dev {
 + `margin: 上の余白 左右の余白 下の余白;`(左右をまとめて指定するパターン)
 + `margin: 上下の余白 左右の余白;`(上下と左右をまとめて指定するパターン)
 + `margin: 上下左右の余白;`(上下左右をまとめて指定するパターン)
+
+## `position` 要素がどのように配置されるか設定
++ `position: [static(デフォルト) | relative | absolute | fixed | sticky ];`
+
+| プロパティ | 意味 |
+| :-- | :-- |
+| static | z-indexが指定できない. |
+| relative | 子要素にabsoluteを指定すると,relativeを指定した要素が基準位置となる. |
+| absolute | relativeと組み合わせて使う |
+| fixed | ブラウザ基準. ブラウザのスクロールに追従しない | 
+| sticky | 親要素のスクロールに応じて、要素を固定表示. (固定位置はブラウザを基準とする) |
+
+
+### 基準位置から見て▢がどれだけ移動するかを指定する
++ `top: ◯;`
++ `left: ◯;`
++ `right: ◯;`
++ `bottom: ◯;`
+
+### 奥行き表現 z-index
++ 値が大きいほど手前に表示される.
++ `z-index: ◯;`
 
 ## CSSファイルの参照方法
 ### CSSの内部参照(\<header\>要素内での\<style\>属性(CSS)の書式)
