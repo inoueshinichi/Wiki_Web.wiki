@@ -155,6 +155,8 @@ dev {
 ```
 
 ## フォント
++ `font-family: [FAMILY], [serif | san-serif | ヒラギノ角ゴシック | など ];`
+
 | font-famiryの値 | 説明 |
 | :-- | :-- |
 | serif | セリフ体(明朝体)で表示される |
