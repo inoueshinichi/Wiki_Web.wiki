@@ -290,12 +290,33 @@ style.css
 + 透明度 : 0 ~ 1.0
 
 ## box-shadowプロパティ ドロップシャドウを掛ける
-+ `box-shadow: x位置 y位置 ぼかし 色`
++ `box-shadow: 左右 上下 ぼかし 広がり 色 Inset`
 ```
 button {
   box-shadow: 0 0 8px rgba(0,0,0,.4);
 }
 ```
+
+## 画像を背景にする
++ `background-image: url(...);`
++ `background-size: [auto | contain | cover | % | px ];`
++ coverは縦横比を維持したまま画面いっぱいに表示
++ `background-position: [center | left | right | top | bottom | % | px];`
++ `background-repeat: [repeat(デフォルト) | repeat-x | repeat-y | no-repeat];`
+
+### 輪郭線 `outline: ◯;`
++ `outline-style: ◯;`
++ `outline-width: ◯;`
++ `outline-color: ◯:`
+
+### 境界線 `border: ◯;`
++ `border-style: ◯;`
++ `border-width: ◯;`
++ `border-color: ◯:`
+
+### 四つ角の曲率 `border-radius: ◯;`
+
+
 
 ## フォームのラベルを指定する\<label\>
 ```
