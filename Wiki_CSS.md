@@ -109,6 +109,16 @@
 | :visited | 既に訪れたリンク先要素 |
 + 古いブラウザーは対応できないものがある
 
+### 疑似タグ (CSSからHTMLタグを追加する機能)
++ CSSの指定タグの前後(before/after)にタグを追加できる
+```
+. {class} {tag}::[before|after] {
+  constent: '';
+  display: block;
+  ....
+}
+```
+
 ### CSSの詳細度(Speciality)
 + CSSは「よりその要素を詳細に示したものを優先する」というルールの元でスタイルが要素に適用される
 + 下記の`<div class="container">`に対するCSSスタイルを適用する場合, `dev`より`container`が優先される!
