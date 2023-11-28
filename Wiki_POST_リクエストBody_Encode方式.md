@@ -14,4 +14,10 @@
 + `multipart/form-data`は, フォームの各項目毎に補助情報を付与することで, バイナリデータとテキストデータを混在して送信できる.
 + `multipart/form-data`は, `<form enctype='multipart/form-data'>`で使用可能になる.
 
+## Node.jsのExpressでの対応
+```
+const express = require('express');
+const app = express();
 
+app.use(express.json()); // application/json形式に対応する
+app.use(express.urlencoded({ extended: true })); // 
