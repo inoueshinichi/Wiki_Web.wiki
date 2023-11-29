@@ -44,3 +44,11 @@
   -------------
 ```
 
+#### フレックスボックスレイアウト
+```
+  <div class="container"> // 親要素
+    <div class="item1">item1</div> // 子要素
+<div class="item1">item1</div> // 子要素
+<div class="item1">item1</div> // 子要素
+<div class="item1">item1</div> // 子要素
+```
