@@ -5,6 +5,22 @@
 +
 +
 
+## 親要素のグリッドレイアウト定義
++ `display: grid;`
++ `grid-template-rows[columns]: 100px 100px 100px;`
++ `grid-template-rows[columns]: repeat(3, 100px);`
++ `grid-template-rows[columns]: repeat(auto-fit, 100px);` // 自動で折り返す. 便利.
++ `grid-template-rows[columns]: 1fr 2fr 1fr;` // 1/4 1/2 1/4
+
+## 子要素のグリッドレイアウト定義
++ `column-gap: 10px;`
++ `row-gap: 10px;`
++ `grid-column-start: 1;`
++ `grid-column-end: 4;`
++ `grid-row-start: 2;`
++ `grid-row-end: 4;`
+
+
 ### フレックスボックスレイアウトとグリッドレイアウトの差異
 ```
   Flex Box Layout
