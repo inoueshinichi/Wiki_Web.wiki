@@ -46,9 +46,22 @@
 
 #### フレックスボックスレイアウト
 ```
+// HTML
   <div class="container"> // 親要素
     <div class="item1">item1</div> // 子要素
-<div class="item1">item1</div> // 子要素
-<div class="item1">item1</div> // 子要素
-<div class="item1">item1</div> // 子要素
+    <div class="item2">item2</div> // 子要素
+    ...
+    <div class="item9">item9</div> // 子要素
+  </div>
+
+// CSS
+  .container {
+    display: flex; // フレックスボックスレイアウト定義
+    flex-direction: row; // 主軸は水平方向
+    justify-content: space-around; // 均等配置
+    flex-wrap: wrap; // 画面サイズに追従して折返しを行う
+  }
+
+  .container
+    
 ```
