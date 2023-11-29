@@ -374,10 +374,12 @@ button {
 ```
 
 ## 表示方法を設定する displayプロパティ
-+ インライン(inline)・・・改行されない
-+ ブロック(block)・・・改行される
++ `display: [inline|block|flex|grid|none]`
++ inline・・・改行されない(ボックスレイアウト)
++ block・・・改行される(ボックスレイアウト)
 + ノン(none)・・・表示させない
-+ `display: [inline|block|none]`
++ flex・・・フレックスボックスレイアウト
++ grid・・・グリッドボックスレイアウト
 
 ## 文字の太さを調整する font-weightプロパティ
 + 100~900までの100ずつの単位
