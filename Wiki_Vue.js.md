@@ -1,5 +1,6 @@
 # Vue.jsの基本
 + ビュー(見た目)の生成に特化したフレームワーク
++ 競合はReact
 
 ## URL
 + https://ja.vuejs.org
