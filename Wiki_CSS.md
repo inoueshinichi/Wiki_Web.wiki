@@ -445,6 +445,11 @@ button {
 + 0: 完全透明 ~ 1: 不透明
 + `opacity: 0.5;`
 
+## 要素を変形させる `transform`
++ 並進 : `translate()`
++ 回転 : `rotate()`, `rotateX()`, `rotateY()`, `rotateZ()`, `rotate3D()`
++ 傾斜 : 'skew()`
++ 拡縮 : 'scale()`
 
 ## CSSアニメーションをつける
 + 疑似クラスのないセレクターに指定する
