@@ -1,4 +1,4 @@
-# Wiki_POST_リクエストBody_Encode方式
+# Wiki_POST_リクエストボディのエンコード方式
 
 ## 参考
 + https://zenn.dev/bigen1925/books/introduction-to-web-application-with-python/viewer/post-parameters
