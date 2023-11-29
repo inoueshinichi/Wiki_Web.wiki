@@ -4,6 +4,11 @@
 + https://zenn.dev/bigen1925/books/introduction-to-web-application-with-python/viewer/post-parameters
 + https://nodejs.keicode.com/nodejs/express-params-multipart.php
 
+## 主な3つのリクエストボディのエンコード方式
++ application/x-www-form-urlencoded
++ multipart/form-data
++ application/json
+
 ## 要約
 + HTTPのPOST時のBodyのエンコード方式は複数ある
 + 近年は,テキストベースの`application/json`を用いる.
