@@ -55,6 +55,7 @@
   </div>
 
 // CSS
+  // 親要素
   .container {
     display: flex; // フレックスボックスレイアウト定義
     flex-direction: row; // 主軸は水平方向
@@ -62,6 +63,8 @@
     flex-wrap: wrap; // 画面サイズに追従して折返しを行う
   }
 
-  .container
-    
+  // 子要素
+  .container div {
+    align-items: stretch; // 子要素は副軸方向いっぱいに広げる
+  }
 ```
