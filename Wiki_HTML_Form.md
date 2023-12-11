@@ -141,6 +141,10 @@
 ### `<input>`要素
 + typeでデータ形式を指定する
 + `<input name="{NAME}" type="{TYPE}"></input>`
++ name : 一意な名前
++ required : 必須入力
++ multiple : 複数指定 (if type="file", type="image") 
++ disabled : 入力成否
 
 #### `<input>`要素のtype属性
 | type | 説明 |
@@ -156,10 +160,13 @@
 
 ### `<textarea>`要素
 + `<textarea name="{NAME}"></textarea>"
++ name : 一意な名前
++ required : 必須入力
 + cols : 列数
 + rows : 行数
 + disable : 入力成否
 + readonly : 読み取りのみ
+
 
 ### `<select>`要素
 + 
