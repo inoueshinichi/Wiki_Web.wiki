@@ -45,4 +45,20 @@
 + `<input type="submit">`
 + `<input type="image">`
 
+### encrypt
++ method属性が`POST`であるとき、リクエストの本体(payload)のエンコード方式を指定する.
++ MIMEタイプを指定する.
++ 近年は`<form>`を用いず`Content-Type: application/json utf-8;`形式でバイナリをBASE64文字列に変換してすべてテキストベースでやり取りするのが主流.
++ 下記のformenctype属性で上書き可能
+
+#### リクエストの本体(payload)のエンコード方式
+| MIMEタイプ | 説明 |
+| :-- | :-- |
+| application/x-www-form-encoded | リクエスト本体をURL文字列(URLで有効な文字列)にエンコードする. |
+| multipart/form-data | `<form>`内の各タグに識別子を付けてエンコードする. `<form>`に`<input type="file">がある場合に使用する. 文字列とバイナリを混在できる. | text/plain | charset-typeの文字コードで表現された素のテキストデータ. デバッグ時に有効. |
+
+#### formenctype属性を指定できるform内タグ
++ `<button>`
++ `<input type="submit">`
++ `<input type="image">`
 
