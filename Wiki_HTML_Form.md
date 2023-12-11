@@ -18,7 +18,7 @@
 </form>
 ```
 
-## <form>のオプション
+## `<form>`のオプション
 + accept-charset
 + action
 + autocomplete
