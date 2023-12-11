@@ -103,3 +103,29 @@
 + `<input type="submit">`
 + `<input type="image">`
 
+### autocapitalize
++ iOSのSafari用. 
++ `none`,`sentences`,`words`,`charasets`から選択する.
+
+### rel
++ 注釈やリンク種別を並べて指定する.
++ `rel = "{1} {2} {3} ... {N}"
+
+#### 注釈
+| 注釈 | 内容 |
+| :-- | :-- |
+| external | - |
+| nofollow | - |
+| opener | - |
+| noopener | - |
+| nopreferrer | - |
+
+#### リンク種別
+| リンク種別 | 内容 |
+| :-- | :-- |
+| help | - |
+| prev | - |
+| next | - |
+| search | - |
+| lisence | - |
+
