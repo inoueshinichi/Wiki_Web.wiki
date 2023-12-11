@@ -30,6 +30,27 @@
 + autocapitalize
 + rel
 
+### name
++ form名前. フォーム内で一意かつ空文字であってはならない. 必ず指定する.
+
+### target
++ formを送信した後に受け取ったレスポンスの表示先を示す.
++ 指定形式は, 閲覧コンテキスト(タブ, ウィンドウ, インラインフレーム等)の名前やキーワード.
++ 下記のformtarget属性で上書き可能
+
+#### 特別なtargetキーワード
+| キーワード | 意味 |
+| :-- | :-- |
+| _self | (デフォルト) 現在と同じ閲覧コンテキストに読み込む |
+| _blank | 無名の新規閲覧コンテキストに読み込む(新規タブを創る?) |
+| _parent | 現在の親閲覧コンテキストに読み込む. 親がない場合, _selfと同等. |
+| _top | 最上位(root)の閲覧コンテキストに読み込む. |
+
+#### formtarget属性を指定できるform内タグ
++ `<button>`
++ `<input type="submit">`
++ `<input type="image">`
+
 
 ### accept-charset
 + デフォルトはHTMLページと同じエンコーディング
@@ -69,6 +90,15 @@
 + 下記のformmethod属性で上書き可能
 
 #### formmethod属性を指定できるform内タグ
++ `<button>`
++ `<input type="submit">`
++ `<input type="image">`
+
+### novalidate
++ この属性を定義すると, formデータの検証が行われない.
++ 下記のformnovalidation属性で上書き可能
+
+#### formnovalidation属性を指定できるform内タグ
 + `<button>`
 + `<input type="submit">`
 + `<input type="image">`
