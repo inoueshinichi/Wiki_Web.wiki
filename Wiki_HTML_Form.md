@@ -18,7 +18,7 @@
 </form>
 ```
 
-## `<form>`のオプション
+## formのオプション
 + accept-charset
 + action
 + autocomplete
@@ -40,9 +40,9 @@
 + URLが決まっていない/開発中は, `#`を指定すると<form>タグがあるページにリダイレクトされる(画面表示が変わらない)
 + 下記のformaction属性で上書き可能. method="dialog"が指定されている場合, 無視される.
 
-#### formaction属性を指定できる<form>内タグ
-+ <button>
-+ <input type="submit">
-+ <input type="image">
+#### formaction属性を指定できるform内タグ
++ `<button>`
++ `<input type="submit">`
++ `<input type="image">`
 
 
