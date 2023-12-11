@@ -62,3 +62,14 @@
 + `<input type="submit">`
 + `<input type="image">`
 
+### method
++ GET : formデータは, action属性で指定したURLの末尾にURLクエリ(?key1=value1&key2=value2...)として追加する.
++ POST : formデータは, リクエスト本体(payload)に指定エンコード方式で格納して送信される.
++ DIALOG : `<dialog>`要素の中に`<form>`要素がある場合に使用し, 送信操作を行うとダイアログが閉じてsubmitイベントを発行するが, 実際にformデータの送信はしない.
++ 下記のformmethod属性で上書き可能
+
+#### formmethod属性を指定できるform内タグ
++ `<button>`
++ `<input type="submit">`
++ `<input type="image">`
+
