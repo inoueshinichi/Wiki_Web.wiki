@@ -520,4 +520,3 @@ a {
   translation-duration: 0.2s;
 }
 ```
-```
