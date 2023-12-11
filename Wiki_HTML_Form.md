@@ -18,3 +18,31 @@
 </form>
 ```
 
+## <form>のオプション
++ accept-charset
++ action
++ autocomplete
++ enctype
++ method
++ name
++ novalidate
++ target
++ autocapitalize
++ rel
+
+
+### accept-charset
++ デフォルトはHTMLページと同じエンコーディング
++ "utf-8"一択
+
+### action
++ フォーム送信後に受信して処理するプログラムのURL
++ URLが決まっていない/開発中は, `#`を指定すると<form>タグがあるページにリダイレクトされる(画面表示が変わらない)
++ 下記のformaction属性で上書き可能. method="dialog"が指定されている場合, 無視される.
+
+#### formaction属性を指定できる<form>内タグ
++ <button>
++ <input type="submit">
++ <input type="image">
+
+
