@@ -160,7 +160,7 @@
 
 ### `<textarea>`要素
 + `<textarea name="{NAME}"></textarea>"
-+ name : 一意な名前
+
 + required : 必須入力
 + cols : 列数
 + rows : 行数
@@ -169,5 +169,32 @@
 
 
 ### `<select>`要素
-+ 
++ name : 一意な名前
++ autofocus : 
++ disabled : 
++ form : 
++ multiple : 
++ required : 
++ size : 
+
+
+### `<option>`要素
++ label : 
++ selected : 
++ value : どの項目が選択されたのかを認識するためのもの. フォーム送信時に, select要素とoption要素のvalueの値がペアになってサーバ上のプログラムに送信される.
+
+
+## cursor属性
+
+| 属性 | 形状 |
+| :-- | :-- |
+| default | 矢印 |
+| pointer | ミッキーの指 |
+| crosshair | 十字線 |
+| help | ? |
+| wait | - |
+| progress | - |
+
+
+
 
