@@ -131,16 +131,16 @@
 
 
 ## フォーム内タグ
-+ `<input type="{TYPE}"></input>`
++ `<input name="{NAME}" type="{TYPE}"></input>`
 + `<button></button>`
 + `<label for="{ID}"></label>`
-+ `<textarea></textarea>`
-+ `<select><option></option>...</select>`
++ `<textarea name="{NAME}"></textarea>`
++ `<select name="{NAME}"><option></option>...</select>`
 
 
 ### `<input>`要素
 + typeでデータ形式を指定する
-+ `<input type="{TYPE}"></input>`
++ `<input name="{NAME}" type="{TYPE}"></input>`
 
 #### `<input>`要素のtype属性
 | type | 説明 |
@@ -152,5 +152,15 @@
 | "radio" | ラジオボタン |
 | "image" | 画像ファイル形式 (image/png, image/jpg) |
 | "file" | 任意のファイル形式 |
-| "submit" | `<button>` | 
+| "submit" | `<button>`と同じ | 
+
+### `<textarea>`要素
++ `<textarea name="{NAME}"></textarea>"
++ cols : 列数
++ rows : 行数
++ disable : 入力成否
++ readonly : 読み取りのみ
+
+### `<select>`要素
++ 
 
