@@ -495,28 +495,4 @@ button {
 + max : 1,000,000,000
 + 100, 200, 300,...と区切りをつけて設定するほうが良い
 
-## <a>要素全体をリンクエリアにする
-```
-// html
-<a href="{URL}">
-  <img src="{your/path/to/img} alt="" />
-  <div>Image Caption</div>
-</a>
 
-// css
-a {
-  display: block;
-}
-```
-
-## マウスを置いたときに拡大表示する
-```
-// html
-<div class="target">Mouse Hover Target</div>
-
-// css
-.target:hover {
-  transform: scale(1.05);
-  translation-duration: 0.2s;
-}
-```
