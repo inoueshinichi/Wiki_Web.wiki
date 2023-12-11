@@ -69,7 +69,7 @@
 ### encrypt
 + method属性が`POST`であるとき、リクエストの本体(payload)のエンコード方式を指定する.
 + MIMEタイプを指定する.
-+ 近年は`<form>`を用いず`Content-Type: application/json utf-8;`形式でバイナリをBASE64文字列に変換してすべてテキストベースでやり取りするのが主流.
++ 近年はHTMLの`<form>`を用いず, JSを使用して`Content-Type: application/json utf-8;`形式でバイナリをBASE64文字列に変換してすべてテキストベースでやり取りするのが主流.
 + 下記のformenctype属性で上書き可能
 
 #### リクエストの本体(payload)のエンコード方式
