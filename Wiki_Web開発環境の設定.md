@@ -22,7 +22,7 @@
 // フォルダ構成
 ws
  |- public
- |       |- index1.html // Electronや複数静的ファイルを持つ構成の場合は, レンダリング用HTMLの粒度を制御する
+ |       |- index1.html // Electron環境や複数静的ファイルを持つフロントエンド構成の場合は, レンダリング用HTMLの粒度を制御する
  |       |- index2.html
  |       |- index3.html
  |       |- static
