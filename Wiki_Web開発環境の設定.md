@@ -1,5 +1,6 @@
 # Web開発環境の設定
-+ Node.jsでは, `*.mjs`でESと認識する.
++ Node.jsでは, `*.mjs`でES, `*.cjs`or`*.js`でCommonJSと認識する.
++ TypeScriptは, CommonJSとEcmaScriptの両方を使える. 
 + Webpackでは, ファイル内に`import/export`が存在するとESと認識する.
 + Webpackでは, ファイル内に`module.exports = { ... }`が存在するとエラーとなる.
 + Webpackでは, `const lib = require("lib");`構文があるファイルは, CommonJSと認識する.
