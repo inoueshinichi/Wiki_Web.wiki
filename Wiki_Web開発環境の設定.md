@@ -22,7 +22,9 @@
 // フォルダ構成
 ws
  |- public
- |       |- index.html
+ |       |- index1.html // Electronや複数静的ファイルを持つ構成の場合は, レンダリング用HTMLの粒度を制御する
+ |       |- index2.html
+ |       |- index3.html
  |       |- static
  |               |- css
  |               |- js
@@ -90,7 +92,7 @@ ws
 
 
 ### tsconfig.json(フロントエンド/バックエンドの一般的なTS設定ファイル)の設定
-+ `npx tsc --init`でtsconfig.jsonを生成（必要に応じて編集
++ `npx tsc --init`でtsconfig.jsonを生成（必要に応じて編集)
 ```
 {
   "compilerOptions": {
