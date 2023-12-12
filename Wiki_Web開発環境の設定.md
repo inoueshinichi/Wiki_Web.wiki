@@ -1,4 +1,4 @@
-# Web開発環境の設定
+# Web開発環境の設定 (JS,TS,Babel,Webpack,Node,React,Electron)
 
 ## 要点
 + Node.jsでは, `*.mjs`でES, `*.cjs`or`*.js`でCommonJSと認識する.
