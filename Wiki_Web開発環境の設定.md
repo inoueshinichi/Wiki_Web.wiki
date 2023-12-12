@@ -75,7 +75,7 @@ ws
 + `style-loader` (--save-dev)
 + `sass` (--save-dev)
 + `sass-loader` (--save-dev)
-+ `ts-loader` (--save-dev) ※ Webpackで直接TSをバンドルする場合. (今回は, TSでコンパイルしたJSをバンドルするので使わない.)
++ `ts-loader` (--save-dev) ※ Webpackで直接TSをバンドルする場合. (今回は, TSでコンパイルしたJSをバンドルするので使わない?)
 
 ##### react関連
 + `react` (--save)
@@ -210,6 +210,88 @@ ws
   ]
 ```
 
+### Webpackの設定(webpack.config.js)
+```
+// Reactの変換設定
+const path = require('path');
+const webpack = require('webpack');
+
+module.exports = {
+  // モード値を production に設定すると最適化された状態で、
+  // development に設定するとソースマップ有効でJSファイルが出力される
+  mode: 'development', // "production" | "development" | "none"
+
+  devtool: "source-map", // *.js.mapが出力される
+
+  // バンドルする粒度を制御
+  entry: {
+      index_bundle1: path.join(__dirname, 'dst', 'bundle1', 'buldle1_entry.js'),
+      index_bundle2: path.join(__dirname, 'dst', 'bundle2', 'bundle2_entry.js'),
+  },
+
+  output: {
+      path: path.join(__dirname, "public", "static", "js"),
+      filename: '[name].js'
+    },
+
+  module: {
+    rules: [
+      // JSの場合
+      {
+        test: /\.js[x]?$/, 
+        loader: 'babel-loader',
+        exclude: [
+          /node_modules/, 
+          /src\//,
+          /dst\//
+        ],
+        options: {
+          presets: [
+            '@babel/preset-env',
+            '@babel/preset-react',
+          ]
+        }
+      },
+      // TSの場合
+      {
+        test: /\.ts[x]?$/,
+        loader: 'babel-loader',
+        exclude: [
+          /node_modules/,
+          /src\//,
+          /dst\//
+        ],
+        options: {
+          presets: [
+            '@babel/prest-env',
+            '@babel/preset-react',
+            '@babel/preset-typescript'
+          ]
+        }
+      },
+      // CSSの場合
+      {
+        test: /\.css$/,
+        use: [
+          'style-loader',
+          {
+            loader: 'css-loader'
+          }
+        ]
+      }
+    ]
+  },
+
+  target: 'node',
+
+    resolve: {
+        extensions: [".js", ".jsx"]
+    },
+
+    plugins: []
+}
+```
+
 ## Electron環境の設定
 + Electron環境の設定は, 一般のフロントエンドとバックエンドを混ぜるので特殊な開発環境を構築しなければならない
 
@@ -224,7 +306,7 @@ ws
   "scripts": {
     "start": "npx electron .",
     "build-app": "npx tsc -p tsconfig.app.json",
-    "build-render": "npx tsc -p tsconfig.json",
+    "build-renderer": "npx tsc -p tsconfig.json",
     "bundle": "npx webpack",
     "build-watch": "npx tsc --watch",
     "bundle-watch": "npx webpack --watch",
@@ -476,5 +558,113 @@ ws
     "./src/render/**/*.tsx" ,
     "./src/preload.ts"
   ]
+}
+```
+
+### Webpackの設定(webpack.config.js) @ Electron
+```
+// Reactの変換設定
+const path = require('path');
+const webpack = require('webpack');
+
+// 変換対象から除外するモジュール(Electron)
+const externalPlugins = new webpack.ExternalsPlugin('commonjs', [
+    'app',
+    'auto-updater',
+    'browser-window',
+    'content-traicing',
+    'dialog',
+    'electron',
+    'gloal-shortcut',
+    'ipc',
+    'menu',
+    'menu-item',
+    'power-monitor',
+    'protocol',
+    'tray',
+    'remote',
+    'web-frame',
+    'clipboard',
+    'crash_reporter',
+    'screen',
+    'shell'
+]);
+
+
+module.exports = {
+  // モード値を production に設定すると最適化された状態で、
+  // development に設定するとソースマップ有効でJSファイルが出力される
+  mode: 'development', // "production" | "development" | "none"
+
+  devtool: "source-map", // *.js.mapが出力される
+
+  // バンドルする粒度を制御
+  entry: {
+      index_bundle1: path.join(__dirname, 'dst', 'bundle1', 'buldle1_entry.js'),
+      index_bundle2: path.join(__dirname, 'dst', 'bundle2', 'bundle2_entry.js'),
+  },
+
+  output: {
+      path: path.join(__dirname, "public", "static", "js"),
+      filename: '[name].js'
+    },
+
+  module: {
+    rules: [
+      // JSの場合
+      {
+        test: /\.js[x]?$/, 
+        loader: 'babel-loader',
+        exclude: [
+          /node_modules/, 
+          /src\//,
+          /dst\//
+        ],
+        options: {
+          presets: [
+            '@babel/preset-env',
+            '@babel/preset-react',
+          ]
+        }
+      },
+      // TSの場合
+      {
+        test: /\.ts[x]?$/,
+        loader: 'babel-loader',
+        exclude: [
+          /node_modules/,
+          /src\//,
+          /dst\//
+        ],
+        options: {
+          presets: [
+            '@babel/prest-env',
+            '@babel/preset-react',
+            '@babel/preset-typescript'
+          ]
+        }
+      },
+      // CSSの場合
+      {
+        test: /\.css$/,
+        use: [
+          'style-loader',
+          {
+            loader: 'css-loader'
+          }
+        ]
+      }
+    ]
+  },
+
+  target: 'node',
+
+    resolve: {
+        extensions: [".js", ".jsx"]
+    },
+
+    plugins: [
+      externalPlugins
+    ]
 }
 ```
