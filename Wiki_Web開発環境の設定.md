@@ -32,8 +32,13 @@ ws
  |                   |- bundle2.js
  |                   |- bundle3.js
  |- src
- |    |- src1.ts
- |    |- src2.ts
+ |    |- bundle1
+ |    |        |- src1-1.ts
+ |    |        |- src1-2.ts
+ |    |- bundle2
+ |             |- src2-1.ts
+ |             |- src2-2.ts           
+ |    
  |    // Electronの場合は, メインプロセス(app)とレンダラープロセス(renderer)でフォルダを分ける. そして, preload.tsファイルを追加する.
  |    |- app
  |    |    |- main_clipboard.ts
@@ -46,6 +51,14 @@ ws
  |- dst
  |    |- src1.js
  |    |- src2.js
+ |    // Electronの場合は, メインプロセス(app)とレンダラープロセス(renderer)でフォルダを分ける. そして, preload.tsファイルを追加する.
+ |    |- app
+ |    |    |- main_clipboard.js
+ |    |
+ |    |- renderer
+ |    |         |- index_clipboard.js
+ |    |
+ |    |- preload.ts
  |
  |- package.json
  |- package-lock.json
@@ -225,8 +238,8 @@ module.exports = {
 
   // バンドルする粒度を制御
   entry: {
-      index_bundle1: path.join(__dirname, 'dst', 'bundle1', 'buldle1_entry.js'),
-      index_bundle2: path.join(__dirname, 'dst', 'bundle2', 'bundle2_entry.js'),
+      index_bundle1: path.join(__dirname, 'dst', 'bundle1', 'src1-1.js'),
+      index_bundle2: path.join(__dirname, 'dst', 'bundle2', 'src2-1.js'),
   },
 
   output: {
