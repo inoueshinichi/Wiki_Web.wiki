@@ -684,7 +684,7 @@ module.exports = {
 ### preload.js (メインプロセスとレンダラープロセスのブリッジ)
 + セキュリティを向上させる(インターネットに公開されるレンダラープロセスからメインプロセス(OSを弄る側)へのアクセスを制限する)
 + 必ず `nodeIntegration: false` にする
-+ フロントエンドのwindowオブジェクトと同じ機能を果たすオブジェクトを`electron`としてpreload.tsで定義する.
++ フロントエンドのwindowのプロパティオブジェクトと同じ機能を果たすオブジェクトを`electron`としてpreload.tsで定義する.
 + レンダラープロセス側とメインプロセス側の通信は必ず`electron`オブジェクトを介して行う.
 ```
 // eslint-disable-next-line
