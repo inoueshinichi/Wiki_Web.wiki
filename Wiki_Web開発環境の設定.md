@@ -36,11 +36,11 @@ ws
  |    |- src2.ts
  |    // Electronの場合は, メインプロセス(app)とレンダラープロセス(renderer)でフォルダを分ける. そして, preload.tsファイルを追加する.
  |    |- app
- |    |    |- electron_main.ts
+ |    |    |- main_clipboard.ts
  |    |
  |    |- renderer
- |    |         |- index_render1.ts
- |    |         |- index_render2.ts
+ |    |         |- index_clipboard.ts
+ |    |
  |    |- preload.ts
  |
  |- dst
@@ -600,8 +600,7 @@ module.exports = {
 
   // バンドルする粒度を制御
   entry: {
-      index_bundle1: path.join(__dirname, 'dst', 'bundle1', 'buldle1_entry.js'),
-      index_bundle2: path.join(__dirname, 'dst', 'bundle2', 'bundle2_entry.js'),
+      clipboard_bundle: path.join(__dirname, 'dst', 'renderer', 'index_clipboard.js'),
   },
 
   output: {
@@ -703,4 +702,301 @@ contextBridge.exposeInMainWorld('electron', {
 
     writeFile: (data: any): void => ipcRenderer.send('writeFile', data),
 });
+```
+
+### メインプロセス側プログラム(main_clipboard.ts)
+```
+// const electron = require('electron');
+import { app, BrowserWindow, ipcMain, clipboard } from 'electron';
+import * as path from 'path';
+import { writeFileSync } from 'fs';
+
+/* レンダラープロセスに公開するAPI */
+// on = handle at Main
+// send = invoke at Renderer
+
+// Main -> Renderer
+ipcMain.handle('get-clipboard-text', (event) => {
+    const clipboardText = clipboard.readText();
+    return clipboardText;
+});
+
+// Main <- Renderer
+ipcMain.handle('set-clipboard-text', (event, text) => {
+    clipboard.writeText(text);
+});
+
+// Main <- Renderer
+ipcMain.on('writeFile', (event, data) => {
+    const jsonStr = JSON.stringify(data, null, 4);
+    writeFileSync(path.join(app.getPath('userData')), jsonStr, 'utf8');
+});
+
+
+app.on('ready', createWindow);
+
+function createWindow(): void {
+
+    // Top-Level ウィンドウ
+    let win = new BrowserWindow({
+        width: 1024,
+        height: 768,
+        webPreferences: {
+            nodeIntegration: false,
+            contextIsolation: true,
+            preload: path.join(__dirname, "..", "preload.js")
+        }
+    });
+
+    // console.log(`[Check __dirname] ${__dirname}`);
+    const pathname: string = path.join(__dirname, "..", "..", "html", "clipboard_index.html");
+    // console.log(`[Check pathname] ${pathname}`);
+
+    // ローカルファイル
+    win.loadFile(pathname);
+
+    /* レンダラープロセスのためのデバッグツール設定 */
+    win.webContents.openDevTools();
+
+    // htmlをロードしてから画面表示させる
+    win.on('ready-to-show', () => {
+        win.show();
+    });
+
+    win.on('show', () => {
+        console.log('show browser-window.');
+    });
+
+    // コールバック
+    const fn = (event: any) => {
+        console.log('[Callback] focus: ' + event.sender/*.id*/);
+    }
+
+    
+} // function createWindow(): void
+
+// app.whenReady().then(createWindow); // 非同期
+
+
+/* イベント */
+
+// 起動処理の完了
+app.on('will-finish-launching', () => {
+    /* windowsではここに初期化処理を記述する */
+    // macOSのCOCOAフレームワークにあるapplicationWillFinishLaunchingイベントに相当する
+    console.log('[Event] will-finish-launching');
+});
+
+// 初期化処理終了(macOS)
+// app.on('ready', () => {
+//     /* macOSではこちらに初期化処理を記述する */
+//     console.log('[Event] ready');
+// });
+
+
+// ウィンドウがフォーカスされた
+app.on('browser-window-focus', (event: any) => {
+    console.log('[Event] browser-window-focus; Forcacing window with ' + event.sender/*.id*/);
+});
+
+// ウィンドウのフォーカスが外れた
+app.on('browser-window-blur', (event: any) => {
+    console.log('[Event] browser-window-blur; Unforcasing widnow with ' + event.sender/*.id*/);
+});
+
+// event.sender: イベントが発生したウィンドウ
+// evnet.sender.id: イベントが発生したウィンドウのID(Unique)
+
+// BrowserWindowが生成された
+app.on('browser-window-created', (event: any) => {
+    console.log('[Event] browser-window-created: ' + event.sender/*undefined*/);
+});
+
+// Webコンテンツが生成された
+app.on('web-contents-created', (event: any) => {
+    console.log('[Event] web-contents-created: ' + event.sender/*undefined*/);
+});
+
+// 全ウィンドウ削除時
+app.on('window-all-closed', () => {
+    console.log("[Event] window-all-closed; Electron has closed all windows.");
+    if (process.platform == 'darwin') {
+        app.quit();
+    }
+});
+
+// Windowsの場合, すべてのウィンドウを閉じ始める前に呼ばれる
+app.on('before-quit', () => {
+    // macOSの場合アプリを落とす直前に呼ばれる.
+    console.log("[Event] before-quit; Electron is going to remove all windows.");
+});
+
+// Windowsの場合, 終了する直前に呼ばれる
+app.on('will-quit', () => {
+    // macOSの場合アプリを落とす直前に呼ばれる.
+    console.log("[Event] will-quit; Electron is quiting...");
+});
+
+// 終了時に呼ばれる
+app.on('quit', () => {
+    console.log("[Event] quit; Electron has quited (terminated).");
+});
+```
+
+### レンダラープロセス側プログラム(index_clipboard.ts)
+```
+import React from 'react';
+import ReactDOM from 'react-dom';
+
+// レンダラープロセスのコンテキストにあるスクリプトは, CommonJS(Node.js)のrequireを使えない.
+// TSコンパイルで内部的にCommpnJSのrequireが呼び出されるので注意. 
+// 基本、レンダラープロセスのコンテキスト(Webフロントエンド)ではCommonJSの文脈を使わない.
+// const electron = require('electron');
+// const clipboard = electron.clipboard;
+// import { clipboard } from "electron";
+
+// Eelectronでは, preload.js内にcontextBridge.exposeInMainWorldメソッドで,
+// メインプロセス側のメソッドをブラウザのwindow.*を通して使用する。
+// https://chiilabo.com/2021-12/electron-require-error-process-script-context/
+console.log('[Check window.electron]');
+console.log(window.electron);
+console.log('[End]');
+
+type ClipboardState = {
+    text: string;
+    isActive: boolean;
+    zen2han: boolean;
+};
+
+class ClipboardApp extends React.Component {
+    state: ClipboardState;
+
+    constructor(props: Readonly<{}>) {
+        super(props);
+        this.state = {
+            text: "ＡＢＣこんにちはHelloWorldＸＹＺ",
+            isFirst: false,
+            isActive: false,
+            zen2han: true,
+        };
+
+        // クリップボード監視用タイマーをセット
+        setInterval((e: any): void => this.tick(), 1000);
+    }
+
+    // 全角英数を半角英数に変換する
+    convToHalfWidth(str: string): string {
+        const s2: string = str.replace(/[Ａ-Ｚａ-ｚ０-９]/g, (s: string) => {
+            return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+        });
+        return s2;
+    }
+
+    async tick(): void {
+        if (!this.state.isActive) {
+            return;
+        }
+
+        let text: string;
+        let flag: boolean = this.state.isFirst;
+        if (!flag) {
+            text = this.state.text;
+            flag = true;
+        } else {
+            text = await window.electron.getClipboardText();
+        }
+        // text = this.state.text;
+        
+        let clip: string;
+        if (this.state.zen2han) {
+            clip = this.convToHalfWidth(text);
+        }
+        if (clip !== text) {
+            await window.electron.setClipboardText(clip);
+        }
+
+        // 再描画
+        this.setState({
+            text: clip,
+            isFirst: flag
+        });
+    }
+
+    changeState(e: React.ChangeEvent<HTMLInputElement>): void {
+        const name: string = e.target.name;
+        // 再描画
+        this.setState({
+            [name]: !this.state[name]
+        });
+    }
+
+    // クリップボードの入力再描画用
+    doChange(e: React.ChangeEvent<HTMLInputElement>): void {
+        const clipboardText: string = e.target.value;
+        // 再描画
+        this.setState({
+            text: clipboardText
+        });
+    }
+
+    render(): React.ReactNode {
+        const taStyle: {} ={
+            width: '100%',
+            height: '300px',
+            backgroundColor: '#F4F4F4'
+        };
+
+        return (
+            <div className='window'>
+                <div className='window-content'>
+                    <div className='pane-group'>
+                        <div className='pane-sm sidebar'>
+                            <div>
+                                <ul className='list-group'>
+                                    <li className='list-group-item'>
+                                        <label>
+                                            <input type='checkbox'
+                                                checked={this.state.isActive}
+                                                name='isActive'
+                                                onChange={e => this.changeState(e)}
+                                            />
+                                            監視を有効
+                                        </label>
+                                    </li>
+                                    <li className='list-group-item'>
+                                        <label>
+                                            <input type='checkbox'
+                                                checked={this.state.zen2han}
+                                                name='zen2han'
+                                                onChange={e => this.changeState(e)}
+                                            />
+                                            全角英数を半角英数にする
+                                        </label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div className='pane'>
+                            <div className='padded-more'>
+                                クリップボード:<br />
+                                <textarea style={taStyle} 
+                                    value={this.state.text}
+                                    onChange={e => this.doChange(e)} />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+}
+
+// React < 17.x
+ReactDOM.render(<ClipboardApp />, document.getElementById('root'));
+
+// Recomend : React > 18.x
+// const root = ReactDOM.createRoot(
+//     document.getElementById('root') as HTMLElement
+// );
+// root.render(<ClipboardApp />);
 ```
