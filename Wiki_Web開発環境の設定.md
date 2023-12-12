@@ -210,7 +210,35 @@ ws
   ]
 ```
 
-#### tfconfig.app.json(※Electronの場合. メインプロセス用)の設定
+## Electron環境の設定
++ Electron環境の設定は, 一般のフロントエンドとバックエンドを混ぜるので特殊な開発環境を構築しなければならない
+
+### package.json(※Electronの場合, scriptをメインプロセス用とレンダラープロセス用に分ける)
+```
+{
+  "private": true,
+  "name": "sample_app_with_ts",
+  "version": "1.0.0",
+  "description": "Electronではじめるデスクトップ開発(TypeScript)",
+  "main": "./dst/app/main_clipboard.js",
+  "scripts": {
+    "start": "npx electron .",
+    "build-app": "npx tsc -p tsconfig.app.json",
+    "build-render": "npx tsc -p tsconfig.json",
+    "bundle": "npx webpack",
+    "build-watch": "npx tsc --watch",
+    "bundle-watch": "npx webpack --watch",
+    "lint": "npx ts-lint",
+    "test": "npx ts-jest"
+  },
+  "author": "inoue.shinichi.1800@gmail.com",
+  "license": "ISC",
+  
+  ~~~ devDependenciesとdependenciesは(略) ~~~
+}
+```
+
+### tfconfig.app.json(※Electronの場合. メインプロセス用)の設定
 + メインプロセス側は, CommonJSで作成する -> "module": "CommonJS"
 + preload.tsを読み込む設定 -> include: [ "./src/preload.ts" ]
 ```
