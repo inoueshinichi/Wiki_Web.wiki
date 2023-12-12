@@ -7,7 +7,7 @@
 ## CommonJSのExport
 + 1または2を使用する. 併用不可.
 1. `exports.{your_object} = {your_object}`
-2. `exports.module = { ... }`
+2. `module.exports = { ... }`
 
 ## EcmaScriptのExport
 + 1または2を使用する. 併用可能.
