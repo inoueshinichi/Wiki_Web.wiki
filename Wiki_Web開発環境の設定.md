@@ -10,8 +10,12 @@
 + `package.json`,`tfconfig.json`,`webpack.config.js`の3ファイルで環境を創る.
 + `$ npx tsc --init`でtsconfig.jsonを作成&初期化.
 + `$ npx tsc`or`npx tsc --watch`でTSをJSにトランスパイル.
-+ Electronの場合, srcをメインプロセス(src/app)とレンダラープロセス(src/renderer)に分ける.
-+ Electronの場合, TS設定ファイルをメインプロセス用(tfconfig.app.json)とレンダラープロセス用(tfconfig.json)に分ける.
+
+### Electron環境構築の特異性
++ メインプロセスはNode環境と同じなので, CommonJSで作成する. -> バックエンド
++ レンダラープロセスはBrowser環境と同じなので, EcmaScriptで作成する. -> フロントエンド
++ srcをメインプロセス(src/app)とレンダラープロセス(src/renderer)に分ける.
++ TS設定ファイルをメインプロセス用(tfconfig.app.json)とレンダラープロセス用(tfconfig.json)に分ける.
 
 ## 参考
 +
