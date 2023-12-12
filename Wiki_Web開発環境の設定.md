@@ -28,6 +28,14 @@ ws
  |- src
  |    |- src1.ts
  |    |- src2.ts
+ |    // Electronの場合は, メインプロセス(app)とレンダラープロセス(renderer)でフォルダを分ける. そして, preload.tsファイルを追加する.
+ |    |- app
+ |    |    |- electron_main.ts
+ |    |
+ |    |- renderer
+ |    |         |- index_render1.ts
+ |    |         |- index_render2.ts
+ |    |- preload.ts
  |
  |- dst
  |    |- src1.js
