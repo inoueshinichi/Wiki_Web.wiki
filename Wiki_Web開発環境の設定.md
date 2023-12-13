@@ -33,8 +33,16 @@ ws
  |               |- css
  |               |- js
  |                   |- bundle1.js // Webpackでbundleの粒度を制御する
- |                   |- bundle2.js
+ |                   |- bundle1.LISENCE.txt
+ |                   |- bundle1.js.map
+ |                   |- ~
+ |                   |- bundle2.js // 分割したbundleファイルを動的importすると描画時のロード時間の短縮につながる.
+ |                   |- bundle2.LISENCE.txt
+ |                   |- bundle2.js.map
+ |                   |- ~
  |                   |- bundle3.js
+ |                   |- bundle3.LISENCE.txt
+ |                   |- bundle3.js.map
  |- src
  |    |- bundle1
  |    |        |- src1-1.ts
@@ -50,7 +58,7 @@ ws
  |    |- renderer
  |    |         |- index_clipboard.ts
  |    |
- |    |- preload.ts
+ |    |- preload.ts (レンダラープロセス(Browser)側のwindow配下のプロパティをここで定義して, メインプロセス(Node)側との通信セキュリティを高める)
  |
  |- dst
  |    |- src1.js
