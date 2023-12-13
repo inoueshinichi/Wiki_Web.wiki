@@ -250,8 +250,8 @@ module.exports = {
 
   // バンドルする粒度を制御
   entry: {
-      index_bundle1: path.join(__dirname, 'dst', 'bundle1', 'src1-1.js'),
-      index_bundle2: path.join(__dirname, 'dst', 'bundle2', 'src2-1.js'),
+      bundle1: path.join(__dirname, 'dst', 'bundle1', 'src1-1.js'),
+      bundle2: path.join(__dirname, 'dst', 'bundle2', 'src2-1.js'),
   },
 
   output: {
