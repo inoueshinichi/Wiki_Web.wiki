@@ -3,3 +3,9 @@
 
 ## 参考
 + MWD https://developer.mozilla.org/ja/docs/Web/HTML/Element/iframe
++ Window跨ぎ(Same-Origin, Cross-Origin) https://ja.javascript.info/cross-window-communication
+
+### iframeのwindowへのアクセス
++ iframe.contentWindow
++ iframe.conetntDocument
++ iframe.onloadコールバック関数
