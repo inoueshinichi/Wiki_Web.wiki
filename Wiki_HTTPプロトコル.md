@@ -79,8 +79,23 @@
 | 430 | - | - |
 | 431 | Request Header Fields Too Large | リクエストヘッダーが長すぎるため、サーバが処理を拒否 |
 
-
-
-
 ### 500番台
++ サーバエラー
+
+| ステータスコード | シンボル | 意味 |
+| :-- | :-- | :-- |
+| 500 | Internal Server Error | 一般的なサーバ内エラー | 
+| 501 | Not Implemented | サーバがリクエストに満たすのに必要な機能をサポートしていない |
+| 502 | Bad Gateway | ゲートウェイ・プロキシサーバが不正なリクエストを受け取り拒否した |
+| 503 | Service Unavailable | 一時的にサーバにアクセスできない |
+| 504 | Gateway Timeout | リクエストを送ったサーバからの適切なレスポンスが無くタイムアウトした. ネットワークに問題があることが多い | 
+| 505 | HTTP Version Not Supported | HTTPバージョンがサーバによってサポートされていない |
+| 506 | Variant Also Negotiates | Transparent Content Negotiation in HTTPで定義されている拡張ステータスコード. URLを返すコンテンツ配置ミス等によるエラー |
+| 507 | Insufficient Storage | WebDAV拡張ステータスコード. サーバで処理するためのストレージ容量不足. |
+| 508 | Loop Detected | 無限ループに陥っているためサーバが処理を終了 |
+| 509 | - | - |
+| 510 | Not Extended | 主に静的ファイルへのアクセス集中による一時的に表示されない状態エラー |
+| 511 | Network Authentication Required | ネットワーク認証が必要 |
+
+
 
