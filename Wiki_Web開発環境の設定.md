@@ -6,7 +6,8 @@
 + Webpackでは, ファイル内に`import/export`が存在するとESと認識する.
 + Webpackでは, ファイル内に`module.exports = { ... }`が存在するとエラーとなる.
 + Webpackでは, `const lib = require("lib");`構文があるファイルは, CommonJSと認識する.
-+ Babelは, WebpackのLoaderとして取り込む. `.babelrc`は使わない.
++ Babelは, `babel.config.js`で設定する.
++ Webpackに`babel-loader`を通じて, `babel.config.js`の設定を注入する.
 + `package.json`,`tfconfig.json`,`webpack.config.js`の3ファイルで環境を創る.
 + `$ npx tsc --init`でtsconfig.jsonを作成&初期化.
 + `$ npx tsc`or`npx tsc --watch`でTSをJSにトランスパイル.
@@ -77,7 +78,7 @@ ws
  |- webpack.config.js
  |- tfconfig.json (フロントエンド/バックエンドの一般的なTS設定ファイル)
  |~~~
- |- babel.config.js (必要ないが, 一応明記)
+ |- babel.config.js
  |~~~
  |- tfconfig.app.json (※Electronの場合. メインプロセス用)
  |- tfconfig.json (※Electronの場合, レンダラープロセス用)
@@ -233,6 +234,18 @@ ws
     "./src/**/*.ts",
     "./src/**/*.tsx"
   ]
+```
+
+### Babelの設定(babel.config.js)
++
+```
+module.exports = {
+    "presets": [ 
+        "@babel/preset-env",
+        "@babel/preset-react",
+        "@babel/preset-typescript"
+     ]
+}
 ```
 
 ### Webpackの設定(webpack.config.js)
@@ -693,17 +706,7 @@ module.exports = {
 }
 ```
 
-### Babelの設定(Electron) ※多分いらない
-+
-```
-module.exports = {
-    "presets": [ 
-        "@babel/preset-env",
-        "@babel/preset-react",
-        "@babel/preset-typescript"
-     ]
-}
-```
+
 
 ### preload.js (メインプロセスとレンダラープロセスのブリッジ)
 + セキュリティを向上させる(インターネットに公開されるレンダラープロセスからメインプロセス(OSを弄る側)へのアクセスを制限する)
