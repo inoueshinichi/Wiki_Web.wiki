@@ -92,6 +92,7 @@ ws
 + `@babel/core` (--save-dev)
 + `@babel/preset-env` (--save-dev)
 + `@babel/preset-react` (--save-dev)
++ `@babel/preset-typescript` (--save-dev)
 
 ##### webpack関連
 + `webpack` (--save-dev)
@@ -255,10 +256,10 @@ const path = require('path');
 const webpack = require('webpack');
 
 module.exports = {
-  // モード値を production に設定すると最適化された状態で、
-  // development に設定するとソースマップ有効でJSファイルが出力される
+  // モード値を production に設定すると最適化
   mode: 'development', // "production" | "development" | "none"
 
+  // development に設定するとソースマップ有効でJSファイルが出力される
   devtool: "source-map", // *.js.mapが出力される
 
   // バンドルする粒度を制御
@@ -277,45 +278,49 @@ module.exports = {
       // JSの場合
       {
         test: /\.js[x]?$/, 
-        loader: 'babel-loader',
+        use: 'babel-loader',
         exclude: [
           /node_modules/, 
           /src\//,
           /dst\//
-        ],
-        options: {
-          presets: [
-            '@babel/preset-env',
-            '@babel/preset-react',
-          ]
-        }
+        ]
       },
       // TSの場合
       {
         test: /\.ts[x]?$/,
-        loader: 'babel-loader',
+        use: 'ts-loader',
         exclude: [
           /node_modules/,
           /src\//,
           /dst\//
         ],
-        options: {
-          presets: [
-            '@babel/prest-env',
-            '@babel/preset-react',
-            '@babel/preset-typescript'
-          ]
-        }
       },
       // CSSの場合
       {
         test: /\.css$/,
         use: [
           'style-loader',
-          {
-            loader: 'css-loader'
-          }
-        ]
+          'css-loader'
+        ],
+        exclude: [
+          /node_modules/,
+          /src\//,
+          /dst\//
+        ],
+      },
+      // SASSの場合
+      {
+        test: /\.sass$/,
+        use: [
+          'style-loader',
+          'css-loader',
+          'sass-loader'
+        ],
+        exclude: [
+          /node_modules/,
+          /src\//,
+          /dst\//
+        ],
       }
     ]
   },
