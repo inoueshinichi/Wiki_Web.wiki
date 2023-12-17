@@ -77,7 +77,7 @@ ws
  |- package-lock.json
  |- webpack.config.js
  |- tfconfig.json (フロントエンド/バックエンドの一般的なTS設定ファイル)
- |~~~
+ |- postcss.config.json
  |- babel.config.js
  |~~~
  |- tfconfig.app.json (※Electronの場合. メインプロセス用)
