@@ -656,45 +656,49 @@ module.exports = {
       // JSの場合
       {
         test: /\.js[x]?$/, 
-        loader: 'babel-loader',
+        use: 'babel-loader',
         exclude: [
           /node_modules/, 
           /src\//,
-          /dst\/app\//
-        ],
-        options: {
-          presets: [
-            '@babel/preset-env',
-            '@babel/preset-react',
-          ]
-        }
+          /dst\//
+        ]
       },
       // TSの場合
       {
         test: /\.ts[x]?$/,
-        loader: 'babel-loader',
+        use: 'ts-loader',
         exclude: [
           /node_modules/,
           /src\//,
-          /dst\/app\//
+          /dst\//
         ],
-        options: {
-          presets: [
-            '@babel/prest-env',
-            '@babel/preset-react',
-            '@babel/preset-typescript'
-          ]
-        }
       },
       // CSSの場合
       {
         test: /\.css$/,
         use: [
           'style-loader',
-          {
-            loader: 'css-loader'
-          }
-        ]
+          'css-loader'
+        ],
+        exclude: [
+          /node_modules/,
+          /src\//,
+          /dst\//
+        ],
+      },
+      // SASSの場合
+      {
+        test: /\.sass$/,
+        use: [
+          'style-loader',
+          'css-loader',
+          'sass-loader'
+        ],
+        exclude: [
+          /node_modules/,
+          /src\//,
+          /dst\//
+        ],
       }
     ]
   },
