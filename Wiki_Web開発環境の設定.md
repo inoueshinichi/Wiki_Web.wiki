@@ -94,15 +94,25 @@ ws
 + `@babel/preset-react` (--save-dev)
 + `@babel/preset-typescript` (--save-dev)
 
+##### sass関連
++ `sass` (--save-dev)
+
+##### postcss関連
++ `postcss` (--save-dev)
+
+##### typescript関連
++ `typescript` (--save-dev)
++ `@types/node` (--save-dev)
+
 ##### webpack関連
 + `webpack` (--save-dev)
 + `webpack-cli` (--save-dev)
 + `babel-loader` (--save-dev)
 + `css-loader` (--save-dev)
 + `style-loader` (--save-dev)
-+ `sass` (--save-dev)
 + `sass-loader` (--save-dev)
-+ `ts-loader` (--save-dev) ※ Webpackで直接TSをバンドルする場合. (今回は, TSでコンパイルしたJSをバンドルするので使わない?)
++ `ts-loader` (--save-dev)
++ `postcss-loader` (--save-dev)
 
 ##### react関連
 + `react` (--save)
@@ -110,11 +120,8 @@ ws
 + `@types/react` (--save-dev)
 + `@types/react-dom` (--save-dev)
 
-##### node関連
-+ `@types/node` (--save-dev)
 
-##### typescript関連
-+ `typescript` (--save-dev)
+
 
 ##### electron関連
 + `electron` (--save)
