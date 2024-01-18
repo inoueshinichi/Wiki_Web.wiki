@@ -62,8 +62,8 @@ getWeather({ temperature: 25, humidity: 76 });
 + Last-Modified
 + Params
 
-サーバ側で定義した独自レスポンスヘッダへのアクセス権限をブラウザに対して許可するには,</br>
-許可したいレスポンスヘッダをAccess-Control-Expose-Headersに明記する.</br>
-※ Set-CookieとSet-Cookie2は, 設定しても意味がないので注意.</br>
+サーバ側で定義した独自レスポンスヘッダへのアクセス権限をブラウザに対して許可するには,<br>
+許可したいレスポンスヘッダをAccess-Control-Expose-Headersに明記する.<br>
+※ Set-CookieとSet-Cookie2は, 設定しても意味がないので注意.<br>
 
 
