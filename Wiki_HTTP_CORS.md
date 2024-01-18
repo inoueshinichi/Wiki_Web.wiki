@@ -16,9 +16,41 @@
 ##### JSONP
 1. 事前にgetWeatherのようなデータを受け取るためのグローバル関数を定義する
 2. <script>タグを生成してgetWeatherという関数名をCallbackクエリパラメータとして与える.
-3. 
+3. サーバ側はデータをgetWeather(...)呼び出しにラップするようなレスポンスを動的に生成する.
+4. クライアント側でスクリプトが実行されると, getWeather関数が実行されてデータを取得できる.
++ `<script src="~"></script>`は, 任意のクロスオリジンなリモートスクリプトを実行できる.
+
+```
+// クライアント側でコールバック関数を定義
+function getWeather({ temperature, humidity }) {
+  alert(`Temp: ${temperature}, Humid: ${humidity}`);
+}
+
+// コールバック関数をクロスオリジン経由で転送
+let script = document.createElement('script');
+script.src = "http://another.com/weather.json?callback=getWeather";
+document.body.append(script);
+
+// サーバから期待するレスポンス
+getWeather({ temperature: 25, humidity: 76 });
+```
++ クライアント側とサーバ側で合意のとれた通信なのでハッキングではない.
 
 #### XMLHTTPRequestやfetchAPIを用いる方法
-+ 単純なリクエスト
++ 単純なリクエスト・・・特別な方法でなく, <form> or <script>で作成できるもの.
 + 単純でないリクエスト(Prelightリクエストでサーバ側のセキュリティを覗き見して以降、アクセスする方式)
+
+##### 単純なリクエストの条件
++ Method: GET, POST, HEAD
++ Header: Accept, Accept-Language, Content-Language, Content-Type(text/plain, application/x-www-form-urlencoded, multipart/form-data)
+
+単純なリクエストの挙動</br>
++ CORSに対する単純なリクエストの場合, クライアント側は必ずOriginヘッダを追加する. (Origin: リクエスト元オリジン)
++ サーバはリクエストのOriginヘッダを確認して, レスポンスヘッダにAccess-Control-Allow-Originを追加する.
++ クライアント(ブラウザ)は, サーバからのレスポンスヘッダ内にあるAccess-Control-Allow-Originを確認するとJSに処理を渡す.
++ CORSの場合, JSはデフォルト状態で単純なリクエストに対するレスポンスにしかアクセスできない.
+
+##### 単純でないリクエスト
+1. Prelightリクエストを送信してサーバ側のセキュリティ状況を確かめる
+2. セキュリティ合意の下, 以降の通信を開始する
 
