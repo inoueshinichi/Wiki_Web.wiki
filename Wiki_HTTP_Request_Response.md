@@ -2,6 +2,7 @@
 
 ## 参考
 + MDN公式 https://developer.mozilla.org/ja/docs/Web/API/Request
++ MDN公式 https://developer.mozilla.org/ja/docs/Web/API/Response
 
 ## Request
 ```
@@ -47,6 +48,26 @@ const res = new Response();
 | :-- | :-- | :-- |
 | *.body | ReadableStream | レスポンスのボディ |
 | *.bodyUsed | boolean | 使用中のレスポンスか否か |
-| 
+| *.headers | Headers | レスポンスヘッダ |
+| *.ok | boolean | 2xx台でtrue |
+| *.redirected | boolean | リダイレクトされた結果か否か(URLに対して複数のエントリーがあるか否か) |
+| *.status | number | ステータスコード (1xx[継続中], 2xx[成功], 3xx[リダイレクト], 4xx[クライアントエラー], 5xx[サーバエラー]) |
+| *.statusText | string | ステータスコードに対応したメッセージ |
+| *.trailers | Promise<Headers> | HTTPのTrailer @ en-us |
+| *.type | string | レスポンスの種類. basicやcorsなど |
+| *.url | string | 自身ホスト側のURL | 
+
+### Responseのメソッド
+| メソッド | 戻り値の型 | 内容 |
+| :-- | :-- | :-- |
+| *.text() | Promise<string> | application/text. ボディの文字列 |
+| *.arrayBuffer() | Promise<ArrayBuffer> | バイナリ配列 |
+| *.blob() | Promise<Blob> | Web用の構造化バイナリデータ |
+| *.clone() | Response | レスポンスの複製 |
+| *.error() | Response | ネットワークに関連した新規のResponseオブジェクト |
+| *.formData() | Promise<FormData> | application/x-www-form-dataまたはmultipart/form-dataによるNameとURL文字列による構造化されたフォームデータ |
+| *.json() | Promise<JSON> | application/json. JSON形式の文字列データ |
+| *.redirect() | Response | 異なるURLで新規レスポンスを生成する |
+
 
  
