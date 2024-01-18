@@ -6,14 +6,14 @@
 + 
 + 
 
-### CORSリクエストの種類
+## CORSリクエストの種類
 + XMLHTTPRequestやfetchAPIを用いる方法
 + 上記以外の方法(古いやり方)
 
-#### XMLHTTPRequestやfetchAPIを用いない方法(古いやり方)
+### XMLHTTPRequestやfetchAPIを用いない方法(古いやり方)
 + JSONP(JSPN with padding)プロトコル
 
-##### JSONP
+#### JSONP
 1. 事前にgetWeatherのようなデータを受け取るためのグローバル関数を定義する
 2. <script>タグを生成してgetWeatherという関数名をCallbackクエリパラメータとして与える.
 3. サーバ側はデータをgetWeather(...)呼び出しにラップするようなレスポンスを動的に生成する.
@@ -36,11 +36,11 @@ getWeather({ temperature: 25, humidity: 76 });
 ```
 + クライアント側とサーバ側で合意のとれた通信なのでハッキングではない.
 
-#### XMLHTTPRequestやfetchAPIを用いる方法
+### XMLHTTPRequestやfetchAPIを用いる方法
 + 単純なリクエスト・・・特別な方法でなく, <form> or <script>で作成できるもの.
 + 単純でないリクエスト(Prelightリクエストでサーバ側のセキュリティを覗き見して以降、アクセスする方式)
 
-##### 単純なリクエストの条件
+#### 単純なリクエストの条件
 + Method: GET, POST, HEAD
 + Header: Accept, Accept-Language, Content-Language, Content-Type(text/plain, application/x-www-form-urlencoded, multipart/form-data)
 
@@ -50,7 +50,20 @@ getWeather({ temperature: 25, humidity: 76 });
 + クライアント(ブラウザ)は, サーバからのレスポンスヘッダ内にあるAccess-Control-Allow-Originを確認するとJSに処理を渡す.
 + CORSの場合, JSはデフォルト状態で単純なリクエストに対するレスポンスにしかアクセスできない.
 
-##### 単純でないリクエスト
+#### 単純でないリクエスト
 1. Prelightリクエストを送信してサーバ側のセキュリティ状況を確かめる
 2. セキュリティ合意の下, 以降の通信を開始する
+
+##### ブラウザがレスポンスにアクセスするときデフォルトで許可されているレスポンスヘッダ
++ Cache-Control
++ Content-Language
++ Content-Type
++ Expires
++ Last-Modified
++ Params
+
+サーバ側で定義した独自レスポンスヘッダへのアクセス権限をブラウザに対して許可するには,</br>
+許可したいレスポンスヘッダをAccess-Control-Expose-Headersに明記する.</br>
+※ Set-CookieとSet-Cookie2は, 設定しても意味がないので注意.</br>
+
 
