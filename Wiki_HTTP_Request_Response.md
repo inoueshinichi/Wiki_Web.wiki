@@ -19,7 +19,7 @@ const req = new Request();
 | *.destination | string | リクエストの宛先(HostName/IP) |
 | *.headers | Headers | リクエストヘッダ |
 | *.integrity | string | サブリソースのハッシュ値(完全性)を保証するときに使う. e.g. sha256... |
-| *.method | string | GET,POST,PUT,DELETE,OPTIONS,HEADなど |
+| *.method | string | GET,POST,PUT,DELETE,OPTIONS,HEAD,TRACE,CONNECT,PATCHなど |
 | *.mode | string | cors, no-cors, same-origin, navigateなど |
 | *.priority | string | リクエスト優先度. high,low,autoなど |
 | *.redirect | string | リダイレクトのパーミッション. follow, error, manual |
