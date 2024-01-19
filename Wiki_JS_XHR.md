@@ -24,3 +24,49 @@
 ## 標準外のプロパティ
 | プロパティ | 型 | 内容 |
 | :-- | :-- | :-- |
+| *.channel | number | 読み取り専用. リクエスト実行の際にオブジェクトによって使われるチャネル. |
+| *.mozAnon | boolean | 読み取り専用. リクエストをクッキーや認証ヘッダーなしで送信. |
+| *.mozSystem | boolean | 読み取り専用. 同一オリジンポリシーはリクエストで適用されない. |
+| *.mozBackgroundRequest | boolean | このオブジェクトがバックグラウンドサービスのリクエストを表しているか否か |
+
+## インスタンスメソッド
+| メソッド | 戻り値の型 | 内容 |
+| :-- | :-- | :-- |
+| *.abort() | void | リクエストが既に送信されている場合、リクエストを中止する. |
+| *.getAllResponseHeaders() | string or null | すべてのレスポンスヘッダーをCRLF区切りで文字列として返す. レスポンスを受け取っていない場合, null. |
+| *.open() | void | リクエストの初期化 |
+| *.overrideMimeType() | void | サーバから帰ってくるMIMEタイプを上書きする |
+| *.send() | void | リクエストを送信(非同期が規定). 制御がすぐに戻り, レスポンス到着時にCallbackが実行される |
+| *.setRequestHeader() | void | HTTPリクエストヘッダーを指定する |
+
+## コールバックイベント
+| メソッド | 戻り値の型 | 内容 |
+| :-- | :-- | :-- |
+| *.onabort | void | リクエスト送信中止時 |
+| *.onerror | void | リクエスト失敗時 |
+| *.onload | void | レスポンス受信時 |
+| *.onloadend | void | `load`,`abort`,`error`いずれのイベントの後にも発生するイベント(finally相当). |
+| *.onloadstart | void | リクエストがデータを読み込み始めた時 |
+| *.onprogress | void | リクエストが複数チャンクに分割されてレスポンスを受信するときに定期的に発生 |
+| *.onreadystatechange | void | readSatateプロパティが変化する時 |
+| *.ontimeout | void | リクエストのタイムアウト時 |
+
+
+## 実装
+```
+const xhr = new XMLHttpRequest();
+
+// リクエスト初期化
+xhr.open('GET', url, /*非同期*/true /*同期*/false);
+
+// リクエストヘッダーの設定
+xhr.setRequestHeader("Key1", "Value1");
+
+// コールバック設定
+xhr.onload = () => { ... };
+xhr.onerror = () => { ... };
+xhr.abort = () => { ... };
+
+// HTTPリクエストを送信
+xhr.send();
+```
