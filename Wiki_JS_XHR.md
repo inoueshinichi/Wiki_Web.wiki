@@ -68,5 +68,5 @@ xhr.onerror = () => { ... };
 xhr.abort = () => { ... };
 
 // HTTPリクエストを送信
-xhr.send();
+xhr.send(ボディ(null or any 様様な値));
 ```
