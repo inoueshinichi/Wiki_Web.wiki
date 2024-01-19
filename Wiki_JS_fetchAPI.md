@@ -28,6 +28,8 @@ const options = {
 }
 
 const request = new Request({ url, options });
+
+// その1
 fetch(request)
   .then((res) => {
     // statement
@@ -38,4 +40,15 @@ fetch(request)
   .finally(() => {
     // statement
   });
+
+// その2
+const promise = fetch(request);
+promise.then((res) => { // statement }).catch((err) => { // statement }).finally(() => { // statement });
+
+// その3
+async function testFetch() => {
+  const result = await fetch(request);
+  return result;
+}
 ```
+
