@@ -125,3 +125,63 @@ xhr.onerror = () => { // callback };
 xhr.withCredentials = true; // // http://another.comからのクレデンシャルを受信する設定
 xhr.send();
 ```
+
+## Node.js/ExpressのCORS設定
++ corsライブラリ
++ `$ npm install cors`
+
+```
+// 共通
+const express = require('express');
+const cors = require('cors');
+const app = express();
+
+// すべてのパスに対してCORSを許可する設定
+app.use(cors());
+
+// 指定パス(API)&メソッドに対してCORSを許可する設定
+app.get('{URL}', cors(), (req, res) => { // statement });
+
+// 設定付きCORSの設定
+const corsOptions = {
+  origin: boolean, // trueでリクエストヘッダを登録. レスポンスヘッダにAccess-Control-Allow-Originを追加する
+  origin: string, // 特定のオリジン
+  origin: RegExp, // 正規表現で該当するオリジン
+  origin: Array<string | RegExp>, // 複数オリジン
+  methods: ["POST", "PUT", "DELETE"], // Access-Control-Allow-Methods
+  methods: "POST,PUT,DELETE",
+  allowedHeaders: ["Content-Type", "Authorization", "Content-Length"], // Access-Control-Allow-Headers,
+  allowedHeaders: "Content-Type,Authorization,Content-Length",
+  exposedHeaders: ["Content-Type", "Content-Length", "Content-Range"], // Access-Control-Expose-Headers,
+  exposedHeaders: "Content-Type,Content-Length,Content-Range",
+  credentials: boolean, // Access-Controll-Allow-Credentials: true [or None]
+  maxAge: number, // Access-Control-Max-Age: 整数(ms) [or None]
+  preflightContinue: boolean, // 次のミドルウェアにpreflightリクエストを渡すか否か. ※ この設定をtrueにしないと, API実装側でpreflightリクエスト[OPTIONS]を確認できない.
+  optionSuccessStatus: number, // Preflightレスポンス(成功)時のステータスコード. 基本204にする.
+};
+app.get('{URL}', cors(corsOptions), (req, res) => { // statement });
+
+
+// 動的にオリジンに対するCORS設定を行う
+const corsOptions = {
+  origin: function(origins, callback) {
+    // statement
+    return callback(err, origins);
+  },
+  ...
+};
+app.get("GET", cors(corsOptions), (req, res) => { // statement });
+
+
+// Preflightリクエストのを{URL}のDELETEメソッドに対して受け入れを有効にする.
+app.options("{URL}", cors());
+app.del("{URL}", cors(), (req, res) => { // statement });
+
+// すべてのURLに対してPreflightリクエストを有効にする
+app.options("*", cors());
+
+~~
+// app.put("{URL}", cors(), (req, res) => { // statement });
+// app.patch("{URL}", cors(), (req, res) => { // statement });
+~
+```
