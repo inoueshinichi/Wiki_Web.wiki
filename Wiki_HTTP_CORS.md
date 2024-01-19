@@ -83,4 +83,4 @@ getWeather({ temperature: 25, humidity: 76 });
 + Access-Control-Allow-Headers: {Header1, [Header2, ...]}
 + Access-Control-Max-Age: {Number}
 + fetchAPIまたはXHR側で`no-store`を指定すると必ずPreflightリクエストが発生する.
-
++ Preflight後続のCORSレスポンスでAccess-Control-Allow-Originを追加しないとPreflightが解法されないので注意.
