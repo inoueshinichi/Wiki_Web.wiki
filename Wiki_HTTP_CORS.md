@@ -54,7 +54,7 @@ getWeather({ temperature: 25, humidity: 76 });
 1. Prelightリクエストを送信してサーバ側のセキュリティ状況を確かめる
 2. セキュリティ合意の下, 以降の通信を開始する
 
-##### ブラウザがレスポンスにアクセスするときデフォルトで許可されているレスポンスヘッダ
+##### ブラウザがレスポンスにアクセスするときデフォルトで許可されているレスポンスヘッダ(単純でないレスポンス)
 + Cache-Control
 + Content-Language
 + Content-Type
@@ -66,4 +66,5 @@ getWeather({ temperature: 25, humidity: 76 });
 許可したいレスポンスヘッダをAccess-Control-Expose-Headersに明記する.<br>
 ※ Set-CookieとSet-Cookie2は, 設定しても意味がないので注意.<br>
 
-
+##### 単純でないリクエスト・レスポンス(preflightリクエスト経由)
+https://private-user-images.githubusercontent.com/13689269/297957260-544ac676-040c-4041-830c-59bf97b86cc3.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDU2NDAzNTQsIm5iZiI6MTcwNTY0MDA1NCwicGF0aCI6Ii8xMzY4OTI2OS8yOTc5NTcyNjAtNTQ0YWM2NzYtMDQwYy00MDQxLTgzMGMtNTliZjk3Yjg2Y2MzLnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAxMTklMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMTE5VDA0NTQxNFomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTUwMTA1Yzk5YmU1NDk0ZWQxOTBiNDBjMGQ4MjM2OWMxMWZjZWUwNGFmN2RlYTJiMDllNWE3YWY1ZDRiM2MxNTEmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.ioW3dwSn5NhOFIkw_Ew8n2aYnRZpfQao_ObKKNpd_N4
