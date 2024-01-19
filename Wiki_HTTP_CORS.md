@@ -68,3 +68,19 @@ getWeather({ temperature: 25, humidity: 76 });
 
 ##### 単純でないリクエスト・レスポンス(preflightリクエスト経由)
 <img width="890" alt="CORS_preflightリクエスト" src="https://github.com/inoueshinichi/Wiki_Web/assets/13689269/544ac676-040c-4041-830c-59bf97b86cc3">
+
+#### Preflightリクエストの内容
++ クライアントランタイムがリクエストを投げる
++ OPTIONS {Path}
++ Host : {Server_Host}
++ Origin : {Client_Host}
++ Access-Control-Request-Method: {Method}
++ Access-Control-Request-Headers: {Header1, [Header2, ...]}
+
+#### Preflightレスポンスの内容
++ サーバは200ステータスと下記ヘッダーを追加する必要がある
++ Access-Control-Allow-Methods: {Method1, [Method2, ...]}
++ Access-Control-Allow-Headers: {Header1, [Header2, ...]}
++ Access-Control-Max-Age: {Number}
++ fetchAPIまたはXHR側で`no-store`を指定すると必ずPreflightリクエストが発生する.
+
