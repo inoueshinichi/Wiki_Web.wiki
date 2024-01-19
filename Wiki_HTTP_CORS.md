@@ -67,7 +67,7 @@ getWeather({ temperature: 25, humidity: 76 });
 ※ Set-CookieとSet-Cookie2は, 設定しても意味がないので注意.<br>
 
 ##### 単純でないリクエスト・レスポンス(preflightリクエスト経由)
-<img width="890" alt="CORS_preflightリクエスト" src="https://github.com/inoueshinichi/Wiki_Web/assets/13689269/544ac676-040c-4041-830c-59bf97b86cc3">
+<img width="926" alt="CORS_preflightリクエスト" src="https://github.com/inoueshinichi/Wiki_Web/assets/13689269/1984cc88-3056-4e3a-bba8-39a770d4c96a">
 
 #### Preflightリクエストの内容
 + クライアントランタイムがリクエストを投げる
