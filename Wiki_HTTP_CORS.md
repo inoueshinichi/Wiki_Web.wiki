@@ -6,6 +6,25 @@
 + 
 + 
 
+## CORS関連の脅威
++ XSS(Cross-Site-Scripting)
++ CSRF(Cross-Site-Request Forgeries)
+
+
+### XSS(Cross-Site-Scripting)
+ユーザがWebサイトにアクセスすることで、不正スクリプトがClient(ブラウザ,スマフォ)側のV8エンジン上で実行されてしまうこと.<br>
+※ 悪意のあるプログラムをローカル(PC)に注入されてしまう.
++ 被害例: Cookie内のセッション情報を抜き取られて、不正アクセスに利用される.
+
+### CSRF(Cross-Site-Request Forgeries)
+Webアプリ（サーバ制作者)のユーザーが意図しない処理をWebアプリ(サーバ)上で実行される.<br>
+サーバに埋め込まれた悪意のあるスクリプト(地雷)を踏んで, クライアントが踏み台にされる.<br>
++ 被害例: ログインしたユーザしか実行できない記事の投稿処理を勝手にされる.
+
+### XSSやCSRF等の脅威に対する対処方法
++ XHR: やることなし
++ fetchAPI: modeを'cors'に設定する.
+
 ## CORSリクエストの種類
 + XMLHTTPRequestやfetchAPIを用いる方法
 + 上記以外の方法(古いやり方)
