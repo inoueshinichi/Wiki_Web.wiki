@@ -84,3 +84,25 @@ getWeather({ temperature: 25, humidity: 76 });
 + Access-Control-Max-Age: {Number}
 + fetchAPIまたはXHR側で`no-store`を指定すると必ずPreflightリクエストが発生する.
 + Preflight後続のCORSレスポンスでAccess-Control-Allow-Originを追加しないとPreflightが解法されないので注意.
+
+### CORSのクレデンシャルヘッダーの送受信
++ デフォルトではクレデンシャル(CookieやHTTP認証)を送信しない.
++ 通常, {Origin}へのリクエストは, そのドメインすべてのクレデンシャルを伴うべき.
++ ただし, JSで生成されたCORSリクエストだけは例外.
++ クレデンシャルを追加するには, 設定が必要
++ サーバ側は, `Access-Control-Allow-Credentials: true`を追加する
+```
+// fetchAPI
+fetch("http://another.com", {
+  credentials: "include"
+}); // http://another.comからのクレデンシャルを受信する設定
+
+// XHR
+const xhr = new XMLHttpRequest();
+xhr.open("http://another.com", /*非同期*/true);
+xhr.setHeader("Key", "Value");
+xhr.onload = () => { // callback };
+xhr.onerror = () => { // callback };
+xhr.withCredentials = true; // // http://another.comからのクレデンシャルを受信する設定
+xhr.send();
+```
