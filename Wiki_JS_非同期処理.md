@@ -757,3 +757,64 @@ Promise.resolve.then(() => {
 ```
 
 
+## Async/Await構文
++ async : Promise(Pending状態)な戻り値を返す関数を定義する.
++ await : Promiseの状態が確定して戻り値を参照できるまで待機する. awaitによる待機の影響はあくまでasync関数スコープ内のawaitキーワード以降のみ.
++ async関数も関数内スコープにawait式がない場合, 同期処理される.
++ プログラム全体は常にノンブロッキングで処理が走る.
++ JSは基本並行処理だがfetchAPI等で通信処理(OSのシステムコールが走る)が発生した場合, 実際に並列処理になっている可能性があるが, 1プロセスであるJSV8エンジンからは知るすべがない.
++ 大部分は待ち時間が重なった状態である. 
+
+### 具体例1
+```
+const sendRequest = async () => {
+  const url = "https://httpbin.org/delay/1";
+  const res = await fetch(url);
+  return res.status; // Promise<res.status/*number*/>
+};
+```
+
+### 具体例2 (並行処理)
+```
+// 複数のfetchAPIの完了を待たずに呼び出す
+async function retrieveResources() {
+  fetch(url1);
+  fetch(url2);
+  fetch(url3);
+  console.log("fetchの完了を待たずに実行される");
+};
+```
+
+### 具体例3 (逐次処理)
+```
+// 一つずつfetchを完了して次の処理を実行する
+async function retrieveResources() {
+  await fetch(url1);
+  await fetch(url2);
+  await fetch(url3);
+  console.log("すべてのfetchが完了して実行される");
+};
+```
+
+### 具体例4
+```
+async function fetcher(url) {
+  const res = await fetch(url);
+  const text = await res.text(); // Content-Type: text/plain
+  return text; // Promise<string>
+};
+```
+
+### 具体例5
+```
+// 非同期にリソースにアクセスして高速化しつつ、安全に呼び出し元に処理を戻す
+async function retrieveResources() {
+  const manageFetcher = Promise.all([
+    fetcher(url1), fetcher(url2), fetcher(url3)
+  ]);
+  
+  manageFetcher.then((data: Array<{}>) => {
+    console.table(data);
+  });
+};
+```
