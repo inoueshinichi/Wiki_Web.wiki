@@ -16,12 +16,37 @@
 + 非同期処理実行直後に,重い同期処理を行うとその分非同期処理も遅延する.
 
 ## JavaScriptの非同期処理関連のサポート
-+ コールバック関数&WebAPI(setTimeout関数等)
++ コールバック関数&API(setTimeout関数等)
 + コールバック関数&XHR(XMLHttpRequest)
 + Promiseオブジェクト
 + Async/Await構文
 
-## WebAPIによる非同期処理
+## APIによる非同期処理
+
+### 非同期APIの種類
++ Browser API (Web API)・・・setTimeout関数など
++ Runtime API (Node, Deno)・・・readFile関数など
+
+### タスクベースとマイクロタスクベース
+
+#### タスクベース
++ コールバック関数をタスクAPIに注入する. e.g. setTimeout, setInterval
+
+#### マイクロタスクベース
+1. コールバック関数をマイクロタスクAPIに注入する. e.g. queueMicrotask, MutationObserver
+2. Promiseベース・・・Promiseを返す関数(fetch, Blob.textなど), Async/Await構文
+
+#### 実行タイミング
++ タスクベースとマイクロタスクベースでは実行タイミングや考え方が異なる.
++ 非同期APIは実質的にスレッドとして機能するので, その内部について知らなければマルチスレッドでの並列処理な状態が発生しているように見かけ上見える.
++ 各非同期APIは様々なメカニズムを抽象化して非同期処理を実現しているため, 並行になる言えても並列になるとは言い切れない(APIの実装次第). e.g. setTimeout関数は並行処理.
+
+##### 並行と並列
++ 並行∧~並列 = JS
++ 並行∧並列 = OSのカーネル
++ ~並行∧並列 = タスクをマルチスレッドで分散処理する
++ ~並行∧~並列 = シングルスレッドで一つのタスクを実行する
+
 
 ### setTimeout関数のコールバックによる非同期処理
 ```
