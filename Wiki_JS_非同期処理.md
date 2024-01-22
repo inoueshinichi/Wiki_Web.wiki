@@ -263,9 +263,11 @@ console.log("1. 同期的な処理が実行されました.");
 
 
 
-### PromiseとsetTimeoutによる非同期な遅延実行
+### PromiseとsetTimeoutによる非同期処理の遅延実行
 + delay関数は, resolveコールバック関数を遅延実行する.
 + 成功時のresolveコールバック関数のみを登録するパターン.
+
+#### 具体例
 ```
 function delay(timeoutMs) {
     // ここまでは, 同期処理
@@ -283,11 +285,8 @@ delay(10/*ms*/).then(() => {
 });
 ```
 
-
-
-
+#### Promiseは一度状態が決まると状態が固定される
 ```
-// 非同期関数用Promise
 const promise = new Promise((resolve, reject) => {
     // 非同期でresolveする
     setTimeout(() => {
@@ -305,8 +304,6 @@ promise.then(() => {
 ```
 
 
-
-
 ### Promiseチェーン
 + 非同期処理が終わったら次の(複数の)非同期処理を順番に呼びたいシーンで使用する.
 + 実現方法は, `then`や`catch`が新たなPromiseインスタンスを生成して関数の戻り値として返すことで可能.
@@ -314,16 +311,16 @@ promise.then(() => {
 
 #### Promiseチェーンの基本
 ```
-// Promiseインスタンスでチェーン
 Promise.resolve()
-    // thenメソッドは新しいPromiseインスタンスを生成
     .then(() => {
+        // thenメソッドは新しいPromiseインスタンスを生成して戻り値にする
         console.log(1);
     })
     .then(() => {
         console.log(2);
     });
 ```
+
 + Promiseチェーンは下記と同じ結果になる
 ```
 // Promiseチェーンを変数に入れた場合
@@ -340,7 +337,7 @@ console.log(firstPromise === secondPromise); // false
 console.log(secondPromise === thirdPromise); // false
 ```
 
-具体例<br>
+##### 具体例1
 ```
 // asyncTask関数はPromiseインスタンスを返す
 function asyncTask() {
@@ -362,9 +359,10 @@ asyncTask()
 + PromiseがRejected状態となった場合, 最も近いcatchメソッドが呼ばれる.
 + 上記の場合, thenメソッドは呼ばれない.
 
-具体例<br>
+##### 具体例2
 + Rejected状態のPromiseインスタンスに対して, then -> then -> catch でPromiseチェーンを実行する
 + 2つのthenメソッドはスキップされる
+
 ```
 // Rejected状態のPromiseは, 次の失敗時の処理までスキップする
 const relectedPromise = Promise.reject(new Error("失敗"));
@@ -374,31 +372,6 @@ rejectedPromise.then(() => {
     // このthenコールバック関数はスキップ
 }).catch(error => {
     console.log(error.message); // 失敗
-});
-```
-
-#### then/catchコールバック関数内部での例外発生とPromiseチェーン
-+ thenやcatchメソッド内部でも例外が発生する.
-+ 発生した例外はRejected状態なPromiseインスタンスでラッピングされて外に出力される.
-+ Promiseチェーンを採用していた場合, 例外発生時に次に呼ばれるコールバックメソッド(then/catch)は, 最も近い失敗時の処理が呼び出される.
-```
-Promise.resolve.then(() => {
-    // 故意に例外を発生させる -> thenメソッドはRejected状態のPromiseインスタンスを返す.
-    throw new Error("例外");
-}).then(() => {
-    // このthenのコールバック関数は呼び出さない.(スキップされｒ)
-}).catch(error => {
-    console.log(error.message); // 例外
-}); 
-```
-
-#### Promiseチェーンでcatchメソッドが返すPromiseインスタンスの状態はFulfilled状態なので注意
-+ catchメソッド後のチェーンメソッドはthenメソッドが呼ばれる.
-```
-Promise.reject(new Error("エラー")).catch(error => {
-    console.error(error); // Error: エラー
-}).then(() => {
-    console.log("thenのコールバック関数が呼ばれる");
 });
 ```
 
@@ -425,11 +398,21 @@ Promise.resolve(1).then(value => {
 });
 ```
 
+#### Promiseチェーンでcatchメソッドが返すPromiseインスタンスの状態はFulfilled状態なので注意
++ catchメソッド後のチェーンメソッドはthenメソッドが呼ばれる.
+```
+Promise.reject(new Error("エラー")).catch(error => {
+    console.error(error); // Error: エラー
+}).then(() => {
+    console.log("thenのコールバック関数が呼ばれる");
+});
+```
+
 #### コールバック関数でPromiseインスタンスを返す
 + Promiseチェーンでthen/catchが一度キャッチすると, Fulfilled状態なPromiseインスタンスで戻り値をラップして返すので, 次に呼ばれるチェーンメソッドは成功時(then)であった.
-+ then/catchコールバックがPromiseインスタンスを戻り値にする場合, Promiseインスタンスの状態はFulfilled状態とは限らない. プログラマー側で状態を選択できる.
++ then/catchコールバックがPromiseインスタンスを戻り値にする場合, Promiseインスタンスの状態はFulfilled状態とは限らない. プログラマ側で状態を選択できる.
 
-具体例1<br>
+##### 具体例1
 ```
 Promise.resolve().then(function onFulfilledA() {
     return Promise.reject(new Error("失敗"));
@@ -442,7 +425,7 @@ Promise.resolve().then(function onFulfilledA() {
 });
 ```
 
-具体例2<br>
+##### 具体例2
 ```
 function main() {
     return Promise.reject(new Error("エラー"));
@@ -451,6 +434,7 @@ function main() {
 // mainはRejectedなPromiseを返す
 main().catch(error => {
     console.error(error); // Error: エラー
+    
     // Promiseチェーンはそのまま, エラーを継続させる
     return Promise.reject(error);
 }).then(() => {
@@ -460,10 +444,12 @@ main().catch(error => {
 });
 ```
 
-#### finally Promiseチェーンの最後に必ず処理を実行する \[ES2018\]
+### finally 
++ Promiseチェーンの最後に必ず処理を実行する
 + `try...catch...finally`構文と同じ
 + 非同期にリソース(ファイルディスクリプタ)などの取得に便利. 
-+ `try { open(); ... read(); ... write(); ... close(); } catch (error) { ... }`
++ e.g. `try { open(); ... read(); ... write(); ... close(); } catch (error) { ... }`
+
 ```
 const promise = Math.random() < 0.5 ? Promise.resolve() : Promise.reject();
 promise.then(() => {
@@ -476,7 +462,7 @@ promise.then(() => {
 });
 ```
 
-具体例<br>
+#### 具体例
 ```
 function dummyFetch(path) {
     return new Promise((resolve, reject) => {
@@ -502,10 +488,11 @@ dummyFetch("resource/A").then(response => {
 });
 ```
 
-#### Promiseチェーンで逐次処理
+### Promiseチェーンで逐次処理
 + Promiseチェーンで非同期処理の流れを書く最大のメリットは, 非同期処理の様々なパターンに対応できること.
-+ 典型的な例として, 複数の非同期処理を順番に処理していく逐次処理の例を示す.
++ 典型的な例として複数の非同期処理を順番に処理していく逐次処理の例を示す.
 + 単純にthenメソッドで繋いでいくだけ.
+
 ```
 // 非同期関数
 function dummyFetch(path) {
@@ -525,6 +512,7 @@ const results = [];
 // Resource Aを取得する
 dummyFetch("/resource/A").then(response => {
     results.push(response.body);
+
     // Resource Bを取得する
     return dummyFetch("/resource/B");
 }).then(response => {
@@ -534,12 +522,14 @@ dummyFetch("/resource/A").then(response => {
 });
 ```
 
-#### Promise.all()で複数のPromiseをまとめる
+### Promise.all()で複数のPromiseをまとめる
 + 複数のPromiseを使った非同期処理を一つのPromiseとして扱うことができる.
 + Promise.all()は, Promiseインスタンスの配列を受け取り, 新しいPromiseインスタンスを返す.
++ 各Promise非同期処理が並列で実行される(順序の保証はない)
 + すべてのPromiseインスタンスがFulfilled状態となった場合, 返り値のPromiseインスタンスもFulfilled状態となる.
 + ひとつでもRejected状態となった場合, その時点で 返り値のPromiseインスタンスもRejected状態となる.
 + thenメソッドで登録したコールバック関数の実引数には, Promiseインスタンスの配列が入る. Promiseインスタンスの順序は, 定義時と同じ.
+
 ```
 function delay(timeoutMs) {
     return new Promise((resolve) => {
@@ -562,7 +552,7 @@ Promise.all([promise1, promise2, promise3]).then(function (values) {
 });
 ```
 
-##### 複数リソースをPromise.all()でまとめて取得する方法は, 逐次処理より拘束にアクセスできる
+#### 複数リソースをPromise.all()でまとめて取得する方法は, 並列処理のため逐次処理より高速にリソースにアクセスできる
 ```
 // 非同期関数
 function dummyFetch(path) {
@@ -615,11 +605,13 @@ fetchPromise.then(([response1, responseB]) => {
 });
 ```
 
-#### Promise.rase
+### Promise.rase
 + Promise.all()は, 複数のPromiseが完了するまで待機する処理.
++ 文字通り複数のPromiseを競わせる.
 + Promise.rase()は, 一つでもPromiseが完了した場合, 処理を実行する.
 + Promiseインスタンスの配列を受け取り, 新しいPromiseインスタンスを返す.
 + 配列の中で一番最初にSettled状態になったPromiseと同じ状態となる.
+
 ```
 function delay(timeoutMs) {
     return new Promise((resolve) => {
@@ -639,7 +631,7 @@ Promise.rase([promise1, promise2, promise3]).then(function (value) {
 });
 ```
 
-##### Promise.rase()で, 非同期処理のタイムアウトを実装できる
+#### Promise.rase()で, 非同期処理のタイムアウトを実装できる
 + 基本的考え方 : timeout()関数のPromiseとタイムアウト対象のPromiseをraseで競わせる.
 ```
 // `timeMs`ミリ秒後にrejectする非同期処理関数
@@ -674,9 +666,6 @@ Promise.rase([
     console.log(error.message); // Timeout: 500ミリ秒経過
 });
 ```
-
-## Async/Await Function \[ES2017\]
-
 
 ## Async/Await以外の非同期処理での例外処理
 
@@ -726,3 +715,20 @@ throwPromise().catch(error => {
     console.log(error.message); // Promiseコンストラクタ内部の故意な例外
 }
 ```
+
+#### then/catchコールバック関数内部での例外発生とPromiseチェーン
++ thenやcatchメソッド内部でも例外が発生する.
++ 発生した例外はRejected状態なPromiseインスタンスでラッピングされて外に出力される.
++ Promiseチェーンを採用していた場合, 例外発生時に次に呼ばれるコールバックメソッド(then/catch)は, 最も近い失敗時の処理が呼び出される.
+```
+Promise.resolve.then(() => {
+    // 故意に例外を発生させる -> thenメソッドはRejected状態のPromiseインスタンスを返す.
+    throw new Error("例外");
+}).then(() => {
+    // このthenのコールバック関数は呼び出さない.(スキップされｒ)
+}).catch(error => {
+    console.log(error.message); // 例外
+}); 
+```
+
+
