@@ -16,10 +16,10 @@
 + 非同期処理実行直後に,重い同期処理を行うとその分非同期処理も遅延する.
 
 ## JavaScriptの非同期処理関連のサポート
-+ WebAPI(setTimeout関数等)
-+ XHR(XMLHttpRequest)
-+ Promise
-+ Async/Await
++ コールバック関数&WebAPI(setTimeout関数等)
++ コールバック関数&XHR(XMLHttpRequest)
++ Promiseオブジェクト
++ Async/Await構文
 
 ## WebAPIによる非同期処理
 
