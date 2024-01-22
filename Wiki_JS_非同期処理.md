@@ -7,6 +7,8 @@
 
 ## Javascriptの非同期処理の実現方法
 + JavaScriptはシングルスレッドのイベントループが基盤
++ イベントループのタスクキューには, 複数のタスクキューと一つのマイクロタスクキューの2種類がある.
++ イベントループでは, 複数のタスクキューから一つ選び, タスクを一つ実行する. その後, マイクロタスクキューのマイクロタスクをすべて実行する
 + JavaScriptでワーカースレッドを使用する場合は, 別途, `Web Worker`APIを使用する. こちらは, 並列処理になる.
 + UI処理はメインスレッドで行われる
 + 非同期処理もメインスレッドで行われる(Delayによる遅延実行). つまり, 並行処理.
@@ -14,8 +16,12 @@
 + 非同期処理実行直後に,重い同期処理を行うとその分非同期処理も遅延する.
 
 ## JavaScriptの非同期処理関連のサポート
-+ Promiseビルドインオブジェクト
-+ Async Function構文
++ WebAPI(setTimeout関数等)
++ XHR(XMLHttpRequest)
++ Promise
++ Async/Await
+
+## WebAPIによる非同期処理
 
 ### setTimeout関数のコールバックによる非同期処理
 ```
@@ -32,11 +38,14 @@ function taskAsync() {
 }
 
 taskA();
+
 setTimeout(() => {
   taskAsync();
 }, 1000); // 1秒後に実行
+
 taskB();
 ```
+
 + タスクフロー
 ```
 メインスレッドでの非同期処理の流れ
@@ -46,18 +55,6 @@ taskB();
 
 ### 重い同期処理が非同期処理の実行を遅延させる
 ```
-function taskA() {
-  console.log("タスクA実行 at " + Date.now());
-}
-
-function taskB() {
-  console.log("タスクB実行 at " + Date.now());
-}
-
-function taskAsync() {
-  console.log("非同期タスク実行 at " + Date.now());
-}
-
 // 指定した`timeout`ミリ秒経過するまで同期的にブロックする関数
 function blockTime(timeout) {
   const startTime = Date.now();
@@ -67,7 +64,6 @@ function blockTime(timeout) {
       return;
     }
 }
-
 
 const startTime = Date.now();
 taskA();
@@ -82,6 +78,7 @@ setTimeout(() => {
 blockTime(1000); // 1秒ブロック
 taskB();
 ```
+
 + タスクフロー
 ```
 メインスレッドでの非同期処理の流れ
@@ -89,9 +86,9 @@ taskB();
 [タスクA] [非同期タスクを登録] [同期的にブロックする処理(1sec)] [タスクB] [非同期タスク(遅延)]
 ```
 
-### 非同期処理と例外処理
+## Async/Await以外の非同期処理での例外処理
 
-+ 非同期処理では`try...catch`構文が使えない
++ `try...catch`構文が使えない
 ```
 try {
     setTimeout(() => {
@@ -102,6 +99,24 @@ try {
 }
 console.log("この行は実行される");
 ```
+
+## XHRによる非同期処理
++ Async/AwaitやPromise以前に使われていたビルドインオブジェクト.
++ XMLHttpRequestオブジェクトを生成して, コールバック関数を登録する.
+```
+const xhr = new XMLHttpRequest();
+xhr.open("GET", url, /*非同期*/true[,/*同期*/false);
+
+// 成功時のコールバック関数を登録
+xhr.onload = () => { // statement };
+
+// 失敗時のコールバック関数を登録
+xhr.onerror = () => { // statement };
+
+// Httpリクエストを送信
+xhr.send(/*body*/);
+```
+
 
 
 + 非同期エラーはコールバック関数内でキャッチしなければならない.
@@ -121,29 +136,14 @@ setTimeout(() => {
 console.log("この行は実行される");
 ```
 
-## Promise \[ES2015\]
+## Promise
 + 非同期処理の状態や結果を表現するビルドインオブジェクト.
-+ 非同期処理は, Promiseインスタンスを返して, そのPromiseインスタンスには状態変化が発生した際に呼び出されるコールバック関数を登録できる.
-
-### Promiseの基本
-```
-// asyncPromiseTask関数は, Promiseインスタンスを返す
-function asyncPromiseTask() {
-    // ここまでは同期的に処理される
-    return new Promise((resolve, reject) => {
-        // 様々な非同期処理を行う
-        // 非同期処理に成功した場合 -> resolveコールバック関数を呼ぶ
-        // 非同期処理に失敗した場合 -> rejectコールバック関数を呼ぶ
-    });
-}
-
-// asyncPromiseTask関数の非同期処理が成功したとき
-asyncPromiseTask().then(() => {
-  // 成功時の処理
-}).catch(() => {
-  // 失敗時の処理
-});
-```
++ 3つの内部状態: Pending状態, Fulfilled状態, Rejected状態 を持つ(settle状態: Fulfill状態 or Reject状態)
++ 外部から内部状態にアクセスする方法はない.
++ 一度でもFulfilled状態またはRejected状態になるとそれ以降状態変化は起きない(Settled状態)
++ Executorオブジェクト(resolveコールバック関数とrejectコールバック関数を引数に取る)を登録できる.
++ thenメソッドで状態が確定した際のコールバック関数の定義を行う.
++ Promiseオブジェクトを戻り値とする関数を連結することでPormiseチェイン記法による簡潔な記述が可能.
 
 ### Promiseインスタンスの作成
 + 必ずnew演算子でPromiseインスタンスを生成する
@@ -171,7 +171,7 @@ const onRejected = () => {
 promise.then(onFulfilled, onRejected);
 ```
 
-具体例<br>
+#### 具体例
 ```
 // 1000ミリ秒未満のランダムなタイミングでレスポンスを擬似的にデータ取得する関数
 // 指定した`path`にデータがある場合, 成功として**Resolve**状態のPromiseインスタンスを返す.
@@ -204,25 +204,26 @@ dummyFetch("failure/data").then(function onFulFilled(response) {
 });
 ```
 
-### PromiseとsetTimeoutによる非同期な遅延実行
-+ delay関数は, resolveコールバック関数を遅延実行する.
-+ 成功時のresolveコールバック関数のみを登録するパターン.
+### 上記の記述はめんどくさいので、通常下記の省略形を使う
 ```
-function delay(timeoutMs) {
-    // ここまでは, 同期処理
-    // 失敗時のrejectコールバックは登録しない.
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            resolve();
-        }, timeoutMs);
+// asyncPromiseTask関数は, Promiseインスタンスを返す
+function asyncPromiseTask() {
+    // ここまでは同期的に処理される
+    return new Promise((resolve, reject) => {
+        // 様々な非同期処理を行う
+        // 非同期処理に成功した場合 -> resolveコールバック関数を呼ぶ
+        // 非同期処理に失敗した場合 -> rejectコールバック関数を呼ぶ
     });
 }
 
-// thenメソッドで指定したコールバック関数を遅延実行できる
-delay(10/*ms*/).then(() => {
-    console.log("10ミリ秒後に呼ばれる");
+// asyncPromiseTask関数の非同期処理が成功したとき
+asyncPromiseTask().then(() => {
+  // 成功時のコールバック処理
+}).catch(() => {
+  // 失敗時のコールバック処理
 });
 ```
+
 
 ### 失敗時のコールバック関数のみを登録する方法
 + 実用性はない
@@ -246,6 +247,28 @@ errorPromise("catchでエラーハンドリング").catch(error => {
 });
 ```
 
+### PromiseとsetTimeoutによる非同期な遅延実行
++ delay関数は, resolveコールバック関数を遅延実行する.
++ 成功時のresolveコールバック関数のみを登録するパターン.
+```
+function delay(timeoutMs) {
+    // ここまでは, 同期処理
+    // 失敗時のrejectコールバックは登録しない.
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve();
+        }, timeoutMs);
+    });
+}
+
+// thenメソッドで指定したコールバック関数を遅延実行できる
+delay(10/*ms*/).then(() => {
+    console.log("10ミリ秒後に呼ばれる");
+});
+```
+
+
+
 ### Promiseと例外
 + Promiseコンストラクタ内部で例外が発生した場合, 自動的に例外がキャッチされる
 + コンストラクタ内部で発生した例外は, reject状態と見なされるので, 失敗時のエラーハンドリング(catch)で処理できる
@@ -264,11 +287,6 @@ throwPromise().catch(error => {
 }
 ```
 
-### Promiseの状態
-+ 3つの内部状態 Fulfilled状態, Rejected状態, Pending状態 を持つ
-+ 外部から内部状態にアクセスする方法はない
-+ Promiseを利用する上で内部状態に精通していることは重要.
-+ 一度でもFulfilled状態またはRejected状態になるとそれ以降状態変化は起きない(Settled状態)
 ```
 // 非同期関数用Promise
 const promise = new Promise((resolve, reject) => {
