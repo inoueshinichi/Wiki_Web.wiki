@@ -105,43 +105,15 @@ xhr.onerror = () => { // statement };
 xhr.send(/*body*/);
 ```
 
-## Async/Await以外の非同期処理での例外処理
 
-+ `try...catch`構文が使えない
-```
-try {
-    setTimeout(() => {
-        throw new Error("非同期なエラー");
-    }, 10); // 10ms後に実行
-} catch (error) {
-    // 非同期エラーはキャッチできないため, この行はスキップされる.
-}
-console.log("この行は実行される");
-```
-
-+ 非同期エラーはコールバック関数内でキャッチしなければならない.
-+ 非同期処理の外からは非同期処理の中で例外が発生したかわからない.
-+ 非同期処理の外から非同期処理の中の例外の発生を知るためには, 非同期処理の外へ伝える方法が必要.
-+ 非同期な関数はPromiseという非同期処理の状態をラップしたオブジェクトを返し, その結果が決まったら登録しておいたコールバック関数へ結果を返す仕組み.
-```
-// 非同期処理の外
-setTimeout(() => {
-    // 非同期処理の中
-    try {
-        throw new Error("エラー");
-    } catch (error) {
-        console.log("非同期エラーをキャッチできる");
-    }
-}, 10); // 10ms後に事項
-console.log("この行は実行される");
-```
 
 ## Promise
 + 非同期処理の状態や結果を表現するビルドインオブジェクト.
-+ 3つの内部状態: Pending状態, Fulfilled状態, Rejected状態 を持つ(settle状態: Fulfill状態 or Reject状態)
++ 3つの内部状態: Pending状態, Fulfilled状態, Rejected状態 を持つ(Settled状態: Fulfill状態 or Reject状態)
 + 外部から内部状態にアクセスする方法はない.
 + 一度でもFulfilled状態またはRejected状態になるとそれ以降状態変化は起きない(Settled状態)
 + Executorオブジェクト(resolveコールバック関数とrejectコールバック関数を引数に取る)を登録できる.
++ ExecutorオブジェクトでFulfill状態, Reject状態になる前の共通処理を注入できる.
 + thenメソッドで状態が確定した際のコールバック関数の定義を行う.
 + Promiseオブジェクトを戻り値とする関数を連結することでPormiseチェイン記法による簡潔な記述が可能.
 
@@ -151,6 +123,9 @@ console.log("この行は実行される");
 ```
 const executor = (resolve, reject) => {
     // 非同期処理
+
+    // 注入したい共通処理
+
     // 成功 -> resolveを呼ぶ
     // 失敗 -> rejectを呼ぶ
 };
@@ -172,10 +147,12 @@ promise.then(onFulfilled, onRejected);
 ```
 
 #### 具体例
+
 ```
 // 1000ミリ秒未満のランダムなタイミングでレスポンスを擬似的にデータ取得する関数
 // 指定した`path`にデータがある場合, 成功として**Resolve**状態のPromiseインスタンスを返す.
 // 指定した`path`にデータがない場合, 失敗として**Reject**状態のPromiseインスタンスを返す.
+
 function dummyFetch(path) {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
@@ -205,12 +182,13 @@ dummyFetch("failure/data").then(function onFulFilled(response) {
 ```
 
 ### 上記の記述はめんどくさいので、通常下記の省略形を使う
+
 ```
 // asyncPromiseTask関数は, Promiseインスタンスを返す
 function asyncPromiseTask() {
     // ここまでは同期的に処理される
     return new Promise((resolve, reject) => {
-        // 様々な非同期処理を行う
+        // 共通で行いたい処理をここに注入
         // 非同期処理に成功した場合 -> resolveコールバック関数を呼ぶ
         // 非同期処理に失敗した場合 -> rejectコールバック関数を呼ぶ
     });
@@ -247,6 +225,44 @@ errorPromise("catchでエラーハンドリング").catch(error => {
 });
 ```
 
+#### Fulfilled状態となっているPromiseインスタンスの作成
++ `Promise.resolve()`でインスタンス化可能
++ `Promise.resolve()`はシンタックスシュガー. 下記と同じ
+```
+const fulfilledPromise = new Promise((resolve, reject) => {
+    resolve();
+});
+```
+
++ resolveに実引数を渡すことが可能
+```
+const fulfilledPromise = Promise.resolve(33);
+fulfilledPromise.then(value => console.log(value); // 33 });
+```
+
+#### Rejected状態となっているPromiseインスタンスの作成
++ `Promise.reject()`でインスタンス化可能
++ `Promise.reject()`はシンタックスシュガー. 下記と同じ
+```
+const rejectedPromise = new Promise((resolve, reject) => {
+    reject(new Error("エラー"));
+});
+
+rejectedPromise.catch(() => {
+    console.log("Invoke callback func");
+});
+```
+
++ 実引数を渡すことが可能
+```
+Promise.reject(new Error("エラー")).catch(() => {
+    console.log("2. コールバック関数が実行されました.");
+});
+console.log("1. 同期的な処理が実行されました.");
+```
+
+
+
 ### PromiseとsetTimeoutによる非同期な遅延実行
 + delay関数は, resolveコールバック関数を遅延実行する.
 + 成功時のresolveコールバック関数のみを登録するパターン.
@@ -269,23 +285,6 @@ delay(10/*ms*/).then(() => {
 
 
 
-### Promiseと例外
-+ Promiseコンストラクタ内部で例外が発生した場合, 自動的に例外がキャッチされる
-+ コンストラクタ内部で発生した例外は, reject状態と見なされるので, 失敗時のエラーハンドリング(catch)で処理できる
-```
-// 故意にPromiseコンストラクタ内部で例外を発生させる関数
-function throwPromise() {
-    return new Promise((resolve, reject) => {
-        // 故意に例外をスロー
-        throw new Error("Promiseコンストラクタ内部の故意な例外");
-    });
-}
-
-// catchで故意な例外をキャッチ
-throwPromise().catch(error => {
-    console.log(error.message); // Promiseコンストラクタ内部の故意な例外
-}
-```
 
 ```
 // 非同期関数用Promise
@@ -305,39 +304,8 @@ promise.then(() => {
 });
 ```
 
-#### Fulfilled状態となっているPromiseインスタンスの作成
-+ `Promise.resolve()`でインスタンス化可能
-+ `Promise.resolve()`はシンタックスシュガー. 下記と同じ
-```
-const fulfilledPromise = new Promise((resolve, reject) => {
-    resolve();
-});
-```
-+ resolveに実引数を渡すことが可能
-```
-const fulfilledPromise = Promise.resolve(33);
-fulfilledPromise.then(value => console.log(value); // 33 });
-```
 
-#### Rejected状態となっているPromiseインスタンスの作成
-+ `Promise.reject()`でインスタンス化可能
-+ `Promise.reject()`はシンタックスシュガー. 下記と同じ
-```
-const rejectedPromise = new Promise((resolve, reject) => {
-    reject(new Error("エラー"));
-});
 
-rejectedPromise.catch(() => {
-    console.log("Invoke callback func");
-});
-```
-+ 実引数を渡すことが可能
-```
-Promise.reject(new Error("エラー")).catch(() => {
-    console.log("2. コールバック関数が実行されました.");
-});
-console.log("1. 同期的な処理が実行されました.");
-```
 
 ### Promiseチェーン
 + 非同期処理が終わったら次の(複数の)非同期処理を順番に呼びたいシーンで使用する.
@@ -708,3 +676,53 @@ Promise.rase([
 ```
 
 ## Async/Await Function \[ES2017\]
+
+
+## Async/Await以外の非同期処理での例外処理
+
++ `try...catch`構文が使えない
+```
+try {
+    setTimeout(() => {
+        throw new Error("非同期なエラー");
+    }, 10); // 10ms後に実行
+} catch (error) {
+    // 非同期エラーはキャッチできないため, この行はスキップされる.
+}
+console.log("この行は実行される");
+```
+
++ 非同期エラーはコールバック関数内でキャッチしなければならない.
++ 非同期処理の外からは非同期処理の中で例外が発生したかわからない.
++ 非同期処理の外から非同期処理の中の例外の発生を知るためには, 非同期処理の外へ伝える方法が必要.
++ 非同期な関数はPromiseという非同期処理の状態をラップしたオブジェクトを返し, その結果が決まったら登録しておいたコールバック関数へ結果を返す仕組み.
+```
+// 非同期処理の外
+setTimeout(() => {
+    // 非同期処理の中
+    try {
+        throw new Error("エラー");
+    } catch (error) {
+        console.log("非同期エラーをキャッチできる");
+    }
+}, 10); // 10ms後に事項
+console.log("この行は実行される");
+```
+
+### Promiseと例外
++ Promiseコンストラクタ内部で例外が発生した場合, 自動的に例外がキャッチされる
++ コンストラクタ内部で発生した例外は, reject状態と見なされるので, 失敗時のエラーハンドリング(catch)で処理できる
+```
+// 故意にPromiseコンストラクタ内部で例外を発生させる関数
+function throwPromise() {
+    return new Promise((resolve, reject) => {
+        // 故意に例外をスロー
+        throw new Error("Promiseコンストラクタ内部の故意な例外");
+    });
+}
+
+// catchで故意な例外をキャッチ
+throwPromise().catch(error => {
+    console.log(error.message); // Promiseコンストラクタ内部の故意な例外
+}
+```
