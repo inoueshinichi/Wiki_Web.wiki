@@ -73,10 +73,14 @@ xhr.open('GET', url, /*非同期*/true /*同期*/false);
 // リクエストヘッダーの設定
 xhr.setRequestHeader("Key1", "Value1");
 
-// コールバック設定
-xhr.onload = () => { ... };
-xhr.onerror = () => { ... };
-xhr.abort = () => { ... };
+// コールバック設定 (下記, 4つを設定しないとレスポンスの取りこぼしが発生する場合があるので注意)
+xhr.onload = (e) => { ... };
+xhr.onerror = (e) => { ... };
+xhr.abort = (e) => { ... };
+xhr.timeout = (e) => { ... }
+
+// xhr.onload = (e) => { ... }; は下記と同じ
+// xhr.addEventListener("load", (e) => { ... });
 
 // HTTPリクエストを送信
 xhr.send(ボディ(null or any 様様な値));
