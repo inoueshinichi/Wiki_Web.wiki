@@ -13,6 +13,7 @@
 | プロパティ | 型 | 内容 |
 | :-- | :-- | :-- |
 | *.readState | number | 読み取り専用. リクエスト状態を示す数値. |
+| *.responseType | string or null | "arraybuffer":ArrayBuffer, "blob": Blob, "document": Document(XML), "json": Json, "text": plane text |
 | *.response | ArrayBuffer or Blob or Document or JSON or string | 読み取り専用. *.responseTypeで判別. |
 | *.responseText | string or null | 読み取り専用. レスポンスボディを文字列で取得する. 失敗or未送信時null |
 | *.responseXML | Document or null | 読み取り専用. レスポンスボディをDocumentで取得する. 失敗or未送信時null. ※ WebWorkerで使えない. |
