@@ -1,7 +1,7 @@
 # JSのXHR(XMLHttpRequest)の使い方
 
 ## 参照
-+
++ https://developer.mozilla.org/ja/docs/Web/API/XMLHttpRequest/load_event
 + https://qiita.com/ShinyaKato/items/64b6726c361f5377b0f3
 
 
@@ -43,10 +43,10 @@
 | メソッド | 戻り値の型 | 内容 |
 | :-- | :-- | :-- |
 | *.onabort | void | リクエスト送信中止時 |
-| *.onerror | void | リクエスト失敗時 |
-| *.onload | void | レスポンス受信時 |
+| *.onerror | void | リクエスト失敗時(受信完了) |
+| *.onload | void | リクエスト成功時(受信完了) |
 | *.onloadend | void | `load`,`abort`,`error`いずれのイベントの後にも発生するイベント(finally相当). |
-| *.onloadstart | void | リクエストがデータを読み込み始めた時 |
+| *.onloadstart | void | リクエストがデータを読み込み始めた時. open()メソッドが呼ばれたとき. |
 | *.onprogress | void | リクエストが複数チャンクに分割されてレスポンスを受信するときに定期的に発生 |
 | *.onreadystatechange | void | readSatateプロパティが変化する時 |
 | *.ontimeout | void | リクエストのタイムアウト時 |
