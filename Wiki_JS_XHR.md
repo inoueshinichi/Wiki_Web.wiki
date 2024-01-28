@@ -9,6 +9,15 @@
 ## クラス図
 <img width="505" alt="XHRクラス継承" src="https://github.com/inoueshinichi/Wiki_Web/assets/13689269/bc76d686-3d4e-41f0-a231-9941291d2413">
 
+## readyStateの種類
+| 数値 | 状態 | 説明 |
+| :-- | :-- | :-- |
+| 0 | UNSENT | XHRオブジェクト作成直後 |
+| 1 | OPENED | open()メソッドの呼び出し直後 |
+| 2 | HEADERS_RECEIVED | レスポンスヘッダの受信直後 |
+| 3 | LOADING | レスポンスボディを受信中(定期的に繰り返される) |
+| 4 | DONE | XHR通信完了後 |
+
 ## プロパティ
 | プロパティ | 型 | 内容 |
 | :-- | :-- | :-- |
