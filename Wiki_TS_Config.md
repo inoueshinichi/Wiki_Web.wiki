@@ -28,10 +28,10 @@
 + HTMLのscript要素でJSをLoadする際にtype=“module”でモジュールとして扱われ、無指定でスクリプトと認識される. スクリプトの中で`import`や`export`を記述するとエラーになる.
  
 ### ”target”属性
-+どのJSにコンパイルするかを指定する
++ どのJSにコンパイルするかを指定する
 
 | version | 説明 |
-| :— | :— |
+| :—- | :—- |
 | es3 | 旧JS |
 | es5 | 旧JS |
 | es6/es2015 | モダンJSの初期バージョン |
@@ -49,7 +49,7 @@
 + モジュールの扱い方
 
 | version | 説明 |
-| :— | :— |
+| :—- | :—- |
 | none | - |
 | CommonJS | - |
 | amd | - |
@@ -61,4 +61,53 @@
 | esnode | - |
 | nodenext | - |
 | system | - |
+
+### “moduleResolution”属性
++ モジュールの解決方法を指定
++ npmでインストールしたモジュールをTSで認識できるようにするオプション
+
+| オプション | 説明 |
+| :—- | :—- |
+| classic | - |
+| node10 | - |
+| node16 | - |
+| nodenext | - |
+| builder | - |
+
+### “outDir”属性
++ `*.js`ファイルの出力先
+
+### “forceConsistentConfigInFileNames”属性
++ boolean設定
++ trueにするとインクルードするファイル名の大小を区別する
+
+### “skipLibCheck”属性
++ 型定義ファイルのチェックをスキップしてコンパイル時間を短縮する
+
+### “include”属性
++ プログラムに含めるファイル名またはパターンリストを配列形式で指定する.
++ tsconfig.jsonからの相対パスで指定する.
+
+### “exclude”属性
++ プログラムから除外するファイル名またはパターンリストを配列形式で指定する.
++ tsconfig.jsonからの相対パスで指定する.
+
+#### includeとexcludeでコンパイル対象を決める
+```
+“include”: [ “src/**/*.ts”, “src/**/*.tsx” ]
+“exclude”: [ “foo/bar/**/*.ts” ]
+```
+
+### “allowJS”属性
++ `*.js, *.jsx`をコンパイル対象に含めるか否か
+
+### “lib”属性
++ TSにはJS-APIやBrowser-API(Web-API)がデフォルトで組み込まれている.
++ ビルドインのAPIを使用する設定
+
+### “listFiles”属性
++ コンパイルされるファイル名を出力する
+
+### “explainFiles”属性
++ コンパイルの詳細を出力
 
