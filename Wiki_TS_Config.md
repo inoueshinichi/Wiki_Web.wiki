@@ -111,3 +111,23 @@
 ### “explainFiles”属性
 + コンパイルの詳細を出力
 
+## Strict設定
++ “strict”: true で下記8つのオプションが全て有効になる
+
+| オプション | 説明 |
+| :-- | :-- |
+| alwaysStrict | - |
+| strictNullChecks | - |
+| strictBindCallApply | - |
+| strictFunctionTypes | - |
+| strictPropertyInitialization | - |
+| noImplicitAny | - |
+| noImplicitThis | - |
+| useUnkownInCatchVeriables | - |
+
+## 型定義ファイル`lib.d.ts`
++ TypeScriptをインストールしたときに付属する型定義ファイル
++ JS-API, Brower-API(Web-API), DOM-APIなどの型定義が含まれている.
++ `node_modules/typescript/lib/lib.d.ts`
++ 他にも複数の型定義ファイルがある
+
