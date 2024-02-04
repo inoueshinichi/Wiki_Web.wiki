@@ -1,15 +1,29 @@
 # CORS(Cross Origin Resource Sharing)
-+ オリジンを跨いだ通信時のセキュリティ機能
++ ブラウザには「基本的な操作は同一Originのみに限定する」仕組みがある -> Same-Origin-Policy
++ オリジンを跨いだ通信時のセキュリティ機能.
 
 ## 参考
 + 
 + 
 + 
 
+## CORS通信ではクライアント側(ブラウザ)のリクエストに下記ヘッダを記載する
++ `Origin`: CORSの場合、自動でブラウザが付与してくれる.
++ `Access-Control-Request-Methods`: 許可して欲しいメソッドを確認する(サーバー側にお伺いを立てる)
++ `Access-Control-Request-Headers`: 許可して欲しいヘッダーを確認する(サーバー側にお伺いを立てる)
+
+## CORS通信ではサーバー側のレスポンスヘッダーに下記ヘッダーを記載する
++ `Access-Control-Allow-Origin`: リクエストの許可するクライアントのオリジン
++ `Access-Control-Allow-Methods`: リクエストの許可するメソッド
++ `Access-Control-Allow-Headers`: リクエストの許可するヘッダー
++ `Access-Control-Expose-Headers`: クラアント側に読み取り許可するレスポンスヘッダー
++ `Access-Control-Max-Age`: Preflight Request(単純でないリクエストヘッダ)の送信をキャッシュする期間(秒)
++ `Access-Control-Allow-Credentials: true`: Cookie, Set-Cookie, WWW-Authentication, Authorization 等のヘッダーを許可する
+
+
 ## CORS関連の脅威
 + XSS(Cross-Site-Scripting)
 + CSRF(Cross-Site-Request Forgeries)
-
 
 ### XSS(Cross-Site-Scripting)
 ユーザがWebサイトにアクセスすることで、不正スクリプトがClient(ブラウザ,スマフォ)側のV8エンジン上で実行されてしまうこと.<br>
