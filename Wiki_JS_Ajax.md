@@ -1,4 +1,5 @@
-# Ajax(Asynchronous JavaScript And XML)通信: XMLHttpRequestとfetchAPIの使い方
+# AJAX通信: XMLHttpRequestとfetchAPIの使い方
++ AJAX (Asynchronous JavaScript And XML)
 
 ## URL
 + https://qiita.com/hisamura333/items/e3ea6ae549eb09b7efb9
