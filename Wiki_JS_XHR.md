@@ -72,6 +72,7 @@ xhr.open('GET', url, /*非同期*/true /*同期*/false);
 
 // リクエストヘッダーの設定
 xhr.setRequestHeader("Key1", "Value1");
+xhr.responseType = "type"; // "blob", "document", "json", "text"
 
 // コールバック設定 (下記, 4つを設定しないとレスポンスの取りこぼしが発生する場合があるので注意)
 xhr.onload = (e) => { ... };
