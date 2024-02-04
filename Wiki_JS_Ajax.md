@@ -3,6 +3,9 @@
 ## URL
 + https://qiita.com/hisamura333/items/e3ea6ae549eb09b7efb9
 + https://www.webdesignleaves.com/pr/jquery/js-XMLHttpRequest.html
++ https://developer.mozilla.org/ja/docs/Web/API/XMLHttpRequest/load_event
++ https://qiita.com/ShinyaKato/items/64b6726c361f5377b0f3
++ https://developer.mozilla.org/ja/docs/Web/API/XMLHttpRequest_API/Synchronous_and_Asynchronous_Requests
 
 ## 概要
 + 非同期通信 (旧: XMLHttpRequest, 新: fetch API)
