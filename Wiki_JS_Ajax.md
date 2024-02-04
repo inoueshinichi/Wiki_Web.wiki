@@ -17,10 +17,10 @@
 + ページ全体(*.html)を再読み込みすることなく, URLからデータを読み出す簡単な方法を提供.
 + ユーザの作業を中断させることなくWebページの一部を更新することができる.
 
-## クラス図
+### クラス図
 <img width="505" alt="XHRクラス継承" src="https://github.com/inoueshinichi/Wiki_Web/assets/13689269/bc76d686-3d4e-41f0-a231-9941291d2413">
 
-## readyStateの種類
+### readyStateの種類
 | 数値 | 状態 | 説明 |
 | :-- | :-- | :-- |
 | 0 | UNSENT | XHRオブジェクト作成直後 |
@@ -29,7 +29,7 @@
 | 3 | LOADING | レスポンスボディを受信中(定期的に繰り返される) |
 | 4 | DONE | XHR通信完了後 |
 
-## プロパティ
+### プロパティ
 | プロパティ | 型 | 内容 |
 | :-- | :-- | :-- |
 | *.readState | number | 読み取り専用. リクエスト状態を示す数値. |
@@ -42,8 +42,9 @@
 | *.timeout | number | リクエストを自動的に閉じるまでのタイムアウト時間. 単位ミリ秒 |
 | *.upload | - | XMLHttpRequestUploadでuploadプロセスを表す. |
 | *.withCredentials | boolean | CORSのリクエスト時にクッキーや認証情報をヘッダーを介して渡すか否か |
++ 受信した内容(ボディ)は, XMLHttpRequestオブジェクトの`response`プロパティで参照できる.
 
-## 標準外のプロパティ
+### 標準外のプロパティ
 | プロパティ | 型 | 内容 |
 | :-- | :-- | :-- |
 | *.channel | number | 読み取り専用. リクエスト実行の際にオブジェクトによって使われるチャネル. |
@@ -51,7 +52,7 @@
 | *.mozSystem | boolean | 読み取り専用. 同一オリジンポリシーはリクエストで適用されない. |
 | *.mozBackgroundRequest | boolean | このオブジェクトがバックグラウンドサービスのリクエストを表しているか否か |
 
-## インスタンスメソッド
+### インスタンスメソッド
 | メソッド | 戻り値の型 | 内容 |
 | :-- | :-- | :-- |
 | *.abort() | void | リクエストが既に送信されている場合、リクエストを中止する. |
@@ -61,7 +62,7 @@
 | *.send() | void | リクエストを送信(非同期が規定). 制御がすぐに戻り, レスポンス到着時にCallbackが実行される |
 | *.setRequestHeader() | void | HTTPリクエストヘッダーを指定する |
 
-## コールバックイベント
+### コールバックイベント
 | メソッド | 戻り値の型 | 内容 |
 | :-- | :-- | :-- |
 | *.onabort | void | リクエスト送信中止時 |
@@ -73,7 +74,37 @@
 | *.onreadystatechange | void | readSatateプロパティが変化する時 |
 | *.ontimeout | void | リクエストのタイムアウト時 |
 
-## 受け取るデータ(responseType)を指定 
+#### データを受信する `onreadystatechange`イベント
++ 非同期通信なので受信時用のハンドラを設定する
++ XMLHttpRequestオブジェクトが通信している間に, 状況が変化したときに何度も呼び出されるイベント
++ readyStateプロパティから状況を確認する
+```
+xhr.onreadystatechange = function() {
+  if (xhr.readyState == XMLHttpRequest.DONE && xhr.status == 200) {
+    for (let i = 0; i < this.response.length; i++) {
+      let data = this.response[i];
+
+      let imgElem = document.createElement('img');
+      imgElem.setAttribute('src', data.path);
+      imgElem.setAttribute('width', data.width);
+      imgElem.setAttribute('height', data.height);
+      
+      let captionElem = document.createElement('div');
+      captionElem.className = 'inner';
+      captionElem.innerHTML = '<p>' + data.memo + '<span>' + data.date + '</span></p>';
+
+      let divElem = document.createElement('div');
+      divElem.className = 'photo';
+      divElem.appendChild(imgElem);
+      divElem.appendChild(captionElem);
+
+      document.getElementById('img_unit').appendChild(divElem);
+    }
+   }
+  };
+```
+
+### 受け取るデータ(responseType)を指定 
 | プロパティ値 | データ型 |
 | :-- | :-- |
 | text | DOMString |
@@ -82,7 +113,7 @@
 | document | Document |
 | json | JSON |
 
-## 実装
+### 実装例
 ```
 const xhr = new XMLHttpRequest();
 
@@ -91,7 +122,7 @@ xhr.open('GET', url, /*非同期*/true /*同期*/false);
 
 // リクエストヘッダーの設定
 xhr.setRequestHeader("Key1", "Value1");
-xhr.responseType = "type"; // "blob", "document", "json", "text"
+xhr.responseType = "json"; // "arraybuffer", "blob", "document", "json", "text"
 
 // コールバック設定 (下記, 4つを設定しないとレスポンスの取りこぼしが発生する場合があるので注意)
 xhr.onload = (e) => { ... };
@@ -103,60 +134,7 @@ xhr.timeout = (e) => { ... }
 // xhr.addEventListener("load", (e) => { ... });
 
 // HTTPリクエストを送信
-xhr.send(ボディ(null or any 様様な値));
+xhr.send(ボディ値 or null(ボディなし));
 ```
 
-#### ファイルを読み込む XMLHttpRequest
-+ XMLと付いているが, XML以外の様々なデータファイルを扱える.
-```
-var ajax = new XMLHttpRequest();
-ajax.open('GET', "your/path/to/images.json");
-ajax.responseType = 'json';
-ajax.send(null);
-```
-
-
-
-#### データを受信する `onreadystatechange`イベント
-+ 非同期通信なので受信時用のハンドラを設定する
-+ XMLHttpRequestオブジェクトが通信している間に, 状況が変化したときに何度も呼び出されるイベント
-+ readyStateプロパティから状況を確認する
-```
-ajax.onreadystatechange = function() {
-  if (ajax.readyState == XMLHttpRequest.DONE && ajax.status == 200) {
-    for (var i=0; i<this.response.length; i++) {
-      var data = this.response[i];
-
-      var img = document.createElement('img');
-      img.setAttribute('src', data.path);
-      img.setAttribute('width', data.width);
-      img.setAttribute('height', data.height);
-      
-      var caption = document.createElement('div');
-      caption.className = 'inner';
-      caption.innerHTML = '<p>' + data.memo + '<span>' + data.date + '</span></p>';
-
-      var div = document.createElement('div');
-      div.className = 'photo';
-      div.appendChild(img);
-      div.appendChild(caption);
-
-      document.getElementById('img_unit').appendChild(div);
-    }
-   }
-  };
-```
-
-#### readyStateプロパティ
-| readyStateプロパティ | 定数 | 意味 |
-| :-- | :-- | :-- |
-| 0 | UNSENT | インスタンスができたが, openメソッドはまだ利用されていない |
-| 1 | OPENED | openメソッドを利用した |
-| 2 | HEADERS_RECIEVED | sendメソッドが利用され, HTTPのヘッダー部分が受信できた |
-| 3 | LOADING | データを受信中である |
-| 4 | DONE | 通信が終了して, すべてのデータが受信できた |
-
-#### 受信内容を示す`response`プロパティ
-+ 受信した内容は, XMLHttpRequestオブジェクトの`response`プロパティで参照できる
-
-### fetch API
+## fetch API
