@@ -1,7 +1,8 @@
-# Ajax(Asyncronous JavaScript And XML)の基本
+# Ajax(Asynchronous JavaScript And XML)通信: XMLHttpRequestとfetchAPIの使い方
 
 ## URL
 + https://qiita.com/hisamura333/items/e3ea6ae549eb09b7efb9
++ https://www.webdesignleaves.com/pr/jquery/js-XMLHttpRequest.html
 
 ## 概要
 + 非同期通信 (旧: XMLHttpRequest, 新: fetch API)
