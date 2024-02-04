@@ -9,19 +9,57 @@
 
 ## 概要
 + 非同期通信 (旧: XMLHttpRequest, 新: fetch API)
-+ XMLHttpRequestオブジェクトで通信できる(パラメータにより同期通信も可能)
-+ ファイルデータのデファクトスタンダードは, XMLからJSONに変わった.
++ XMLHttpRequestオブジェクトは, パラメータ設定により同期通信も可能.
++ 通信に使用できるボディのデータ構造は, "arraybuffer", "blob", "json", "document"(xml), "text"
 
 ## XMLHttpRequest
-クライアントとサーバーの間でデータを伝送するための機能をクライアント側で提供する API です。<br>
-ページ全体を再読み込みすることなく、URLからデータを読み出す簡単な方法を提供します。<br>
-このAPIによって、ユーザの作業を中断させることなくWebページの一部を更新することができます。<br>
++ クライアントとサーバーの間でデータを伝送するための機能をクライアント側で提供するAPI.
++ ページ全体(*.html)を再読み込みすることなく, URLからデータを読み出す簡単な方法を提供.
++ ユーザの作業を中断させることなくWebページの一部を更新することができる.
 
-### Ajax通信に使用要素
-+ XMLHttpRequest
-+ JavaScript
-+ DOM
-+ XML(JSON, text, arraybuffer, blob, document)
+## クラス図
+<img width="505" alt="XHRクラス継承" src="https://github.com/inoueshinichi/Wiki_Web/assets/13689269/bc76d686-3d4e-41f0-a231-9941291d2413">
+
+## readyStateの種類
+| 数値 | 状態 | 説明 |
+| :-- | :-- | :-- |
+| 0 | UNSENT | XHRオブジェクト作成直後 |
+| 1 | OPENED | open()メソッドの呼び出し直後 |
+| 2 | HEADERS_RECEIVED | レスポンスヘッダの受信直後 |
+| 3 | LOADING | レスポンスボディを受信中(定期的に繰り返される) |
+| 4 | DONE | XHR通信完了後 |
+
+## プロパティ
+| プロパティ | 型 | 内容 |
+| :-- | :-- | :-- |
+| *.readState | number | 読み取り専用. リクエスト状態を示す数値. |
+| *.responseType | string or null | "arraybuffer":ArrayBuffer, "blob": Blob, "document": Document(XML), "json": Json, "text": plane text |
+| *.response | ArrayBuffer or Blob or Document or JSON or string | 読み取り専用. *.responseTypeで判別. |
+| *.responseText | string or null | 読み取り専用. レスポンスボディを文字列で取得する. 失敗or未送信時null |
+| *.responseXML | Document or null | 読み取り専用. レスポンスボディをDocumentで取得する. 失敗or未送信時null. ※ WebWorkerで使えない. |
+| *.status | number | HTTPレスポンスのステータスコード |
+| *.statusText | string | HTTPレスポンスステータスコードに対応した文字列. |
+| *.timeout | number | リクエストを自動的に閉じるまでのタイムアウト時間. 単位ミリ秒 |
+| *.upload | - | XMLHttpRequestUploadでuploadプロセスを表す. |
+| *.withCredentials | boolean | CORSのリクエスト時にクッキーや認証情報をヘッダーを介して渡すか否か |
+
+## 標準外のプロパティ
+| プロパティ | 型 | 内容 |
+| :-- | :-- | :-- |
+| *.channel | number | 読み取り専用. リクエスト実行の際にオブジェクトによって使われるチャネル. |
+| *.mozAnon | boolean | 読み取り専用. リクエストをクッキーや認証ヘッダーなしで送信. |
+| *.mozSystem | boolean | 読み取り専用. 同一オリジンポリシーはリクエストで適用されない. |
+| *.mozBackgroundRequest | boolean | このオブジェクトがバックグラウンドサービスのリクエストを表しているか否か |
+
+## インスタンスメソッド
+| メソッド | 戻り値の型 | 内容 |
+| :-- | :-- | :-- |
+| *.abort() | void | リクエストが既に送信されている場合、リクエストを中止する. |
+| *.getAllResponseHeaders() | string or null | すべてのレスポンスヘッダーをCRLF区切りで文字列として返す. レスポンスを受け取っていない場合, null. |
+| *.open() | void | リクエストの初期化 |
+| *.overrideMimeType() | void | サーバから帰ってくるMIMEタイプを上書きする |
+| *.send() | void | リクエストを送信(非同期が規定). 制御がすぐに戻り, レスポンス到着時にCallbackが実行される |
+| *.setRequestHeader() | void | HTTPリクエストヘッダーを指定する |
 
 #### ファイルを読み込む XMLHttpRequest
 + XMLと付いているが, XML以外の様々なデータファイルを扱える.
