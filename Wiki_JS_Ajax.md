@@ -61,6 +61,51 @@
 | *.send() | void | リクエストを送信(非同期が規定). 制御がすぐに戻り, レスポンス到着時にCallbackが実行される |
 | *.setRequestHeader() | void | HTTPリクエストヘッダーを指定する |
 
+## コールバックイベント
+| メソッド | 戻り値の型 | 内容 |
+| :-- | :-- | :-- |
+| *.onabort | void | リクエスト送信中止時 |
+| *.onerror | void | リクエスト失敗時(受信完了) |
+| *.onload | void | リクエスト成功時(受信完了) |
+| *.onloadend | void | `load`,`abort`,`error`いずれのイベントの後にも発生するイベント(finally相当). |
+| *.onloadstart | void | リクエストがデータを読み込み始めた時. open()メソッドが呼ばれたとき. |
+| *.onprogress | void | リクエストが複数チャンクに分割されてレスポンスを受信するときに定期的に発生 |
+| *.onreadystatechange | void | readSatateプロパティが変化する時 |
+| *.ontimeout | void | リクエストのタイムアウト時 |
+
+## 受け取るデータ(responseType)を指定 
+| プロパティ値 | データ型 |
+| :-- | :-- |
+| text | DOMString |
+| arraybuffer | arraybuffer |
+| blob | blob |
+| document | Document |
+| json | JSON |
+
+## 実装
+```
+const xhr = new XMLHttpRequest();
+
+// リクエスト初期化
+xhr.open('GET', url, /*非同期*/true /*同期*/false);
+
+// リクエストヘッダーの設定
+xhr.setRequestHeader("Key1", "Value1");
+xhr.responseType = "type"; // "blob", "document", "json", "text"
+
+// コールバック設定 (下記, 4つを設定しないとレスポンスの取りこぼしが発生する場合があるので注意)
+xhr.onload = (e) => { ... };
+xhr.onerror = (e) => { ... };
+xhr.abort = (e) => { ... };
+xhr.timeout = (e) => { ... }
+
+// xhr.onload = (e) => { ... }; は下記と同じ
+// xhr.addEventListener("load", (e) => { ... });
+
+// HTTPリクエストを送信
+xhr.send(ボディ(null or any 様様な値));
+```
+
 #### ファイルを読み込む XMLHttpRequest
 + XMLと付いているが, XML以外の様々なデータファイルを扱える.
 ```
@@ -70,14 +115,7 @@ ajax.responseType = 'json';
 ajax.send(null);
 ```
 
-##### 受け取るデータを指定 responseType
-| プロパティ値 | データ型 |
-| :-- | :-- |
-| text | DOMString |
-| arraybuffer | arraybuffer |
-| blob | blob |
-| document | Document |
-| json | JSON |
+
 
 #### データを受信する `onreadystatechange`イベント
 + 非同期通信なので受信時用のハンドラを設定する
