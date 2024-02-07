@@ -41,4 +41,6 @@ window.history.pushState(stateObj, "title", "bar.html");
 ```
 + 上記コードが`https://mozilla.org/foo.html`で実行されたと想定.
 + URLバーには、`https://mozila.org/bar.html`と表示されるが、ブラウザーはbar.htmlをLoadすることはなく、その存在チェックもしない。
-+ ユーザーが`https://google.com`に移動し、それから「戻る」ボタンをクリックした時、URLバーは、https://mozilla.org/bar.htmlを表示
++ ユーザーが`https://google.com`に移動し、それから「戻る」ボタンをクリックした時、URLバーは、`https://mozilla.org/bar.html`を表示
++ window.history.stateは、stateObjになる.
++ "popstate"イベントは、ページの再ロードのみで有効なため、pushState(), replaceState()では発行されない.
