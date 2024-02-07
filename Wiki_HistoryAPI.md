@@ -8,5 +8,6 @@
 ## プロパティ
 | プロパティ | 説明 |
 | :-- | :-- |
-| window.history.length | - |
+| window.history.length | ページのスタック（履歴）数. 新しいタブでロードしたページのこのプロパティは1. |
 | window.history.scrollRestoration | - |
+| 
