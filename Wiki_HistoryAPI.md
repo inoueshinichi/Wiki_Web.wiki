@@ -25,18 +25,20 @@
 + safariブラウザ以外はタイトル引数を無視する
 
 ## 履歴項目の追加と修正
-下記3つが主役。<br />
++ 下記3つが主役
 + pushState()メソッド
 + replaceState()メソッド
-+ "popstate"イベン
++ "popstate"イベント
+
 pushState()メソッドを使うことで、<br />
-履歴状態を変更した後に生成されるXMLHttpRequestオブジェクトのHTTPヘッダーの中のリファラも変更される。
-リファラはXHRが生成された時点でthisとなるウィンドウのURLとなる。
+履歴状態を変更した後に生成されるXMLHttpRequestオブジェクトのHTTPヘッダーの中のリファラも変更される。<br />
+リファラはXHRが生成された時点でthisとなるウィンドウのURLとなる。<br />
+
 e.g.<br />
 ```
 const stateObj = { foo: "bar" };
 window.history.pushState(stateObj, "title", "bar.html");
 ```
-+ 上記コードがhttps://mozilla.org/foo.htmlで実行されたと想定.
-+ URLバーには、https://mozila.org/bar.htmlと表示されるが、ブラウザーはbar.htmlをLoadすることはなく、その存在チェックもしない。
-+ ユーザーがhttps://google.comに移動し、それから「戻る」ボタンをクリックした時、URLバーは、https://mozilla.org/bar.htmlを表示
++ 上記コードが`https://mozilla.org/foo.html`で実行されたと想定.
++ URLバーには、`https://mozila.org/bar.html`と表示されるが、ブラウザーはbar.htmlをLoadすることはなく、その存在チェックもしない。
++ ユーザーが`https://google.com`に移動し、それから「戻る」ボタンをクリックした時、URLバーは、https://mozilla.org/bar.htmlを表示
