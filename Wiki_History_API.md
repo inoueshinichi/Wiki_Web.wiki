@@ -109,8 +109,26 @@ window.history.pushState(stateObj, "title", "https://mozilla.org/bar.html");
           |                              | 
           --------------------------------
           |                              | // "popstate"イベントが発生!
-          --------------------------------
+          -------------------------------- // この時, window.history.stateは`null`になる.
  URLバー → | https://mozilla.org/foo.html | ← 表示ページ
           --------------------------------
 
 ```
+
+## window.history.pushState()メソッド
++ window.history.pushState(URLに紐づけるJSの状態オブジェクト, タイトル, URL)
++ `key(URL)-value(状態オブジェクト)`としてホストPCのディスクに保存される. Max 640KB.
++ 640KB以上を格納しようとすると, 例外が発生する.
++ 640KB以上の大きなデータは, Storageオブジェクト(sessionStorage/localStorage)を用いる.
++ タイトルは, Safari以外は空文字を入れる. 状態を示す識別し(tag)の役割をする.
++ URLは, 新しいURL. pushState()で追加してもすぐに, ブラウザは, URLが示す先の静的ファイル(*.html,*.css,*.js)を読み込まない.
++ 上記の状態で, ブラウザの再起動を行うと読み込みが発生するかもしれない.
++ URLを指定しなかった場合, 現在ページのURLが自動で入る.
++ `window.history.pushState({...}, '', 'URL')`は`window.location = 'URL'と同等.
++ 上記の2つの方式は, どちらも現在の文書に関連する別履歴項目の生成と有効化を行う. React-Router-Domの内部実装.
+
+### window.history.pushState()のメリット
+1. 同一オリジンであれば、どんなURLにも飛べる. (window.locationは, 同じdocumentのままでハッシュの変更のみ可能)
+2. URLに状態オブジェクトを関連づけることができる. (window.locationは, オブジェクトをURLエンコードしてURL文字列に埋め込む必要がある)
+
+ 
