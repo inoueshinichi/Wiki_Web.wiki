@@ -40,7 +40,7 @@ HTTPヘッダーの中のリファラも変更される. <br />
 // e.g. 
 
 const stateObj = { foo: "bar" };
-window.history.pushState(stateObj, "title", "bar.html");
+window.history.pushState(stateObj, "title", "https://mozilla.org/bar.html");
 
 ```
 + 上記コードが`https://mozilla.org/foo.html`で実行されたと想定.
