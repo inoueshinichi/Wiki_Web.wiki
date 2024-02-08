@@ -30,6 +30,7 @@
 + replaceState()メソッド
 + "popstate"イベント
 
+### 注意点
 pushState()メソッドを使うことで,<br />
 履歴状態を変更した後に生成されるXMLHttpRequestオブジェクトの<br />
 HTTPヘッダーの中のリファラも変更される. <br />
