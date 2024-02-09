@@ -10,15 +10,26 @@
 ## URL文字列(%エンコード文字列)
 + URLパスで扱えない(`[a-z_.#?=&]`以外の文字列)は, `%HEX`に置き換える方式
 
+## window.encodeURIComponent()とwindow.decodeURIComponent()
+```
+  const name = "いのうえしんいち";
+  const encName = window.encodeURIComponent(name);
+  const url = `https://your/origin/path/to/${encName}`;
+  const decName = window.decodeURIComponent(encName);
+```
 
-## 基本
+## URLオブジェクトの基本
+
+
+## URLSearchParamsオブジェクトの基本
 ```
 const urlSearchParams = new URLSearchParams();
 urlSearchParams.append('userid', '20240128');
-urlSearchParams.append('passwd', 'password');
+urlSearchParams.append('passwd', 'パスワード');
 console.log('Number of query params', urlSearchParams.size);
 
-const url = origin + '/' + urlSearchParams.toString();
+const url = origin + '/' + '?' + urlSearchParams; 
+// console.log(urlSearchParams.toString()); // userid=20240128&passwd=パスワード
 
 // XHR or fetchAPI
 ...
@@ -43,4 +54,4 @@ const url = origin + '/' + urlSearchParams.toString();
 | *.values() | valueの配列を取得 |
 | *.set(key, value) | (key,value)の組をクエリに追加 |
 | *.sort() | key基準でクエリをソート |
-| *.toString() | URL文字列に変換 |
+| *.toString() | 通常の文字列を取得? |
