@@ -135,4 +135,89 @@ window.history.pushState(stateObj, "title", "https://mozilla.org/bar.html");
 + window.locationは, オブジェクトをURLエンコードしてURL文字列に埋め込む必要がある.
 + window.locationは, 現在のURLハッシュが`~/path/to#foo`の場合, 必ず別の`~/path/to#bar`を指定しなければならない.
 + 一方, window.history.pushState()は, 必ずしもURLハッシュの指定を必要としない.
+
+## window.history.replaceState({obj}, {title}, {url})メソッド
+```
+const stateObj = { foo: 'bar' };
+window.history.pushState(stateObj, "", "http://domain/bar.html");
+```
+
+```
+                     URLスタック
+          --------------------------------
+          |                              |
+          --------------------------------
+          |                              |
+          --------------------------------
+          |                              |
+          --------------------------------
+ URLバー → | https://mozilla.org/foo.html | ← 表示ページ
+          --------------------------------
+   
+                        ↓ window.history.pushState({}, '', "https://mozilla.org/bar.html");
+
+                     URLスタック
+          --------------------------------
+          |                              |
+          --------------------------------
+          |                              |
+          --------------------------------
+          | https://mozilla.org/bar.html |
+          --------------------------------
+ URLバー → | https://mozilla.org/foo.html | ← 表示ページ
+          --------------------------------
+
+                        ↓ ユーザ側(ブラウザ)でhttps://mozilla.org/bar.htmlを表示する
+   
+                     URLスタック
+          --------------------------------
+          |                              |
+          --------------------------------
+          |                              |
+          --------------------------------
+ URLバー → | https://mozilla.org/bar.html | ← 表示ページ
+          --------------------------------
+          | https://mozilla.org/foo.html | 
+          --------------------------------
+   
+                        ↓ window.history.replaceState({}, '', "https://mozilla.org/bar2.html"
+   
+                     URLスタック
+          --------------------------------
+          |                              |
+          --------------------------------
+          |                              |
+          ----------------------------------------------------------------
+ URLバー → | https://mozilla.org/bar.html | https://mozilla.org/bar2.html | ← 表示ページ
+          ----------------------------------------------------------------
+          | https://mozilla.org/foo.html | 
+          --------------------------------
+   
+                        ↓ <a href="https://microsoft.con"></a>
+
+                     URLスタック
+          --------------------------------
+          |                              |
+          --------------------------------
+ URLバー → | https://microsoft.com        | ← 表示ページ
+          ----------------------------------------------------------------
+          | https://mozilla.org/bar.html | https://mozilla.org/bar2.html |
+          ----------------------------------------------------------------
+          | https://mozilla.org/foo.html | 
+          --------------------------------
+
+                       ↓ window.history.back()
+
+                    URLスタック
+          --------------------------------
+          |                              |
+          --------------------------------
+          | https://microsoft.com.       |
+          --------------------------------
+ URLバー → | https://mozilla.org/bar2.html | ← 表示ページ (bar.html -> bar2.html)
+          --------------------------------
+          | https://mozilla.org/foo.html | 
+          --------------------------------
+   
+```
  
