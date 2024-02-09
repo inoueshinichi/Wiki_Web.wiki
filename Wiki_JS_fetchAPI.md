@@ -2,7 +2,7 @@
 
 ## 参考
 + 
-+ 
++ referrerPolicy https://developer.mozilla.org/ja/docs/Web/HTTP/Headers/Referrer-Policy
 
 ## 基本
 + `fetch(Requestオブジェクト)`=`fetch({ url: '{Url}', options: { ... }})`
@@ -51,4 +51,19 @@ async function testFetch() => {
   return result;
 }
 ```
+
+## referrPolicy
++ HTTPリクエストヘッダでリファラー情報をどれだけ含めるかを制御する
+
+| 項目 | 説明 |
+| :-- | :-- |
+| no-referrer | - |
+| no-referrer-when-downgrade | - |
+| origin | - |
+| origin-when-cross-origin | - |
+| same-origin | - |
+| strict-origin | - |
+| strict-origin-when-cross-origin | - |
+| unsafe-url | - |
+
 
