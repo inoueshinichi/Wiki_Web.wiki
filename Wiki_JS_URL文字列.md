@@ -1,7 +1,15 @@
-# JSのURLSearchParamsオブジェクトの使い方
+# URL文字列(%エンコード文字列)の扱い方
++ window.encodeURIComponent() 文字列(utf-8) -> URL文字列
++ window.decodeURIComponent() URL文字列 -> 文字列(utf-8)
++ URLオブジェクト
++ URLSearchParamsオブジェクト
 
 ## 参考
 +
+
+## URL文字列(%エンコード文字列)
++ URLパスで扱えない(`[a-z_.#?=&]`以外の文字列)は, `%HEX`に置き換える方式
+
 
 ## 基本
 ```
