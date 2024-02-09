@@ -220,4 +220,14 @@ window.history.pushState(stateObj, "", "http://domain/bar.html");
           --------------------------------
    
 ```
+
+## posstateイベント
++ アクティブな履歴項目が変更されるたびにブラウザウィンドウにposstateイベントが発行される.
++ pushState() or replaceState()によって変更項目が作成されている場合, `popstate.state`は, stateのコピーとなる.
+
+## 現在の状態を読み取る
+ページのLoad時にwindow.history.stateが`null`でない場合(pushStateまたはreplaceStateで作成したもの), <br />
+ブラウザの再起動などでページをLoadすると, window(ブラウザのタブ)は, `onload`イベントを受け取るが, `popstate`イベントは受け取らない. <br />
+この場合, window.history.state経由でstateを取得すべし.
+
  
