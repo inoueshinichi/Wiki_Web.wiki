@@ -156,3 +156,41 @@ fetch('url', { signal: controller.signal })
 controller.abort();
 ```
 
+## 中止機能の実装(内部でAbortSignal対応の処理を呼ぶ場合)
+```
+const controller: ArbortController = new AbortController();
+
+async function transferMoney(signal: ArbortSignal) {
+  // 振り込み
+  await fetch("https://atm/api/withdraw", {
+    method: 'POST',
+    mode: 'cors',
+    credentials: 'include',
+    redirect: 'omit',
+    body: JSON.stringify({ user: 'Alice', amount: 1000 }),
+    signal: signal
+  });
+  // 引き出し
+  await fetch("https://atm/api/deposit", {
+    method: 'GET',
+    mode: 'cors',
+    credentials: 'include',
+    redirect: 'omit',
+    body: JSON.stringify({ user: 'Bob', amount: 700 }),
+    signal: signal
+  });
+
+  // 通知
+  await fetch("https://atm/api/notification", {
+    method: "POST",
+    mode: 'cors',
+    credentials: 'include',
+    redirect: 'omit',
+    body: JSON.stringify({ text: "Alice sent 1000 yen to Bob" }),
+    signal: signal
+  });
+} // func  
+```
++ fetch関数の中断処理は, 引数にsignalを入れるだけで良い.
++ 中断された時点でPromise<DOMException>が出力されて, async関数外にロールバックされようとして, catchで捕まえる.
+
