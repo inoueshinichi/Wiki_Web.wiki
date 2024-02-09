@@ -1,9 +1,9 @@
 ### History API
-ブラウザーのセッション履歴、現在のページが読み込まれたタブ・フレームで訪問したページを操作する。
++ ブラウザのセッション履歴, 現在のページが読み込まれたタブ・フレームで訪問したページを操作する.
 
 ## 参考
-+
-+
++ 
++ 
 
 ## プロパティ
 | プロパティ | 説明 |
@@ -26,12 +26,12 @@
 
 ## 履歴項目の追加と修正
 + 下記3つが主役
-+ pushState()メソッド
-+ replaceState()メソッド
++ pushState({obj}, {title}, {url})メソッド
++ replaceState({obj}, {title}, {url})メソッド
 + "popstate"イベント
 
 ### 注意点
-pushState()メソッドを使うことで,<br />
+pushState({obj}, {title}, {url})メソッドを使うことで,<br />
 履歴状態を変更した後に生成されるXMLHttpRequestオブジェクトの<br />
 HTTPヘッダーの中のリファラも変更される. <br />
 リファラはXHRが生成された時点でthisとなるウィンドウのURLとなる. <br />
@@ -47,7 +47,7 @@ window.history.pushState(stateObj, "title", "https://mozilla.org/bar.html");
 + URLバーには`https://mozila.org/bar.html`と表示されるが, ブラウザーはbar.htmlをLoadすることはなく, その存在チェックもしない.
 + ユーザーが`https://google.com`に移動し, それから「戻る」ボタンをクリックした時, URLバーは`https://mozilla.org/bar.html`を表示する.
 + window.history.stateは、stateObjになる.
-+ "popstate"イベントは, ページの再ロードのみで有効なため, pushState(), replaceState()では発行されない.
++ "popstate"イベントは, ページの再ロードのみで有効なため, pushState({obj}, {title}, {url}), replaceState({obj}, {title}, {url})では発行されない.
 
 ```
                      URLスタック
@@ -115,7 +115,7 @@ window.history.pushState(stateObj, "title", "https://mozilla.org/bar.html");
 
 ```
 
-## window.history.pushState()メソッド
+## window.history.pushState({obj}, {title}, {url})メソッド
 + window.history.pushState(URLに紐づけるJSの状態オブジェクト, タイトル, URL)
 + `key(URL)-value(状態オブジェクト)`としてホストPCのディスクに保存される. Max 640KB.
 + 640KB以上を格納しようとすると, 例外が発生する.
@@ -127,11 +127,12 @@ window.history.pushState(stateObj, "title", "https://mozilla.org/bar.html");
 + `window.history.pushState({...}, '', 'URL')`は`window.location = 'URL'と同等.
 + 上記の2つの方式は, どちらも現在の文書に関連する別履歴項目の生成と有効化を行う. React-Router-Domの内部実装.
 
-### window.history.pushState()のメリット
+### window.history.pushState({obj}, {title}, {url})のメリット
 + 同一オリジンであれば, どんなURLにも飛べる. 
 + window.locationは, 同じdocumentのままでハッシュの変更のみ可能.
-+ [補足] ハッシュ(アンカー)は, URLの末尾に`~/index.html#anchor`と記述でき, ユーザがhtmlファイルを参照した際に`<タグ id='anchor'></タグ>が記述されている箇所まで一気に飛べる仕組み.
++ [補足] URLハッシュ(URLフラグメント)は, URLの末尾に`~/path/to#{anchor}`と記述でき, ユーザがhtmlファイルを参照した際に`<タグ id="{anchor}"></タグ>が記述されている箇所まで一気に飛べる仕組み.
 + URLに状態オブジェクトを関連づけることができる. 
 + window.locationは, オブジェクトをURLエンコードしてURL文字列に埋め込む必要がある.
-
++ window.locationは, 現在のURLハッシュが`~/path/to#foo`の場合, 必ず別の`~/path/to#bar`を指定しなければならない.
++ 一方, window.history.pushState()は, 必ずしもURLハッシュの指定を必要としない.
  
