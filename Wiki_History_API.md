@@ -128,7 +128,10 @@ window.history.pushState(stateObj, "title", "https://mozilla.org/bar.html");
 + 上記の2つの方式は, どちらも現在の文書に関連する別履歴項目の生成と有効化を行う. React-Router-Domの内部実装.
 
 ### window.history.pushState()のメリット
-1. 同一オリジンであれば、どんなURLにも飛べる. (window.locationは, 同じdocumentのままでハッシュの変更のみ可能)
-2. URLに状態オブジェクトを関連づけることができる. (window.locationは, オブジェクトをURLエンコードしてURL文字列に埋め込む必要がある)
++ 同一オリジンであれば, どんなURLにも飛べる. 
++ window.locationは, 同じdocumentのままでハッシュの変更のみ可能.
++ [補足] ハッシュ(アンカー)は, URLの末尾に`~/index.html#anchor`と記述でき, ユーザがhtmlファイルを参照した際に`<タグ id='anchor'></タグ>が記述されている箇所まで一気に飛べる仕組み.
++ URLに状態オブジェクトを関連づけることができる. 
++ window.locationは, オブジェクトをURLエンコードしてURL文字列に埋め込む必要がある.
 
  
