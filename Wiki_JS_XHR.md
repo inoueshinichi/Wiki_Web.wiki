@@ -1,5 +1,4 @@
-# AJAX通信: XMLHttpRequestとfetchAPIの使い方
-+ AJAX (Asynchronous JavaScript And XML)
+# XMLHttpRequestの基本
 
 ## URL
 + https://qiita.com/hisamura333/items/e3ea6ae549eb09b7efb9
@@ -137,5 +136,3 @@ xhr.timeout = (e) => { ... }
 // HTTPリクエストを送信
 xhr.send(ボディ値 or null(ボディなし));
 ```
-
-## fetch API
