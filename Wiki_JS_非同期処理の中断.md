@@ -139,7 +139,7 @@ window.addEventListener("DOMContenLoaded", () => {
 controller.abort(); // Notify
 ```
 
-## 中止に失敗を判断する方法
+## 中止中に失敗を判断する方法
 ```
 const controller = new AbortController();
 fetch('url', { signal: controller.signal })
@@ -194,3 +194,54 @@ async function transferMoney(signal: ArbortSignal) {
 + fetch関数の中断処理は, 引数にsignalを入れるだけで良い.
 + 中断された時点でPromise<DOMException>が出力されて, async関数外にロールバックされようとして, catchで捕まえる.
 
+## 手動で中止処理を行う必要がある場合の実装
++ 内部処理がAbortSignalに対応しない場合
++ e.g. Web Workerによるワーカースレッドへの委譲 (WebWorkerはpostMessage()関数でしか通信できない)
+
+### 手動による基本制御
++ 非同期処理開始時にWorkerに処理開始命令を送り, 処理が終了したらWorkerから起動元にデータを送る(通知)する処理を実装
+
+```
+e.g.
+
+async function doSomeWorker(signal: AbortSignal) {
+  ...
+
+  // AbortSignalが既にシグナル状態の場合, 非同期スコープを抜ける
+  if (signal.aborted) {
+    throw signal.reason;
+  }
+  // 同等の組み込みメソッド : signal.throwIfAborted()
+  ...
+
+  const worker = new Worker('worker.js');
+  worker.postMessage({ command: 'doSomeWorker' });
+
+  // AbortSignalが発動(中止命令)されたらWorkerに中止命令を送る
+  signal.addEventListner('abort', () => {
+    worker.postMessage({ command: 'abort' });
+  });
+
+  // Workerの処理が終わるまで待つ
+  const result = await new Promise((resolve, reject) => {
+
+    // 正常終了
+    worker.addEventListner('message', (event) => {
+      if (event.error === 'abort') {
+        resolve(event.data);
+      }
+    });
+
+    // 異常終了
+    worker.addEventListner('error', (event) => {
+      if (event.error === 'aborted') {
+        reject(signal.reason);
+      } else {
+        reject(event.error);
+      }
+    });
+  });
+
+  // Promise
+  return result;
+```
