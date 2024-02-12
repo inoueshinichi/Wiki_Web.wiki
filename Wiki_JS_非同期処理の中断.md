@@ -247,3 +247,33 @@ async function doSomeWorker(signal: AbortSignal) {
 + `signal.reason`は, AbortController側で指定できる.
 + 具体的には, `controller.abort("理由")`で設定する. デフォルトは, `AbortError`
 
+## SignalController以外でのAbortSignalオブジェクトの作り方
+
+### 中止済みAbortSignalの生成
++ `const signal = AbortSignal.abort("理由");`
+
+### 一定時間後に中止するAbortSignalの生成
++ `const signal = AbortSignal.timeout(1000); // 1秒後`
+
+## AbortSignalの合成
++ 複数のAbortSignalを作り, 合成することで各条件のうちどれか(OR)で`abort`する.
+
+```
+async function transferMoney(signal: AbortSignal) {
+  // 合成
+  const combinedSignal = AbortSignal.any([
+                                       signal, 
+                                       AbortSignal.timeout(5000)
+                                     ]);
+
+  await fetch('/api/withdraw', {
+    method: 'POST',
+    body: JSON.stringify({
+      user: "Alice",
+      amount: 1000
+    }),
+    signal: combinedSignal
+  });
+}
+```
+
