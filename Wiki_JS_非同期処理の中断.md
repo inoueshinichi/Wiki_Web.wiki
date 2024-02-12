@@ -65,7 +65,7 @@ window.addEventListener("resize", () => {
 controller.abort(); // Notify
 ```
 
-## 中止による失敗の取り扱い
+### 中止による失敗の取り扱い
 + AbortSignalによって非同期処理が中止された場合, 結果は失敗.
 + DOMExceptionオブジェクトがスローされる
 + err.nameが`AbortError`となっている
@@ -139,7 +139,7 @@ window.addEventListener("DOMContenLoaded", () => {
 controller.abort(); // Notify
 ```
 
-## 中止中に失敗を判断する方法
+### 中止中に失敗を判断する方法
 ```
 const controller = new AbortController();
 fetch('url', { signal: controller.signal })
@@ -156,7 +156,7 @@ fetch('url', { signal: controller.signal })
 controller.abort();
 ```
 
-## 中止機能の実装(内部でAbortSignal対応の処理を呼ぶ場合)
+### 中止機能の実装(内部でAbortSignal対応の処理を呼ぶ場合)
 ```
 const controller: ArbortController = new AbortController();
 
@@ -194,7 +194,7 @@ async function transferMoney(signal: ArbortSignal) {
 + fetch関数の中断処理は, 引数にsignalを入れるだけで良い.
 + 中断された時点でPromise<DOMException>が出力されて, async関数外にロールバックされようとして, catchで捕まえる.
 
-## 手動で中止処理を行う必要がある場合の実装
+### 手動で中止処理を行う必要がある場合の実装
 + 内部処理がAbortSignalに対応しない場合
 + e.g. Web Workerによるワーカースレッドへの委譲 (WebWorkerはpostMessage()関数でしか通信できない)
 
@@ -247,15 +247,15 @@ async function doSomeWorker(signal: AbortSignal) {
 + `signal.reason`は, AbortController側で指定できる.
 + 具体的には, `controller.abort("理由")`で設定する. デフォルトは, `AbortError`
 
-## SignalController以外でのAbortSignalオブジェクトの作り方
+### SignalController以外でのAbortSignalオブジェクトの作り方
 
-### 中止済みAbortSignalの生成
+#### 中止済みAbortSignalの生成
 + `const signal = AbortSignal.abort("理由");`
 
-### 一定時間後に中止するAbortSignalの生成
+#### 一定時間後に中止するAbortSignalの生成
 + `const signal = AbortSignal.timeout(1000); // 1秒後`
 
-## AbortSignalの合成
+### AbortSignalの合成
 + 複数のAbortSignalを作り, 合成することで各条件のうちどれか(OR)で`abort`する.
 
 ```
@@ -277,3 +277,16 @@ async function transferMoney(signal: AbortSignal) {
 }
 ```
 
+## AsyncLocalStorage
++ 非同期処理のコンテキストを保持できる.
++ 元来Node.jsの機能だが, WinterCGによる標準化が進められている.
++ cloudflare, wokers, denoの実行環境でもOK
++ サーバーサイドの機能であり、クライアントサイド(ブラウザー)環境では使えない.
++ 同じ非同期コールスタックに属する非同期処理専用のメモリ領域
++ スレッドローカルな変数やメモリ領域と同じ機能.
++ 上記をReactのuseContextフックと同じように使えるようにしたもの.
+
+```
+
+
+```
