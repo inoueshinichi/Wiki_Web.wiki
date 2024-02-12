@@ -227,9 +227,7 @@ async function doSomeWorker(signal: AbortSignal) {
 
     // 正常終了
     worker.addEventListner('message', (event) => {
-      if (event.error === 'abort') {
-        resolve(event.data);
-      }
+      resolve(event.data);
     });
 
     // 異常終了
@@ -244,4 +242,8 @@ async function doSomeWorker(signal: AbortSignal) {
 
   // Promise
   return result;
+} // doSomeWorker
 ```
++ `signal.reason`は, AbortController側で指定できる.
++ 具体的には, `controller.abort("理由")`で設定する. デフォルトは, `AbortError`
+
