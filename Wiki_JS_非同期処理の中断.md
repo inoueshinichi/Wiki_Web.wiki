@@ -285,8 +285,19 @@ async function transferMoney(signal: AbortSignal) {
 + 同じ非同期コールスタックに属する非同期処理専用のメモリ領域
 + スレッドローカルな変数やメモリ領域と同じ機能.
 + 上記をReactのuseContextフックと同じように使えるようにしたもの.
++ 非同期関数(スコープ)に一つのAsyncLocalStorageが割り当てられる
+
+## 各Asyncコールスタックで値を共有する方法
+1. Reactのpropsの様な横断型変数(visitorパターン)を各コールスタックの引数に定義する
+2. AsyncLocalStorage機能を使う
++ 保持したい値１つに対してAsyncLocalStorageインスタンスを生成
++ run()メソッドで値を格納
++ getState()メソッドで値を取得
++ AsyncLocalStorageは, 非同期コールスタックが深くなると有効な手段.
+
+### AsyncLocalStorageを使って取引IDを共有する方法
++ transferMoney=(withdraw, deposit, notify)
 
 ```
-
 
 ```
