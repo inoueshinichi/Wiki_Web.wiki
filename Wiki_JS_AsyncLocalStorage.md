@@ -46,3 +46,34 @@ async function transferMoney(sender: string, reciever: string) {
   await notify(`${sender} sent 1000 yen to ${reciever} (transactionId: ${transactionId}`);
 }
 ```
+
+## AsyncLocalStorageの使い所
+
+### 構造化ロギング(例)
++ ログとは、メイン処理と直行するもの(本来なくても良い処理)
++ メイン処理に対してクリティカルでない&どこでも存在するもの&付随物
+
+```
+// JS
+const logMetaDataStorage = new AsyncLocalStorage<Record<string, unknown>>();
+
+logMetaDataStorage.run({ transactionId: "12345" }, async () => {
+  await transferMoney("Alice", "Bob");
+});
+
+/* log出力 */
+function log(message: string) {
+  const logMetaData = logMetaDataStorage.getStore(); // transferMoney内部でコールされるのでOK
+  console.log({...logMetaData, message);
+}
+
+async function transferMoney(sender: string, receiver: string) {
+  const currentMetaData = logMetaDataStorage.getStore();
+  log("Transferring Money");
+}
+```
+
+### 依存性の注入(Dependency Insert) (例)
++ 引数などインターフェースを変更することなく必要な所にピンポイントで共通参照状態を注入できるところがAsyncLocalStorageのメリット
++ AsyncLocalStorageを使用しない.
++ タイムスタンプが現在時刻から1分以上前ならエラーとなる処理.
