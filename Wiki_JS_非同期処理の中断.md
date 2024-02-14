@@ -277,46 +277,4 @@ async function transferMoney(signal: AbortSignal) {
 }
 ```
 
-## AsyncLocalStorage
-+ 非同期処理のコンテキストを保持できる.
-+ 元来Node.jsの機能だが, WinterCGによる標準化が進められている.
-+ cloudflare, wokers, denoの実行環境でもOK
-+ サーバーサイドの機能であり、クライアントサイド(ブラウザー)環境では使えない.
-+ 同じ非同期コールスタックに属する非同期処理専用のメモリ領域
-+ スレッドローカルな変数やメモリ領域と同じ機能.
-+ 上記をReactのuseContextフックと同じように使えるようにしたもの.
-+ 非同期関数(スコープ)に一つのAsyncLocalStorageが割り当てられる
-
-## 各Asyncコールスタックで値を共有する方法
-1. Reactのpropsの様な横断型変数(visitorパターン)を各コールスタックの引数に定義する
-2. AsyncLocalStorage機能を使う
-+ 保持したい値１つに対してAsyncLocalStorageインスタンスを生成
-+ run()メソッドで値を格納
-+ getState()メソッドで値を取得
-+ AsyncLocalStorageは, 非同期コールスタックが深くなると有効な手段.
-
-### AsyncLocalStorageを使って取引IDを共有する方法
-+ transferMoney=(withdraw, deposit, notify)
-
-```
-// JS
-
-const transactionIdStorage = new AsyncLocalStorage<string>();
-
-// この中でコールされる非同期処理はtransactionIdStorageに保持された値を参照できる
-transactionIdStorage.run("12345", async () => { await transferMoney("Alice", "Bob"); });
-
-async function transferMoney(sender: string, reciever: string) {
-  // 非同期処理内部でtransactionIdStorageに紐づいたオブジェクト("12345")にアクセスできる.
-  // ReactのuseContext的.
-  // React.Provider = transactionIdStorage.run(~)
-  const transactionId = transactionIdStorage.getStore();
-
-  // withdraw,deposit,notifyからもtransactionIdを参照可能
-  await withdraw(sender, 1000);
-  await deposit(reciever, 1000);
-  await notify(`${sender} sent 1000 yen to ${reciever} (transactionId: ${transactionId}`);
-}
-```
-
 
