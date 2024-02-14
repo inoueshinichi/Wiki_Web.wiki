@@ -299,5 +299,24 @@ async function transferMoney(signal: AbortSignal) {
 + transferMoney=(withdraw, deposit, notify)
 
 ```
+// JS
 
+const transactionIdStorage = new AsyncLocalStorage<string>();
+
+// この中でコールされる非同期処理はtransactionIdStorageに保持された値を参照できる
+transactionIdStorage.run("12345", async () => { await transferMoney("Alice", "Bob"); });
+
+async function transferMoney(sender: string, reciever: string) {
+  // 非同期処理内部でtransactionIdStorageに紐づいたオブジェクト("12345")にアクセスできる.
+  // ReactのuseContext的.
+  // React.Provider = transactionIdStorage.run(~)
+  const transactionId = transactionIdStorage.getStore();
+
+  // withdraw,deposit,notifyからもtransactionIdを参照可能
+  await withdraw(sender, 1000);
+  await deposit(reciever, 1000);
+  await notify(`${sender} sent 1000 yen to ${reciever} (transactionId: ${transactionId}`);
+}
 ```
+
+
