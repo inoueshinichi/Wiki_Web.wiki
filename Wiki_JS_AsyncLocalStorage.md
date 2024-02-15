@@ -104,3 +104,42 @@ async function getLatestDataAndVerify() {
 }
 ```
 
+### AsyncLocalStorageを制御するとネストが発生するので注意
++ コールバック地獄の温床になるので使うのは控えめに
+
+```
+// JS
+const logMetaDataStorage = new AsyncLocalStorage<Record<string,unknown>>();
+
+// ログ出力
+function log(message: string) {
+  const logMetaData = logMetaDataStorage.getState();
+  console.log({...logMetaData, message });
+}
+
+// コールバック地獄が発生する例
+async function transferMoney(sender: string, receiver: string) {
+  
+  // 状態取得
+  const currentMetaData: Record<string, unknown> = logMetaDataStorage.getStore();
+  
+  // 1. withdraw
+  await logMetaDataStorage.run({...currentMetaData, operation: 'withdraw'}, async () => {
+    // このスコープでAsyncLocalStorageの制御を入れるとコールバック地獄発生の始まり
+    await withdraw(sender, 1000);
+  });
+  
+  // 2. deposit
+  await logMetaDataStorage.run({...currentMetaData, operation: 'deposit'}, async () => {
+    // このスコープでAsyncLocalStorageの制御を入れるとコールバック地獄発生の始まり
+    await deposit(receiver, 1000);
+  });
+
+  // 3. notify
+  await logMetaDataStorage.run({...currentMetaData, operation: 'notify'}, async () => {
+    // このスコープでAsyncLocalStorageの制御を入れるとコールバック地獄発生の始まり
+    await notify(`${sender} sent 1000 yen to ${receiver}`);
+  });
+}
+```
+
