@@ -50,5 +50,15 @@ HTML本体は, httpsで読み込まれてセキュアでも付随するJavascrip
 + サーバ証明書
 
 ### SSL証明書の発行手順
+1. Webサイトを配信してするWebサーバ内で秘密鍵(KEY)と公開鍵(CSR)を作成する. (CSRはKEYから発行できる)
+2. CSRを中間CAに送信して電子証明を発行(CAのKEYでCSRのハッシュ値を暗号化したものをCSRに付随させる. `電子署名=CSR+CA_KEY(Hash(CSR))`
+3. 中間CAに電子署名してもらったものがサーバ証明書となる.
+
++ ハッシュ関数・・・SHA(Simple Hash Algorithm)
++ CA_KEYによる暗号化・・・RSAがスタンダード(暗号化方式には他もある)
+
+
+
+
 
 
