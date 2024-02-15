@@ -143,4 +143,29 @@ HTML本体は, httpsで読み込まれてセキュアでも付随するJavascrip
 + OV + 代表電話番号や銀行口座
 + Google Chromeでは1クリックで閲覧できる(フィッシング詐欺対策)
 
+## SSL/TLS証明書発行時のドメイン所有権の確認
++ CAA(Certificate Authority Authorization)・・・DNSリソースレコードの一つ.
++ CAAを設定することで, そのドメインへのSSL/TLS証明書を発行して良い認証局(CA)を指定(制限)できる
++ CAAは予期せぬトラブルに繋がりやすい.
++ 認証局のドメインはサポートページに記載がある.
++ SSL/TLS証明書発行時にもCAによるCAAの検証が必ず入るので注意.
++ サブドメイン(home.tiny-tank.jp)に設定していなくても, ルートドメイン(tiny-tank.jp)に設定されているとサブドメインもCAAが有効になる.
 
+### CAAの確認方法
++ `$ dig {domain} CAA` コマンドを実行する
+
+## 暗号スイート
+1. SSL/TLS (ドメイン認証形式) (version含む)
+2. 共通鍵の素の交換方式 (DHE, ECDHE)
+3. ドメイン認証方式 (RSA, ECDSA)
+4. 共通鍵暗号方式 (AES, ChaCha20)
+5. 暗号化モード (GCM etc..)
+6. ハッシュ関数 (SHA, MD5,...)
+の組み合わせ
+
+```
+e.g.
+TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+```
++ 端末やブラウザ毎に対応できるスイートの組み合わせに制限があるので注意.
++ IPAのTLS設定ガイドライン https://www.ipa.go.jp/security/vuln/ssl_crypt_config.html
