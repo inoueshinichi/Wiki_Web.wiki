@@ -208,6 +208,6 @@ SSL/TLS証明書はサーバやクライアント(ルート証明書)のハー�
 
 ## SSL/TLS証明書の確認方法
 1. ブラウザ(キャッシュに注意)
-2. SSLチェッカー(SSL Lab チェッカー) https://www.ssllabs.com/ssl/test/
+2. SSLチェッカー(SSL Lab チェッカー) https://www.ssllabs.com/ssltest/
 3. OpenSSLクライアントによるコマンドを叩く. ブラウザと異なりキャッシュがないので確実.
 
