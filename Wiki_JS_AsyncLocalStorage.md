@@ -77,3 +77,30 @@ async function transferMoney(sender: string, receiver: string) {
 + 引数などインターフェースを変更することなく必要な所にピンポイントで共通参照状態を注入できるところがAsyncLocalStorageのメリット
 + AsyncLocalStorageを使用しない.
 + タイムスタンプが現在時刻から1分以上前ならエラーとなる処理.
+
+```
+// JS
+
+// 依存性注入前の実装
+async function getLastestDataAndVerify() {
+  const latestData = await fetchLatestData();
+  if (latestData.timestamp < Date.now() - 1000 * 60) {
+    throw new Error("Data is too old");
+  }
+}
+
+// 依存性注入によるAsyncLocalStrageの活用
+const nowStorage = AsyncLocalStorage<() => number>();
+
+// 注入された関数を取得(何も注入されていなければDate.now())
+const getNowFunction = () => nowStorage.getState() ?? Date.now;
+
+async function getLatestDataAndVerify() {
+  const latestData = await fetchLatestData();
+  const nowFunction = getNowFunction();
+  if (latestData.timestamp < nowFunction() - 1000 * 60) {
+    throw new Error('Data is too old');
+  }
+}
+```
+
