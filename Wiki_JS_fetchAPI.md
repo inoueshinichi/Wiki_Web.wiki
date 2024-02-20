@@ -31,25 +31,41 @@ const request = new Request({ url, options });
 
 // その1
 fetch(request)
-  .then((res) => {
+  .then((res: Response) => {
     // statement
+    console.log(res); // Response
+    if (res.ok) {
+      return res.json(); // Promise<any>
+    } else {
+      return new Error("${res.statusText}: ${res.status}");
+    {
   })
-  .catch((err) => {
+  .then((jsonObj: any) => {
     // statement
+    const obj = jsonObj;
+  })
+  .catch((err: Error) => {
+    // statement
+    console.error(err);
   })
   .finally(() => {
     // statement
   });
 
 // その2
-const promise = fetch(request);
-promise.then((res) => { // statement }).catch((err) => { // statement }).finally(() => { // statement });
+async function fetching() => {
+  const res: Response = await fetch(request);
+  console.log(res);
+  return res.json();
+}
 
 // その3
-async function testFetch() => {
-  const result = await fetch(request);
-  return result;
-}
+(async () => {
+  const res: Response = await fetch(request);
+  console.log(res);
+  const data: object = await res.json();
+  console.log(data);
+})();
 ```
 
 ## referrPolicy
