@@ -49,7 +49,7 @@ const formData: FormData = new FormData();
                         // new FormData(formElement, submitter/*送信ボタン*/);
 
 const reqHeaders: Headers = new Headers();
-reqHeaders.set('Content-Type', 'application/x-www-form-urlencoded');
+reqHeaders.setHeader('Content-Type', 'application/x-www-form-urlencoded');
 
 fetch(url, {
   method: "POST", // or "GET"
