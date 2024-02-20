@@ -146,13 +146,18 @@ xhr.send(/*body*/);
 + 必ずnew演算子でPromiseインスタンスを生成する
 + executor関数`(resolve,reject) => {}`の中で非同期処理を行う.
 ```
-const executor = (resolve, reject) => {
+type Executor = (resolve: (value: any) => void, reject: (reason: any) => void) => void;
+
+const executor: Executor = (resolve, reject) => {
     // 非同期処理
 
     // 注入したい共通処理
 
     // 成功 -> resolveを呼ぶ
+    resolve(...);
+
     // 失敗 -> rejectを呼ぶ
+    reject(....);
 };
 
 const promise = new Promise(executor);
