@@ -17,6 +17,8 @@
   
 </form>
 ```
+
+## Content-Type: application/x-www-form-urlencoded
 + URL文字列として利用可能な文字列のみを使って様々なデータを表現するフォーマット
 + URLの最後のクエリ`~?key1=val1&key2=val2...`の形式に変換する.
 + URLに使えない文字は, UTF-16 -> UTF-8 -> %XX(URLエンコーディング) -> クエリに設定
