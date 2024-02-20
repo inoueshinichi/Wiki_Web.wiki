@@ -43,6 +43,34 @@ for (const [key, value] of formData) {
 + フォームフィールドを(key,value)形式で保存する
 + `const formData = new FormData(), FormData(formElement), FormData(formElement, submitterElement/*送信ボタン*/)`
 
+```
+const formData: FormData = new FormData();
+                        // new FormData(formElement);
+                        // new FormData(formElement, submitter/*送信ボタン*/);
+
+const reqHeaders: Headers = new Headers();
+reqHeaders.set('Content-Type', 'application/x-www-form-urlencoded');
+
+fetch(url, {
+  method: "POST", // or "GET"
+  headers:, reqHeaders,
+  body: formData
+})
+.then((res: Response) => {
+  if (res.ok) {
+    return res.blob();
+  } else {
+    return new Error("Response Error");
+  }
+})
+.catch((err: Error) => {
+  console.error(err);
+})
+.finally(() => {
+  console.log('[Done]');
+});
+```
+
 | メソッド | 説明 |
 | :-- | :-- |
 | *.append(key, value) | (key,value)形式で登録 |
@@ -53,5 +81,5 @@ for (const [key, value] of formData) {
 | *.getAll(key) | keyに該当するすべてのvalueを取得する |
 | *.has(key) | ペアが存在するか |
 | *.keys() | すべてのkeyのイテレータを返す |
-| *.set(key, value) | 要素を登録 |
+| *.set(key, value[, filename]) | 要素を登録 |
 | *.values() | valueのイテレータを返す |
