@@ -24,6 +24,17 @@
 + URLに使えない文字は, UTF-16 -> UTF-8 -> %XX(URLエンコーディング) -> クエリに設定
 + UTF-8でエンコードできないバイナリデータ(画像など)は, 送信時に暗黙的に切り捨てられるので注意.
 
+## Content-Type: multipart/form-data; boundary=セパレータ
++ `<form enctype="multipart/form-data">`が必要
++ formの各項目が特殊なセパレータ文字列で分割される.
++ セパレータは,送信側が決めて良い.
++ フォームデータの中に絶対に出現しない文字(列)にする必要がある.
++ およそ, ブラウザがランダムな文字列を生成して差し込む.
++ フォームの項目毎にデータの性質を示す`Content-Disposition`や`Content-Type`の補助情報が付与される
++ 各項目毎にサーバに対してデータの解釈方法を伝えることができるところが利点.
++ この恩恵によりバイナリデータとテキストデータを一つのフォームクエリに混在させることができる.
++ 同じ項目名で複数のデータを送信したい場合, application/x-www-form-urlencodedと同じく, 別々の項目として送信する.
+
 ## formのオプション
 + accept-charset
 + action
@@ -56,7 +67,6 @@
 + `<button>`
 + `<input type="submit">`
 + `<input type="image">`
-
 
 ### accept-charset
 + デフォルトはHTMLページと同じエンコーディング
