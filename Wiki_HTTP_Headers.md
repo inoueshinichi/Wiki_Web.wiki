@@ -6,7 +6,7 @@
 ## ヘッダーの種類
 | ヘッダー名 | Request/Response | 内容 |
 | :-- | :-- | :-- |
-| User-Agent | Req | クライアント側で使用するブラウザ等の情報 |
+| User-Agent | Req | クライアント側で使用するブラウザ等の情報. 統計情報を算出したり. |
 | Server | Res | サーバ側の情報 |
 | Date | Req/Res | 日時 |
 | ETag | Req/Res | 内容を要約する情報 |
@@ -26,16 +26,16 @@
 | Content-Encoding | Req/Res | ボディのエンコード方式 |
 | Content-Type | Req/Res | ボディの構造形式. Mimeタイプ application/text, application/x-www-form-urlencoded, multipart/form-data, application/jsonなど |
 | Content-Length | Req/Res | ボディのバイト数 |
-| Accept | Req/Res | 受理可能なメディア |
+| Accept | Req/Res | Webクライアントが受理可能なメディア(Content-Type) |
 | Accept-Charset | Req/Res | 受理可能な文字セット |
 | Accept-Encoding | Req/Res | 受理可能なエンコード方式 |
-| Accept-Language | Req/Res | 受理可能な言語 |
+| Accept-Language | Req/Res | Webクライアントが受理可能な自然言語(e.g. ja-JP) |
 | Accept-Range | Req/Res | 受理可能な範囲 |
 | Www-Authentication | Req | 認証に関する基本情報(要求認証の種類, 領域名) |
 | Authorization | Req/Res | 認可情報 |
 | Connection | Req/Res | 接続状態に関する通知 |
 | Expect | Req | 期待するステータスコード |
-| Host | Req | 送信先ホスト名 |
+| Host | Req | リクエストの送信先ホスト名やポート番号 |
 | X-Powerd-By | Res | - | 
 | Range | Req | 取得する範囲 |
 | Cookie | Req | クライアント側が所持しているクッキー |
