@@ -1,4 +1,4 @@
-# JavaScriptのバイナリデータ
+# Uint8Array
 
 ## 参考
 + 
@@ -59,4 +59,4 @@
 + Uint8Array.prototype.values()
 + Uint8Array.prototype.toLocaleString()
 + Uint8Array.prototype.toString()
-+ Uint8Array.prototype.[@iterator]() : イテレータ配列を返す
++ Uint8Array.prototype.[@@iterator]() : イテレータ配列を返す
