@@ -17,3 +17,18 @@
 
 ### 静的プロパティ
 + get_ArrayBuffer[@@species] : 派生オブジェクトを作成する際に使用するコンストラクタ関数
+
+### 静的メソッド
++ ArrayBuffer.isView() : argがTypedArray系やDataViewの場合, trueを返す.
+
+### プロパティ
++ ArrayBuffer.prototype.byteLength
++ ArrayBuffer.prototype.maxByteLength (readonly)
++ ArrayBuffer.prototype.resizable() : サイズ変更な設定になっている場合, trueを返す.
++ ArrayBuffer.prototype.constructor()
++ ArrayBuffer.prototype.[@@toStringTag] : "ArrayBuffer"
+
+### メソッド
++ ArrayBuffer.prototype.slice(start, end, span)
++ ArrayBuffer.prototype.resize(size)
+
