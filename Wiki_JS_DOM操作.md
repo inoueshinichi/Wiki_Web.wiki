@@ -72,6 +72,24 @@
 | Attr.name | 属性の名前を取得 |
 | Attr.value | 属性の値を取得 |
 
+```
+// HTML
+<img id="logo" src="https://wings.msn.to/images/wings.jpg"
+  height="67" width="215" title="WINGSロゴ" alt="WINGSのALT" />
+
+// JS
+let pic = document.querySelector("#logo")
+
+// 一つの属性を取得
+console.log(pic.getAttribute("title"))
+
+// すべての属性を取得
+let /* NamedNodeMap */ attrs = pic.attributes
+for (let attr of attrs) {
+  console.log(`${attr.name}=${attr.value}`)
+}
+```
+
 #### NamedNodeMapオブジェクト
 + 反復可能な配列ライクなオブジェクト
 + 各要素はAttributeオブジェクト
