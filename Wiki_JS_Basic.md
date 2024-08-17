@@ -106,3 +106,23 @@ checkScope()
 console.log(f_glb()) // GlobalScope
 ```
 
+## JSの関数は実引数の数が仮引数の数と異なっている場合無視する
++ `argument`: 引数を管理するオブジェクト. 
++ ↑ 関数内スコープでしか使用できない.
++ ↑ 関数呼び出しのタイミングで生成される.
++ `argument = [arg1, arg2, arg3, ..., argN]`
++ 規定値を持たない変数に実引数を与えない場合, undefinedになる
+```
+function getTrainingArea(base=10, height=5) {
+  return base * height / 2;
+}
+console.log(getTrainingArea()) // 25
+
+function show(x, y=1) {
+  console.log(`x=${x}`)
+  console.log(`y=${y}`)
+}
+show(1) // x=undefined, y=1
+```
+
+
