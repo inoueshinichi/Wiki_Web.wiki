@@ -75,12 +75,10 @@ const list8 = Array.from(list7);
 | array.some((value, index, array) => {...} [, thisArgs]) | 条件式に合致する要素が存在するか判定(any) |
 | array.every((value, index, array) => {...} [, thisArgs]) | 条件式に合致する要素が存在するか判定(all) |
 | array.filter((value, index, array) => {...} [, thisArgs]) | 配列から条件に合致した要素だけを取得する |
-
-
-| 配列内の要素を順に処理して1つにまとめる(左から) | `array.reduce(callback(result, value, index, array) { statements...; return ret; }, initial)` |
-| 配列内の要素を順に処理して1つにまとめる(右から) | `array.reduceRight(callback(result, value, index, array) { statements...; return ret; }, initial)` |
-| 配列を複製して指定した要素を変更して返す | `array.with(index, element)` |
-| 末尾インデックス対応(末尾：-1)で要素を参照 | `array.at(index)` |
+| array.reduce((result, value, index, array) { ... }, initial) | 配列内の要素を順に処理して1つにまとめる(左から) |
+| array.reduceRight((result, value, index, array) { ... }, initial) | 配列内の要素を順に処理して1つにまとめる(右から) |
+| array.with(index, element) | 配列を複製して指定した要素を変更して返す |
+| array.at(-1) | 末尾インデックスを取得 |
 
 
 ### クラスメソッド一覧
