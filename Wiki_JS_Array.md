@@ -49,19 +49,21 @@ const list8 = Array.from(list7);
 
 ```
 
-## 配列操作一覧
-
-### インスタンスメソッド一覧
-| 操作 | コマンド |
+## プロパティ/メソッド名
+| プロパティ/メソッド名 | 内容 |
 | :-- | :-- |
-| 先頭に挿入 | `array.unshift(element)` |
-| 先頭から抽出 | `array.shift()` |
-| 末尾に挿入 | `array.push(element)` |
-| 末尾から抽出 | `array.pop()` |
-| 複数要素を追加/置換/削除 | `array.splice(start [, count [, items]])` |
-| 特定の範囲の要素を取得(コピー) | `array.slice([start [, end]])` |
-| 要素を先頭から検索 | `array.indexOf(searchElement [, fromIndex])` |
-| 要素を末尾から検索 | `array.lastIndexOf(searchElement [, fromIndex])` |
+| array.unshift(elem) | 先頭に要素を挿入 |
+| array.push(elem) | 末尾に要素を挿入 |
+| array.shift() | 先頭から要素を抽出 |
+| array.pop() | 末尾から要素を抽出 |
+| array.splice(start [, count [, items]]) | 複数要素を追加/置換/削除 |
+| array.slice([start [, end]) | 特定範囲の要素をコピーして取得 |
+| array.indexOf(searchElem [, fromIndex]) | 要素を先頭から検索 |
+| array.lastIndexOf(searchElem [, fromIndex]) | 要素を末尾から検索 |
+
+
+
+
 | 任意の条件式によって配列を検索する(Indexを取得) | `array.findIndex(callback(value, index, array) { statements...; return bool; }, thisArg)` |
 | 任意の条件式によって配列を検索する(オブジェクトを取得) | `array.find(callback(value, index, array) { statements...; return bool; }, thisArg)` |
 | 要素を末尾から検索(オブジェクトを取得) | `array.findLast(callback)` |
