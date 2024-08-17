@@ -312,6 +312,13 @@ divElem.addEventListener('mouseenter', () => {
 }, false)
 ```
 
-
+## DOMからテキストを操作する
++ `element.textContext = new_text // プレーンテキスト (高速)`
++ `element.innerHTML = new_elem // HTMLテキスト (低速)`
++ 両者とも配下の子要素・テキストを完全に置き換える
++ セキリティ(XCC)対策として,textContextを中心に使用する.
++ textContextは, 子要素のテキストノードのみ取り出す.
++ innerHTMLは, HTML要素を入力することができてしまう.
++ innerHTMLは, 子要素のNodeListすべてを返してしまう.
 
 
