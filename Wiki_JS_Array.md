@@ -68,15 +68,15 @@ const list8 = Array.from(list7);
 | array.concat(array) | 配列を連結する |
 | array.reverse() | 配列のならびを逆にする |
 | array.sort((m,n) => {... return [m] - [n] }) | 降順ソート: 戻り値が負数のとき交換, 昇順ソート: 戻り値が正数のとき交換) |
-| array.sort() | 配列を辞書順に並べる | 
+| array.sort() | 配列を辞書順に並べる |
+| array.forEach((value, index, array) => {...} [, thisArgs]) | 配列の内容を順に処理する |
+| array.map((value, index, array) => {...} [, thisArgs]) | 配列の内容を指定したルールで加工する |
+| array.flatMap((value, index, array) => {...} [, thisArgs]) | Mapで加工してFlatで平坦化して出力する |
+| array.some((value, index, array) => {...} [, thisArgs]) | 条件式に合致する要素が存在するか判定(any) |
+| array.every((value, index, array) => {...} [, thisArgs]) | 条件式に合致する要素が存在するか判定(all) |
+| array.filter((value, index, array) => {...} [, thisArgs]) | 配列から条件に合致した要素だけを取得する |
 
 
-| 配列の内容を順に処理する | `array.forEach(callback(value, index, array) { statements...; return ret; }, thisArg)` |
-| 配列を指定したルールで加工する | `array.map(callback(value, index, array) { statements...; return ret; }, thisArg)` |
-| 配列をMap+Flatで出力する | `array.flatMap(callback(value, index, array) { statements...; return ret; }, thisArg)` |
-| 条件式に合致する要素が存在するか判定(any) | `array.some(callback(value, index, array) { statements...; return bool; }, thisArg)` |
-| 条件式に合致する要素が存在するか判定(all) | `array.every(callback(value, index, array) { statements...; return bool; }, thisArg)` |
-| 配列から条件に合致した要素だけを取得する | `array.filter(callback(value, index, array) { statements...; return bool; }, thisArg)` |
 | 配列内の要素を順に処理して1つにまとめる(左から) | `array.reduce(callback(result, value, index, array) { statements...; return ret; }, initial)` |
 | 配列内の要素を順に処理して1つにまとめる(右から) | `array.reduceRight(callback(result, value, index, array) { statements...; return ret; }, initial)` |
 | 配列を複製して指定した要素を変更して返す | `array.with(index, element)` |
