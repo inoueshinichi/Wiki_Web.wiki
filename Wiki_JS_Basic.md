@@ -159,3 +159,32 @@ Math.max([15,-3,78,1]) // NAN
 Math.max(...[15,-3,78,1]) // 78
 ```
 
+## 関数の擬似名前付き仮引数
++ JSに名前つき引数の構文は存在しない
++ 代わりにObject{...}から特定のプロパティを取り出すことで擬似的に実現する
++ 分割代入ができる
+```
+function showDialog({
+  content="",
+  title="My Dialog",
+  width = 100,
+  height = 100,
+  position = 'center',
+  modal = false,
+}) {
+  ...
+}
+showDialog({content: 'ダイアログ', modal: true})
+
+function show({name}) {
+  console.log(name)
+}
+let member = {
+  mid: 'Zip',
+  name: 'Tiny-Tank',
+  address: 'What it's up? I don't have to tell you mine',
+}
+show(member) // Tiny-Tank
+```
+
+
