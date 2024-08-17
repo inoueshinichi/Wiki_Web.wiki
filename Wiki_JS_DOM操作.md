@@ -200,6 +200,52 @@ document.getElementById('img_unit').appendChild(img); // 子要素として追�
 | element.getAttribute(name) | 指定属性を取得 |
 | element.setAttribute(name, value) | 指定属性を設定 |
 | element.removeAttribute(name) | 指定属性を削除 |
+| element.hasAttribute(name) | 指定属性nameの存在チェック |
++ ほとんどのDOMのElementは, 属性と同じプロパティを持つ.
++ プロパティと属性は厳密には異なる.
+
+```
+// JS (属性)
+let imgs = document.querySelectorAll('img')
+for (let img of imgs) {
+  if (!img.hasAttribute(attr)) {
+    img.setAttribute(/*attr-name*/, /*attr-value*/)
+  }
+}
+
+// JS (プロパティ)
+let url = link.href
+link.href = 'https://wings.msn.to/'
+
+// HTML
+<form>
+  <div>
+    <label for="name">氏名:</label>
+    <input id="name" type="text" name="name" value="匿名" />
+  </div>
+  <input id="btn" type="button" value="送信" />
+</form>
+
+// JS
+let member = document.querySelector("#name")
+document.querySelector("#btn").addEventListener('click', () => {
+  console.log(member.value) // 氏名の入力値
+  console.log(member.getAttribute('value') // 初期値: 匿名
+}, false)
+```
++ プロパティ: 現在値を返す
++ 属性: 初期値を返す
+
+### boolに関するプロパティと属性の違い
++ bool属性: 属性の有無自体でON/OFFが決まる
++ boolプロパティ: 値でON/OFFが決まる
++ disabled, selected, checked, multiple
+```
+// 状況次第で記述が変化する
+disabled = "disabled" // 属性:OFF -> elem.disabled -> false, elem.getAttribute('disabled') -> false
+disabled = "" // 属性: NONE -> elem.getAttribute('disabled')は, 属性値が存在する場合のみ`disable`が返る.
+disabled // プロパティ: OFF -> elem.disabled -> false
+```
 
 ## イベントを定義する
 + 要素.addEventListener(イベントの種類, 処理);
