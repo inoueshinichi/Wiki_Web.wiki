@@ -21,3 +21,17 @@ let good_length_1 = Array.from(someStr).length
 let good_length_2 = [...someStr].length
 ```
 
+## コードポイントと文字列の変換
++ `String.codePointAt({str})`: 文字列→コードポイント
++ `String.fromCodePoint({codepoint})`: コードポイント→文字列
+
+## プロパティ/メソッド
+
+| プロパティ/メソッド | 内容 |
+| :-- | :-- |
+| str.toLowerCase() | 小文字に変換 |
+| str.toUpperCase() | 大文字に変換 |
+| str.charAt(n) | n番目の文字を取得 |
+| str.slice(start, end) = str.subString(start, end) | 部分文字列の取得 |
+ 
+
