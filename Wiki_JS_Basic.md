@@ -11,6 +11,7 @@
 
 ### functionコンストラクタ
 + メリット: 引数や関数名を文字列で定義できることがメリット
++ グローバルスコープにひもづく
 + `new Function(arg1, arg2, ...,body)
 + argN: 引数
 + body: 関数本体
@@ -79,3 +80,29 @@ console.log(g_scope)
 
 console.log(scope) // エラー undefined
 ```
+
+## 連鎖代入は中間変数のスコープがGlobalになるので使わない
+```
+function checkScope() {
+  let x = y = 13; // x = (y = 13)
+}
+checkScope()
+console.log(y) // yがGlobal変数になってしまっている.
+```
+
+## new Function()による関数オブジェクトはGlobalスコープになる
+```
+let scope = 'Global Scope'
+
+function checkScope() {
+  let scope = 'BlockScope'
+  let f_let = function () { return scope }
+  console.log(f_let()) // BlockScope
+  
+  let g_scope = 'GlobalScope'
+  let f_glb = new Function('return g_scope')
+}
+checkScope()
+console.log(f_glb()) // GlobalScope
+```
+
