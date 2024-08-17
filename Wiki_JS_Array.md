@@ -1,12 +1,10 @@
 # JS 配列操作の基本
 
 ## 配列の生成
-```
-// 配列リテラル
-let list1 = ['あ','い','う'];
-// new演算子
-let list2 = new Array('あ','い','う');
++ `let list1 = ['あ','い','う'] // 配列リテラル`
++ `let list2 = new Array('あ','い','う') // new演算子`
 
+```
 // 長さ10の空の配列を生成
 let list3 = new Array(10);
 
@@ -46,7 +44,6 @@ const list6 = list5.concat();
 // Array.fromメソッド
 const list7 = ['j','k','l'];
 const list8 = Array.from(list7);
-
 ```
 
 ## プロパティ/メソッド名
@@ -60,22 +57,20 @@ const list8 = Array.from(list7);
 | array.slice([start [, end]) | 特定範囲の要素をコピーして取得 |
 | array.indexOf(searchElem [, fromIndex]) | 要素を先頭から検索 |
 | array.lastIndexOf(searchElem [, fromIndex]) | 要素を末尾から検索 |
+| array.findIndex((value, index, array) => {...} [, thisArgs]) | 任意の条件式によって配列を検索する(Indexを取得) |
+| array.find((value, index, array) => {...} [, thisArgs]) | 任意の条件式によって配列を検索する(オブジェクトを取得) |
+| array.findLast((value, index, array) => {...} [, thisArgs]) | 要素を末尾から検索(オブジェクトを取得) |
+| array.includes(searchElem, [, fromIndex]) | 要素の存在チェック |
+| array.join([separator]) | 区切り文字(',')@デフォルトで配列を文字列として連結. |
+| array.flat([depth]) | 入れ子配列をフラット化(デフォルトはdepth=1, 全展開はdepth=Infinity) |
+| array.copyWithin(target [, start [, end]]) | 配列内の要素を移動する(コピーになる) |
+| array.fill(elem, start [, end]) | 配列内の要素を同一値で満たす
+| array.concat(array) | 配列を連結する |
+| array.reverse() | 配列のならびを逆にする |
+| array.sort((m,n) => {... return [m] - [n] }) | 降順ソート: 戻り値が負数のとき交換, 昇順ソート: 戻り値が正数のとき交換) |
+| array.sort() | 配列を辞書順に並べる | 
 
 
-
-
-| 任意の条件式によって配列を検索する(Indexを取得) | `array.findIndex(callback(value, index, array) { statements...; return bool; }, thisArg)` |
-| 任意の条件式によって配列を検索する(オブジェクトを取得) | `array.find(callback(value, index, array) { statements...; return bool; }, thisArg)` |
-| 要素を末尾から検索(オブジェクトを取得) | `array.findLast(callback)` |
-| 要素の存在チェック | `array.includes(searchElement [, fromIndex])` |
-| 要素を連結して文字列化(デフォルトはカンマ`,`) | `array.join([separator])` |
-| 入れ子配列をフラット化(デフォルトはdepth=1, 全展開はdepth=Infinity) | `array.flat([depth])` |
-| 配列内の要素を移動 | `array.copyWithin(target [, start [, end]])` |
-| 配列内を同一値で満たす | `array.fill(element,start [, end])` |
-| 配列を結合する | `array.concat(array)` |
-| 配列の並びを逆にする | `array.reverse()` |
-| 配列を辞書順に並べる | `array.sort()` |
-| 配列を数値順に並べる(降順ソート: 戻り値が負数のとき交換, 昇順ソート: 戻り値が正数のとき交換) | `array.sort(callback(m,n) { statements...; return ret; })` |
 | 配列の内容を順に処理する | `array.forEach(callback(value, index, array) { statements...; return ret; }, thisArg)` |
 | 配列を指定したルールで加工する | `array.map(callback(value, index, array) { statements...; return ret; }, thisArg)` |
 | 配列をMap+Flatで出力する | `array.flatMap(callback(value, index, array) { statements...; return ret; }, thisArg)` |
