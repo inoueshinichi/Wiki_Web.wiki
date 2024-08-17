@@ -276,6 +276,7 @@ divElem.addEventListener('mouseenter', () => {
 ```
 
 #### classListプロパティの操作
+例1</br>
 ```
 // HTML
 <p class="hoge foo bar piyo hoge">テスト</p>
@@ -293,5 +294,24 @@ pElem.addEventListener('click', () => {
   }
 }, false)
 ```
+例2</br>
+```
+// CSS (css/class_list.css)
+.highlight {
+  background-color: 'Yellow'
+}
+
+// HTML
+<link rel="stylesheet" href="css/class_list.css" />
+<div id="my-div">マウスポインタ</div>
+
+// JS
+let divElem = document.getElementById("my-div")
+divElem.addEventListener('mouseenter', () => {
+  divElem.classList.add('highlight')
+}, false)
+```
+
+
 
 
