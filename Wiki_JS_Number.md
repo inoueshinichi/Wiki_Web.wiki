@@ -18,4 +18,16 @@
 | Number.parseFloat(str) | 文字列を数値に変換 |
 | Number.parseInt(str, radix) | 文字列を数値に変換 |
 
+## 定数
+| シンボル | 値 |
+| :-- | :-- |
+| Number.MAX_VALUE | 1.79E+308 |
+| Number.MAX_SAFE_INTEGER | 9007199254740991 |
+| Number.MIN_VALUE | 5.00E-324 |
+| Number.MIN_SAVE_INTEGER | -9007199254740991 |
+| Number.EPSILON | 2.2204460492503130808472633361816E-16 |
+| Number.NaN | NaN |
+| Number.NEGATIVE_INFINITY | マイナス無限大 |
+| Number.POSITIVE_INFINITY | プラス無限大 |
+
 
