@@ -125,4 +125,37 @@ function show(x, y=1) {
 show(1) // x=undefined, y=1
 ```
 
+## 可変長引数を持つ関数
++ `...`で定義する. 配列と見なされる. C#のparamsと同じ
+```
+// e.g 1
+function sum(...nums) {
+  let result = 0
+  for (let num of nums) {
+    if (typeof num != 'number') throw Error('~')
+    result += num
+  }
+  return result
+}
+
+// e.g 2 (printf: cライク)
+function printf(format, ...args) {
+  for (let i = 0; i < args.length; i++) {
+    let pattern = new RegExp('\\{${i}\\}, 'g')
+    format = format.replaceAll(pattern, args[i])
+  }
+  console.log(format)
+}
+printf("こんにちは, {0}さん, 私は{1}です", 'Tiny', 'Tank')
+```
+
+## スプレッド構文による実引数の展開
++ 配列ライクオブジェクトは(for...of)で処理が可能.
++ ↑ ... スプレッド構文で事前に展開する.
+```
+// JS
+Math.max(15,-3,78,1) // 78
+Math.max([15,-3,78,1]) // NAN
+Math.max(...[15,-3,78,1]) // 78
+```
 
