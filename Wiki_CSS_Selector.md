@@ -6,6 +6,7 @@
 
 ## セレクタ式を用いてJSからDOMを取得する方法
 + `document.querySelector({セレクタ式})`
++ `document.querySelectorAll({セレクタ式})`
 
 ## セレクタ式
 
@@ -60,5 +61,15 @@
 | : nth-of-type({index}|odd|even) | 該当するすべての兄弟要素 | li: nth-of-type(even) |
 | : first-of-type | 同じ階層の最初の要素 | div: first-of-type |
 | : last-of-type | 同じ階層の末尾の要素 | div: last-of-type |
+| : only-of-type | 他に兄弟のいない要素 | p: only-of-type |
+
+#### フォーム要素に対する状態フィルタ
+| シンボル | 取得するDOM | 例 |
+| :-- | :-- | :-- |
+| : enabled | 有効な状態にある要素 | : enabled |
+| : disabled | 無効な状態にある要素 | : disabled |
+| : checked | チェック状態の要素 | : checked |
+| : focus | フォーカスが当たっている要素 | : focus |
+
 
 
