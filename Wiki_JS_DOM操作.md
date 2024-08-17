@@ -72,17 +72,25 @@
 | Attr.name | 属性の名前を取得 |
 | Attr.value | 属性の値を取得 |
 
-#### NamedNodeMapオブジェクト(Attrを要素とした配列ライクオブジェクト)
+#### NamedNodeMapオブジェクト
++ 反復可能な配列ライクなオブジェクト
++ 各要素はAttributeオブジェクト
++ Attributeオブジェクトは, `attr.name`と`attr.value`メンバを持つ.
+
 | メンバー | 説明 |
 | :-- | :-- |
-| nnm.getNamedItem(name) | - |
+| nnm.length | 配列の長さ |
+| nnm.getNamedItem(name) | 戻り値はAttributeオブジェクト |
 | nnm.setNamedItem(attr) | - |
 | nnm.removeNamedItem(name) | - |
-| nnm.item(index) | - |
-| nnm.getnamedItemNS(namespace, local) | - |
+| nnm.item(index) | 順序の保証は無い |
+| nnm.getnamedItemNS(namespace, local) | 指定のローカル名と名前空間を持つノードを取得する |
 | nnm.setNamedItemNS(attr) | - |
 | nnm.removeNamedItemNS(namespace, local) | - |
-+ NodeList/HTMLCollectionと異なり配下ノードを操作できる.
+
+##### HTMLCollectionに対するNodeListの違い
++ NodeListは, 配下ノードの設定と削除に対応
++ NodeListは, 個々のノードにインデックス, 名前の両方でアクセスできる.
 
 #### DOMTokenListオブジェクト(配列ライクオブジェクト)
 | メンバー | 説明 |
