@@ -321,4 +321,25 @@ divElem.addEventListener('mouseenter', () => {
 + innerHTMLは, HTML要素を入力することができてしまう.
 + innerHTMLは, 子要素のNodeListすべてを返してしまう.
 
+## DOMの更新(再レンダリング)のタイミング
++ DOMツリーにDOMを追加したタイミング
++ 断続的にElementをDOMツリーに追加すると描画コスト(大)
++ DocumentFragmentオブジェクトでまとめて追加するのがよろしい
+```
+// DocumentFragmentでコンテンツ(DOMElementの塊)を構築してから
+// まとめてDOMツリーに追加する
+
+let frag = document.createDocumentFragment()
+...
+frag.append(elem1)
+...
+frag.append(elem2)
+...
+
+...
+
+targetElem.append(frag) // DOMの塊を一気に追加
+```
+
+
 
