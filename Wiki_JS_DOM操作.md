@@ -247,103 +247,29 @@ disabled = "" // 属性: NONE -> elem.getAttribute('disabled')は, 属性値が�
 disabled // プロパティ: OFF -> elem.disabled -> false
 ```
 
-## イベントを定義する
-+ 要素.addEventListener(イベントの種類, 処理);
+## JSからスタイル属性の操作
++ 下記はStyle属性
+1. style属性
+2. class属性
++ 属性なので`getAttribute()`/`setAttribute()`が使えるが非推奨.
+
+## Style属性
++ `rel = 'プロパティ: 値, プロパティ: 値, ....`
+
+## Class属性
++ `class = `clazz1 clazz2 clazz3 ...`
+
+### JS専用のstyle/classListプロパティで操作
 ```
-elem.addEventListener(type, listener [, opt]);
-opt: capture, once, passive, falseで標準操作.
-```
+// HTML
+// インラインスタイルに対するアクセス
+<div style="color: Red">赤</div>
 
-### コード全体をDOMContentLoadedイベントリスナーで括ることでHTMLの先頭に`<script>`タグを配置できる
-```
-document.addEventListener('DOMContentLoaded', () => {
-  // イベントリスナー1
-
-  // イベントリスナー2
-
-}, false);
-```
-
-### イベントトリガーの種類
-
-#### 読み込み
-| イベント | 説明 |
-| :-- | :-- |
-| abort | 画像の読み込みを中断したとき |
-| load | ページ/画像の読み込みが完了したとき |
-| unload | ほかのページに移動するとき |
-
-#### キーボード
-| イベント | 説明 |
-| :-- | :-- |
-| keydown | キーボードが押された |
-| keypress | キーボードが押し続けられている |
-| keyup | キーボードが押された状態から放された |
-
-#### マウス
-| イベント | 説明 |
-| :-- | :-- |
-| click | クリック |
-| dblclick | ダブルクリック |
-| mousedown | マウスボタンをクリックした |
-| mouseup | マウスボタンを放した |
-| mouseenter | マウスカーソルが要素に触れた |
-| mouseover | マウスカーソルが要素に触れた(子要素まで伝搬) |
-| mouseleave | マウスカーソルが要素から離れた |
-| mouseout | マウスカーソルが要素から離れた(子要素まで伝搬) |
-| mousehover | マウスカーソルが要素に触れ続けている |
-| mousemove | マウスカーソルが動いた |
-| contextmenu | コンテキストメニューが表示される前 |
-| wheel | マウスホイールを回しているとき |
-
-#### フォーム
-| イベント | 説明 | 対象要素 |
-| :-- | :-- | :-- |
-| input | 内容が変化したとき | input, select |
-| change | 内容が変更し、フォーカスを離れた時 | input, select |
-| reset | リセットボタンを押した時 | form |
-| submit | サブミットボタンを押した時 | form |
-
-#### フォーカス
-| イベント | 説明 |
-| :-- | :-- |
-| blur | 要素からフォーカスが離れたとき(ハンブリングしない) |
-| focus | 要素がフォーカスされた時(ハンブリングしない) |
-| focusout | 要素からフォーカスが離れたとき(ハンブリング) |
-| focusin | 要素がフォーカスされた時(ハンブリング) |
-
-#### 編集
-| イベント | 説明 |
-| :-- | :-- |
-| copy | コピー操作をしたとき |
-| cut | 切り取り操作をしたとき |
-| paste | 貼り付け操作をしたとき |
-
-#### その他
-| イベント | 説明 |
-| :-- | :-- |
-| resize | 要素のサイズを変更したとき |
-| scroll | スクロールしたとき |
-
-## タイマーによる定期実行とOneShot実行
-
-### 定期的に処理を実行
-+ `setInterval` 
-+ `clearInterval`
-+ タイマーID = \[window\.]setInterval(処理, 間隔(ms));
-+ \[window\.]clearInterval(タイマーID);
-
-### e.g. タイマーによる定期処理
-```
-var add = function(x) {
-  var sum = x + 1;
-  document.write(sum);
-}
-
-setInterval(function() { add(5); }, 100); // 666666...
-setInterval("add(5)", 100); // 666666...
+// JS
+let divElem = document.querySelector("div")
+divElem.addEventListener('mouseenter', () => {
+  divElem.style.color='Yello'
+  divElem.style.backgroundColor='Black'
+}, false)
 ```
 
-## 指定時刻後に1度だけ処理を実行する 
-+ `setTimeout`
-+ setTimeout(処理, 経過時間(ms));
