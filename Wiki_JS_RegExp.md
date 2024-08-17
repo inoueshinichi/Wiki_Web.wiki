@@ -99,6 +99,30 @@ if (zipcode_ptn(my_zipcode)) {
 }
 ```
 
+## 正規表現パターンのグループ
++ () : サブマッチ文字列にアクセスできる
+```
+// JS
+let re = /(0\d{1,3})-(\d{2,4})-(\d{3,4})/
+let str = "オフィスの電話番号は, 000-111-3333です."
+let result str.match(re)
+// 市外局番 : result[1] : 000
+// 市内局番 : result[2] : 111
+// 加入者番号: result[3] : 3333
+```
+
+## 名前付きキャプチャグループ
++ ()に名前をつける
++ ?<名前>でのちにresult.groups.名前でアクセスできる
+```
+let re = /(?<area>0\d{1,3})-(?<city>\d{2,4})-(?<local>\d{3,4})/
+let str = "オフィスの電話番号は, 000-111-3333です."
+let result str.match(re)
+// 市外局番 : result.groups.area 000
+// 市内局番 : result.groups.city 111
+// 加入者番号 : result.groups.local 3333
+```
+
 ## マッチする部分文字列の探索
 
 ### String.search
