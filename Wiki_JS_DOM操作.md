@@ -260,6 +260,8 @@ disabled // プロパティ: OFF -> elem.disabled -> false
 + `class = `clazz1 clazz2 clazz3 ...`
 
 ### JS専用のstyle/classListプロパティで操作
+
+#### styleプロパティの操作
 ```
 // HTML
 // インラインスタイルに対するアクセス
@@ -272,4 +274,24 @@ divElem.addEventListener('mouseenter', () => {
   divElem.style.backgroundColor='Black'
 }, false)
 ```
+
+#### classListプロパティの操作
+```
+// HTML
+<p class="hoge foo bar piyo hoge">テスト</p>
+
+# DOMTokenList: 配列ライクオブジェクト
+| 0    | 1   | 2   | 3    | 4    | 
+| hoge | foo | bar | piyo | hoge |
+
+// JS
+let pElem = docuemnt.querySelector('p')
+let /* DOMTokenList */ clazzList = pElem.classList
+pElem.addEventListener('click', () => {
+  for (let clazz of clazzList) {
+    console.log(`${clazz}`)
+  }
+}, false)
+```
+
 
