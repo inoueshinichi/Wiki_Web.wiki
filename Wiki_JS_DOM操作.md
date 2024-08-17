@@ -225,12 +225,12 @@ document.addEventListener('DOMContentLoaded', () => {
 | wheel | マウスホイールを回しているとき |
 
 #### フォーム
-| イベント | 説明 |
-| :-- | :-- |
-| input | 内容が変化したとき |
-| change | 内容が変更し、フォーカスを離れた時 |
-| reset | リセットボタンを押した時 |
-| submit | サブミットボタンを押した時 |
+| イベント | 説明 | 対象要素 |
+| :-- | :-- | :-- |
+| input | 内容が変化したとき | input, select |
+| change | 内容が変更し、フォーカスを離れた時 | input, select |
+| reset | リセットボタンを押した時 | form |
+| submit | サブミットボタンを押した時 | form |
 
 #### フォーカス
 | イベント | 説明 |
