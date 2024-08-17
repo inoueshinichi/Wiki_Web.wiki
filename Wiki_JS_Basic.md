@@ -1,0 +1,55 @@
+# JSの基本構文
+
+## 参考
++ 
++ 
+
+## 関数定義
+1. functionコンストラクタ
+2. 関数リテラル
+3. アロー関数
+
+### functionコンストラクタ
++ メリット: 引数や関数名を文字列で定義できることがメリット
++ `new Function(arg1, arg2, ...,body)
++ argN: 引数
++ body: 関数本体
+```
+let getTrainingArea = new Function('base', 'height', 'return base * height / 2')
+```
+
+### 関数リテラル
++ JSにおいて関数リテラルは, どこで定義してもファイルのお先頭で定義されたと見なされる.
++ 上記を巻き上げ(hoist)と呼ぶ.
+```
+let getTrainingArea = function (base, height) {
+  return base * height / 2
+}
+```
+
+### アロー関数
++ this, super, argumentを外のスコープキャプチャできるので便利.
++ Generatorのyield文が使えない
+```
+let getTrainingArea = (base, height) => {
+  return base * height / 2
+}
+
+let getShortTrainingArea = (base, height) => base * height / 2
+
+let getCircleArea = radius => (radius**2) * Math.PI
+
+let func = () => ({ foo: 'bar' })
+
+
+```
+
+## 末尾のカンマは許容[ES2017]
+```
+function func(arg1,
+              arg2,
+              arg3,) {
+  ...
+  return ret
+}
+```
