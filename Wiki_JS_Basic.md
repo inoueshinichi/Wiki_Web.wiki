@@ -53,3 +53,29 @@ function func(arg1,
   return ret
 }
 ```
+
+## var命令はスコープが常にグローバル
++ var変数をトップレベルで定義するとglobalオブジェクト(window@ブラウザ/global@NodeJS)のプロパティになる
++ var/let宣言を外した変数は常にグローバルなスコープ.
+```
+// let
+{
+  let scope = "hoge"
+}
+
+// var
+{
+  var g_scope = "this is global variable"
+}
+console.log(g_scope)
+```
+
+## 即時関数
+```
+(function () {
+  var scope = 'hoge'
+  console.log(scope) // hoge
+}).call(this) // 即時実行
+
+console.log(scope) // エラー undefined
+```
