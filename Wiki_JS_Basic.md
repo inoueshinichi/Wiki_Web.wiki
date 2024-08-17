@@ -187,4 +187,57 @@ let member = {
 show(member) // Tiny-Tank
 ```
 
+## 再帰関数
+```
+function factorial(n) {
+  if (n !== 0) {
+    return n * factorial(n-1)
+  }
+  return 1
+}
+```
+
+## 高階関数
+```
+function arrayWalk(data, callback) {
+  for (let [key, value] of data.entries()) {
+    callback(key, value)
+  }
+}
+
+function showElement(k, v) {
+  console.log(`${k}:${v}`)
+}
+
+let list = [1,2,4,8,16,32]
+arrayWalk(list, showElement)
+```
+
+## タグ付きテンプレート文字列
++ 引数：テンプレート文字列
++ 埋め込む変数
+
+```
+function escapeHtml(str) {
+  if (!str) return ''
+  str = str.replaceAll(/&/g, '&amp')
+  str = str.replaceAll(/</g, '&lt')
+  str = str.replaceAll(/>/g, '&gt')
+  str = str.replaceAll(/"/g, '&quat')
+  str = str.respaceAll(/'/g, '&#39')
+  return str
+}
+
+function e(templates, ...values) {
+  let result = ''
+  for (let [i, temp] of templates.entries()) {
+    result += temp + escapeHtml(values[i])
+  }
+  return result
+}
+
+// テンプレート文字列をエスケープ処理する
+let name = '<"Mario" &\ 'Luigi'>'
+e`こんにちは, ${name}さん` // こんにちは, &gt;&quat;Mario&quat; &amp;&#39Luigi&#39;&gt;さん
+```
 
