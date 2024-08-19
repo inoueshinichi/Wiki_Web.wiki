@@ -276,10 +276,12 @@ console.log(myBigClosure()) // 102
 console.log(myBigClosure()) // 103
 ```
 
-## 非同期処理におけるPromiseオブジェクト
+## 非同期処理
+
+### Promiseオブジェクト
 + 非同期で処理した際に状態が未確定のオブジェクト
 
-### 3つの状態を持つ
+#### 3つの状態を持つ
 1. unsettled (未確定)
 2. resolve (OK)
 3. reject (NG)
@@ -321,9 +323,36 @@ function asyncSquared(value) {
 }
 ```
 
-### Promiseに関わるメソッド
+#### Promiseに関わるメソッド
 + all([p1,p2,...]) : すべてのPromiseがresolveすると開始
 + allSettled([p1,p2,...]) : 結果を問わずすべてのPromiseが実行すると開始
 + rase([p1,p2,...]) : どれかのPromiseが結果を問わず実行すると開始
 + any([p1,p2,...]) : どれかのPromiseがresolveすると開始
 
+### async/await
++ Promiseのthen/catch/finaryを簡潔に記述する
++ Promiseのcatch/finaryは, `try{ ... } catch { ... } finally { ... }`構文を使う
++ awaitは, async関数内で待機を発生させるので注意.
+
+```
+// シリーズで実行するので遅い
+async function series() {
+  let ret1 = await asyncSquared(1) // 1
+  let ret2 = await asyncSquared(2) // 4
+  let ret3 = await asyncSquared(3) // 9
+  return ret1 + ret2 + ret3
+}
+
+// パラレルで実行するので速い
+async function parallel() {
+  let retList = Promise.all([
+    asyncSquired(1), asyncSquired(2), asyncSquired(3)
+  ])
+  await retList
+  let result = 0
+  for (let ret of retList) {
+    result += ret
+  }
+  return result
+}
+```
