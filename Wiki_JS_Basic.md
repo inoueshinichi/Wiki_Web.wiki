@@ -356,3 +356,19 @@ async function parallel() {
   return result
 }
 ```
+
+## 非同期ジェネレータ
+```
+async function* getCount(...urlList) {
+  for (let url of list) {
+    let result = await fetch(url)
+    yield result.json()
+  }
+}
+
+async function main() {
+  for await (let jsonData of getCount(...urlList])) {
+    ...
+  }
+}
+```
