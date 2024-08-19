@@ -276,4 +276,34 @@ console.log(myBigClosure()) // 102
 console.log(myBigClosure()) // 103
 ```
 
+## 非同期処理におけるPromiseオブジェクト
++ 非同期で処理した際に状態が未確定のオブジェクト
+
+### 3つの状態を持つ
+1. unsettled (未確定)
+2. resolve (OK)
+3. reject (NG)
++ 2と3はsettled状態(確定)
+```
+let executor = (resolve, reject) => {
+  // ここまでは同期的に動く
+  if (...) {
+    resolve(data)
+  } else {
+    reject(error)
+  }
+}
+
+let p = new Promise(executor)
+
+p.then((data) {
+  return processed_data
+})
+.catch((error) {
+  ...
+})
+.finally(() {
+  console.log("後始末をここで行う")
+})
+```
 
