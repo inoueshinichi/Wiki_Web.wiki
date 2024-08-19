@@ -305,5 +305,25 @@ p.then((data) {
 .finally(() {
   console.log("後始末をここで行う")
 })
+
+// 実引数を自乗する非同期関数
+function asyncSquared(value) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      // Number型であればresolve
+      if (typeof value === 'number') {
+        resolve(value**2)
+      } else {
+        reject("２乗できませんでした")
+      }
+    }, 3, 500)
+  })
+}
 ```
+
+### Promiseに関わるメソッド
++ all([p1,p2,...]) : すべてのPromiseがresolveすると開始
++ allSettled([p1,p2,...]) : 結果を問わずすべてのPromiseが実行すると開始
++ rase([p1,p2,...]) : どれかのPromiseが結果を問わず実行すると開始
++ any([p1,p2,...]) : どれかのPromiseがresolveすると開始
 
