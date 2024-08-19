@@ -241,3 +241,39 @@ let name = '<"Mario" &\ 'Luigi'>'
 e`こんにちは, ${name}さん` // こんにちは, &gt;&quat;Mario&quat; &amp;&#39Luigi&#39;&gt;さん
 ```
 
+## raw文字
++ String.raw()メソッド
++ Windowsパスの`\\`区切りで活躍する
++ `\xx`をエスケープしない
+```
+// 通常の文字列
+console.log("C:\\data\\js\\book")
+
+// raw文字列
+console.log(String.raw("C:\data\js\book"))
+```
+
+## クロージャ
++ 状態を持った関数. つまりインスタンスの代替構文.
++ ローカル変数を参照する関数を戻り値にする.
++ 関数内関数がclosure関数の外部スコープに飛び出しても, 関数内の変数の参照が継続しているのでクロージャ関数は有効.
+```
+function factoryClosure(init) {
+  let counter = init
+  return function closure() {
+    return counter++
+  }
+}
+
+let myClosure = factoryClosure(5)
+console.log(myClosure()) // 6
+console.log(myClosure()) // 7
+console.log(myClosure()) // 8
+
+let myBigClosure = factoryClosure(100)
+console.log(myBigClosure()) // 101
+console.log(myBigClosure()) // 102
+console.log(myBigClosure()) // 103
+```
+
+
