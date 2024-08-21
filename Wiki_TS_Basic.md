@@ -63,6 +63,7 @@ const myCanvasElem = document.getElementById('main_canvas') as HTMLCanvasElement
 ## Interface
 + クラスと親和性が高い拡張ができる
 + implementsを用いてクラスに実装を強制できる
++ interface定義では, プロパティに?オプショナルにすると強制力がなくなる
 ```
 interface 型名 {
   プロパティ1: 型1
@@ -93,6 +94,51 @@ class MyPoint implements Point {
   y: number
   z: number // zを消すとエラー
 }
+
+// interfaceの?オプショナルによるプロパティの強制力の無効化
+interface Matrix {
+  m11: number
+  m12: number
+  m13: number
+  m14?: number
+  m21: number
+  m22: number
+  m23: number
+  m24?: number
+  m31: number
+  m32: number
+  m33: number
+  m34?: number
+}
+
+class Matrix3D implements Matrix {
+  m11: number
+  m12: number
+  m13: number
+  m21: number
+  m22: number
+  m23: number
+  m31: number
+  m32: number
+  m33: number
+} // OK
 ```
 
+## interfaceの組み合わせによる拡張
++ 複数のinterfaceを組み合わせて拡張できる
+```
+interface Colorful {
+  color: string
+}
 
+interface Circle {
+  radius: number
+}
+
+interface ColorfulCircle extends Colorful, Circle {}
+
+const cc: ColorfulCircle = {
+  color: "青",
+  radius: 1.5
+}
+```
