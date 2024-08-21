@@ -228,3 +228,101 @@ function compare(a: string, b: string): -1 | 0 | 1 {
 }
 ```
 
+## never型
++ 決して発生しない型
++ 用途: 常に例外を発生させる抽象基底クラスのメソッドの戻り値などに使用する
+```
+function error(message: string): never {
+  throw new Error(message)
+}
+
+function foo(x: string | number | number[]): boolean {
+  if (typeof x === 'string') {
+    return true
+  } else if (typeof x === 'number') {
+    return false
+  }
+
+  // neverを使用しないとTSコンパイルでエラーが発生する
+  return error('Never happen')
+}
+
+// Enum + Switch + Never
+// 将来的にも定数が追加される可能性があるenum型を定義する
+enum PageType {
+  ViewProfile,
+  EditProfile,
+  ChangePassword
+}
+
+const getTitleText = (type: PageType) => {
+  switch (type) {
+    case PageType.ViewProfile:
+      return 'View'
+    case PageType.EditProfile:
+      return 'Edit'
+    case PageType.ChangePassword:
+      return 'Change'
+    default:
+      // 決して起きないことをTSコンパイラに通達する
+      const wrongType: never = type
+      throw new Error(`${wrongType} is not in PageType`)
+  }
+}
+```
+
+## keyofオペレータ
++ その型が持つ各プロパティの型のUnion型を取得できる
++ それは, リテラル型のUnion型
+```
+interface User {
+  name: string
+  age: number
+  email: string
+}
+
+type UserKey = keyof User;
+// UserKey = name | age | email
+
+const key1: UserKey = 'name' // OK
+const key2: UserKey = 'phone' // NG
+```
+第一引数に渡したオブジェクトの型のプロパティ名のUnion型と</br>
+第二引数に渡したオブジェクトの型のプロパティ名のUnion型が</br>
+一致しない場合, 型エラーとなる.</br>
+
+### `T[K]`によりkeyに対応する戻り値となる型を取得できる
+```
+function getProperty<T, K extends keyof T>(obj: T, keys: K) T[K] {
+  return obj[key]
+}
+```
+
+## インデック型
++ オブジェクトのプロパティが可変の時, まとめて型定義ができる
+```
+type SupportVersions = {
+  [env: number]: boolean
+}
+
+let versions: SupportVersions = {
+  102: false,
+  103: true,
+  'v104': true // NG
+}
+```
+
+## readonlyとReadonly<T>
++ readonly: クラスやオブジェクトに使う
++ const: 変数代入に使う
++ Readonly型に型エイリアスを指定するとすべてのプロパティがImmutableになる型が生成できる
+```
+type MuttableUser = {
+  name: string
+  gender: string
+  age: number
+}
+
+type ImmutableUser = Readonly<MuttableUser>
+```
+
