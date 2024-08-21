@@ -32,4 +32,13 @@ function singBirds(birdsInfo: (x: string) => string[]) : string {
 + TSは, HTMLElement or null までしかわからない.
 + 具体的にHTMLCanvasElementやHTMLDivElementがわからない.
 + `変数 = 値 as 型`: (開発者は型を知っている)
+```
+const myCanvasElem = document.getElementById('main_canvas') as HTMLCanvasElement
+```
++ 型アサーションが求められるケース
+1. より具体的な型へのキャスト
+2. より汎化される型へのキャスト
++ `型1 -> any -> 型2`
++ `const user = (response as any) as User`
+
 
