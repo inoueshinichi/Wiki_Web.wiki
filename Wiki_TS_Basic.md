@@ -60,4 +60,39 @@ const myCanvasElem = document.getElementById('main_canvas') as HTMLCanvasElement
 + `型1 -> any -> 型2`
 + `const user = (response as any) as User`
 
+## Interface
++ クラスと親和性が高い拡張ができる
++ implementsを用いてクラスに実装を強制できる
+```
+interface 型名 {
+  プロパティ1: 型1
+  プロパティ2?: 型2
+}
+
+e.g.
+interface Point {
+  x: number
+  y: number
+}
+
+function printPoint(point: Point) {
+  console.log(point)
+}
+
+// 拡張
+interface Point {
+  z: number // 追加定義
+}
+
+printPoint({ x:100, y:50}) // エラー
+printPoint({ x: 1, y: 1, z: 1}) // OK
+
+// 実装の強制
+class MyPoint implements Point {
+  x: number
+  y: number
+  z: number // zを消すとエラー
+}
+```
+
 
