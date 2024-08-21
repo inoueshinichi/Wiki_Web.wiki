@@ -191,3 +191,40 @@ class Deque<T> {
 const deq: Deque = new Deque<number>()
 ```
 
+## Union型(|)とInterface型(&)
++ 型エイリアス同士の組み合わせ
+```
+type Identity = {
+  id: number | string
+  name: string
+}
+
+type Contact = {
+  name: string
+  email: string
+  phone: string
+}
+
+type IdentityORContact = Identity | Contact
+// id: number | string
+// name: string
+// email: string
+// phone: string
+
+type Employee = Identity & Contact
+// name: string
+```
+
+## リテラル型
++ 型を文字や数値で指定したもの
++ `変数: 許可するデータ1 | 許可するデータ2 | ...`
+```
+let postStatus: 'draft' | 'published' | 'deleted' 
+postStatus = 'draft' // OK
+postStatus = 'drafts' // NG
+
+function compare(a: string, b: string): -1 | 0 | 1 {
+  return a === b ? 0 : a > b ? 1 : -1
+}
+```
+
