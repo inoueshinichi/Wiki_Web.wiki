@@ -26,3 +26,10 @@ function singBirds(birdsInfo: (x: string) => string[]) : string {
 }
 ```
 
+## 型アサーション
++ TypeScriptが具体的な型を知ることができないケースで使用する.
++ e.g. document.getElementById('~')の戻り値の型
++ TSは, HTMLElement or null までしかわからない.
++ 具体的にHTMLCanvasElementやHTMLDivElementがわからない.
++ `変数 = 値 as 型`: (開発者は型を知っている)
+
