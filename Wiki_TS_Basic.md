@@ -326,3 +326,46 @@ type MuttableUser = {
 type ImmutableUser = Readonly<MuttableUser>
 ```
 
+## unkonwn型
++ anyと同じくどのような型も代入できる
++ 代入された値のプロパティにアクセスできない
++ typeofやinstanceofと組み合わてunkonw型を具体化して突破する
++ unkonwnと型ガードの突破の組み合わせはanyより安全
+```
+const x: unkown = 123
+console.log(x.toFixed(1)) // NG
+
+// unkownによる型ガードを突破する
+if (typeof x === 'number') {
+  console.log(x.toFixed(1)) // 123.0
+}
+```
+
+## 非同期関数
+### Async/Await
++ Promise<T>を使う
+```
+// Promise<T>
+function fetchFromSensor(id: string): Promise<{ success: boolean }> {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve({ success: true })
+    }, 100) // 100ms後に起動.
+  })
+}
+
+// async/await
+async function asyncFunc(): Promise<string> {
+  const result = await fetchFromSensor('123') // { success: true }
+  return `The result: ${result}`
+}
+
+// 非同期関数の即時実行
+(async () => {
+  const result = await asyncFunc()
+  console.log(result)
+})() // 即時関数
+
+// Promiseとして扱う場合
+asyncFunc().then((result) => console.log(result))
+```
