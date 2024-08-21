@@ -142,3 +142,52 @@ const cc: ColorfulCircle = {
   radius: 1.5
 }
 ```
+
+## 列挙型
+```
+// numberベース
+enum Direction {
+  Up = 0,
+  Down = 1,
+  Left = 2,
+  Right = 3
+}
+ 
+// stringベース
+enum Direction {
+  Up = 'Up',
+  Down = 'Down',
+  Left = 'Left',
+  Right = 'Right'
+}  
+```
+
+## ジェネリック型
+```
+class Deque<T> {
+  private array: T[] = []
+
+  popleft(): T {
+    return this.array.shift()
+  }
+
+  pop(): T {
+    return this.array.pop()
+  }
+
+  pushleft(item: T): void {
+    this.array.unshift(item)
+  }
+
+  push(item: T): void {
+    this.array.push(item)
+  }
+
+  size(): number {
+    return this.array.length
+  }
+}
+
+const deq: Deque = new Deque<number>()
+```
+
