@@ -14,6 +14,25 @@ function printName(obj: { firstName: string, lastName?: string }) {
 printName({ firstName: 'tiny' })
 ```
 
+## インデックスプロパティ
++ プロパティ名やプロパティの数が事前に決まらない場合の型の決め方
++ `{ []: 型名 }`
+```
+e.g. keyに文字列, オブジェクトに文字列または数値
+type Label = {
+  [key: string]: string | number
+}
+
+const labels: Label = {
+  topTitle: "トップタイトル",
+  subTitle: "サブタイトル",
+  statusCode: 200,
+  status: true, // booleanを定義指定なのでここでエラーが出る
+}
+```
+
+
+
 ## 関数型
 + `(引数名: 型) => 戻り値`
 ```
