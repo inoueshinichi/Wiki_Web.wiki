@@ -31,3 +31,48 @@ e.g. JSのDateクラスのtoString()メソッドの出力
 e.g. ISO8601フォーマット
 "2010-11-01T05:43:35+9:00"
 ```
+
+## JSONでリンクを表現する方法
++ 絶対URIをそのまま文字列として格納する
+```
+{
+  "href": "http://example.jos/foo/bar"
+}
+```
+
+## JSONPによるクロスドメイン通信(CORS)
++ 旧型のCORS通信方法
+
+### JSONP(JSON with Padding)
++ HTMLの`<script>`要素を用いると複数のサイトからなるJSスクリプトを読み込める
+```
+e.g.
+# <link rel = "stylesheet" href="~"> も複数のサイトからスクリプトやCSSを呼べる
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <script src="http://example.js/map.js"></script>
+    <script src="http://excample.com/zip.js"></script>
+  </head>
+</html>
+```
++ 上記は, ドメイン(example.jsとexample.com)からJSスクリプトファイルを読み込む
++ <script>要素は, 歴史的経緯によりブラウザの制限を受けない
+
+## コールバックを活用するJSONP
++ オリジナルのJSONをクライアントが指定したコールバック関数名でラップして, ドメインの異なるサーバからデータを取得する
+```
+e.g. 図中のexample.jsにあるtext.html
+<html xmlns="http://www.w3.org/1999/xmlns">
+  <head>
+    <title>クロスドメイン通信の例</title>
+  </head>
+  <body>
+    <script type="text/javascript">function foo(zip) {
+      alert[zip["zipcode")
+    }</script>
+
+    <script src="http://zip/readable/jp/1120002.json?callack=None"?>
+    </script>
+  </body>
+</html>
