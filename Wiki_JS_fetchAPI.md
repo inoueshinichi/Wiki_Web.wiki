@@ -7,11 +7,11 @@
 ## 基本
 + `fetch(Requestオブジェクト)`=`fetch({ url: '{Url}', options: { ... }})`
 ```
-const url: string = "{Url}";
+const url = new URL("url");
 
 const headers = new Headers();
-headers.setHeader("Key1", "Value1");
-headers.setHeader("Key2", "Value2");
+headers.set("Key1", "Value1");
+headers.set("Key2", "Value2");
 ...
 
 const options = {
