@@ -7,6 +7,7 @@
 
 
 ## 参考
++ Nodejs Express https://github.com/inoueshinichi/Wiki_Web/wiki/Wiki_POST_リクエストボディのエンコード方式
 + RapidJson https://rapidjson.org
 
 
@@ -89,6 +90,21 @@ foo({
     #city: "小い川
   }
 })
+```
+
+## ExpressでJSONフォーマットのPOSTデータを扱う
++ `app.use(express.json())`が必要.
++ `req.body`が既にjson形式になっている.
+
+```
+const express = require('express');
+const app = express();
+app.use(express.json());
+
+app.get('your/api', (req, res) => {
+  const recievedJson = req.body;
+  console.log(recievedJson);
+});
 ```
 
 
