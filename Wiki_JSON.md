@@ -80,13 +80,15 @@ e.g. 図中のexample.jsにあるtext.html
   </body>
 </html>
 
-```
+// js
 foo({
   "zipcode": 112002,
   "address: {
     "prefectue": "東京都",
     "city": "文京区",
     #city: "小い川
+  }
+})
 ```
 
 
