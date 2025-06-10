@@ -1,12 +1,14 @@
-# JSONの仕様
-+ Content-Type: application/json
+# JSONの基本仕様
++ Content-Type: `application/json; charset-utf-8`
 + 文字エンコード: `utf-8`, `utf-16`, `utf-32` のいずれか
 + 仕様上, UTF-8, UTF-16, UTF-32のいずれかでエンコードするため, 最初の4バイトを解析すれば自動でエンコーディングできる.
 + `charset=utf-8`で文字エンコードを直接指定可能
 + 明示的にJSONを表現したい場合は, UTLに`url/your/path/to/*.json`と名付けてリソース設計すべき
 
-## コールドスタンダード
-+ `application/json; charset=utf-8`
+
+## 参考
++ RapidJson https://rapidjson.org
+
 
 ## JSONで利用可能なデータ型
 + オブジェクト: `{ "property": { "first": "Tiny", "second": "Tank" } }`
@@ -16,8 +18,9 @@
 + Boolean: true or false
 + null: null(必ず小文字)
 
-## JSONで日時を指定する方法
+### JSONで日時を指定する方法
 + 開発者側でルールを作って変換して格納
+
 ```
 e.g. Unix時間(タイムゾーンを扱えない)
 2009年2月14日8時31分30秒 -> 1234567890
@@ -32,7 +35,7 @@ e.g. ISO8601フォーマット
 "2010-11-01T05:43:35+9:00"
 ```
 
-## JSONでリンクを表現する方法
+### JSONでリンクを表現する方法
 + 絶対URIをそのまま文字列として格納する
 ```
 {
@@ -84,4 +87,32 @@ foo({
     "prefectue": "東京都",
     "city": "文京区",
     #city: "小い川
+```
+
+
+## RapidJsonライブラリ
++ C++用のライブラリ
+
+```
+// something.cpp
+
+std::ifstream file(name);
+std::stringstream fileStream;
+filestream << file.rdbuf(); // バイナリでファイル内全てを読み込む
+std::string contents = fileStream.str();
+rapidjson::StringStream jsonStr(contents.c_str());
+rapidjson::Document doc;
+doc.ParseStream(jsonStr);
+
+// e.g
+doc.IsObject();
+int val = doc["version"].GetInt();
+std::string str = doc["shader"].GetString();
+const rapidjson::Value &texture = doc["texture"];
+textures.IsArray();
+textures.Size(); // rapidjson::SizeType (uint32)
+doc["specularPower"].GetDougle();
+const rapidjson::Value &indice = doc["indice"];
+indice[0].GetUint(); // uint32
+
 ```
